@@ -116,7 +116,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 var css=`
 *{box-sizing:border-box}img,video,svg{max-width:100%}
 .bar,.h,.img,.card,[style*="width:"]{max-width:100%}
-html,body{max-width:100%;overflow-x:hidden}
+html,body{max-width:100%;overflow-x:clip}
 .ta-menu{display:none;background:#fff;border:1.5px solid #c59d5f;color:#222;border-radius:10px;font:600 13px Montserrat,system-ui,sans-serif;padding:9px 14px;cursor:pointer}
 @media(max-width:1100px){
  .sec{padding-left:32px!important;padding-right:32px!important}
@@ -161,4 +161,70 @@ function hdr(){var n=document.querySelector('nav');if(!n)return;var h=n.parentEl
  var b=document.createElement('button');b.className='ta-menu';b.type='button';b.textContent='☰ Menu';b.setAttribute('aria-label','Menu');
  b.onclick=function(){h.classList.toggle('open')};h.insertBefore(b,n.nextSibling)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hdr);else hdr();
+})();
+
+/* ---- Site chrome: ordered menu, sticky header, floating contact buttons, footer. Injected on every page. ---- */
+(function(){
+var WA='https://api.whatsapp.com/send/?phone=919220472227&text&type=phone_number&app_absent=0',
+IG='https://www.instagram.com/trueartis.official',YT='https://www.youtube.com/@trueartis.official',EM='mailto:hello@trueartis.com';
+var ic={
+ wa:'<svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.800 11.900 11.900 0 0 0 4.600 4.100c1.700.7 2.400.8 3.200.7a2.700 2.700 0 0 0 1.800-1.300 2.200 2.200 0 0 0 .2-1.300c-.1-.1-.2-.2-.4-.3z"/></svg>',
+ ig:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r="1" fill="#fff"/></svg>',
+ em:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+ yt:'<svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M21.600 7.200a2.500 2.500 0 0 0-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.4A2.500 2.500 0 0 0 2.400 7.200 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.800 2.500 2.500 0 0 0 1.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.800zM10 15V9l5.200 3z"/></svg>'};
+var css=`
+html{scroll-padding-top:96px;scroll-behavior:smooth}
+.ta-hdr{position:sticky!important;top:0;z-index:200;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.08)}
+.ta-hdr nav{gap:22px!important}.ta-hdr nav a{white-space:nowrap}
+.ta-hdr nav a.cur{color:#aa6d2b;font-weight:700}
+.ta-float{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:300;display:flex;flex-direction:column;gap:10px}
+.ta-float a{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .2s;text-decoration:none!important;position:relative}
+.ta-float a:hover{transform:scale(1.1)}
+.ta-float .w{background:#25d366}.ta-float .i{background:linear-gradient(45deg,#f09433,#dc2743 55%,#bc1888)}.ta-float .e{background:#aa6d2b}
+.ta-float a:after{content:attr(data-t);position:absolute;right:58px;background:#222;color:#fff;font:600 12px Montserrat,system-ui,sans-serif;padding:6px 10px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+.ta-float a:hover:after{opacity:1}
+.hs-next{right:84px!important}
+.ta-foot{background:#0d0a07;color:#d8cdbb;font:400 13px/1.7 Montserrat,system-ui,sans-serif}
+.ta-foot a{color:#d8cdbb;text-decoration:none}.ta-foot a:hover{color:#c59d5f}
+.ta-cta{background:#3a3126;padding:44px 64px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.ta-cta small{display:block;color:#c59d5f;font:600 11px Montserrat,system-ui;letter-spacing:.2em;text-transform:uppercase}
+.ta-cta h3{font:400 30px Marcellus,Georgia,serif;color:#fff;margin:8px 0 6px}.ta-cta h3 i{color:#c59d5f}
+.ta-cta p{margin:0;color:#d8cdbb}
+.ta-cta .bs{display:flex;gap:12px;flex-wrap:wrap}
+.ta-b{display:inline-block;padding:13px 22px;border-radius:6px;font:600 13px Montserrat,system-ui!important;border:1.5px solid #c59d5f}
+.ta-b.g{background:#c59d5f;color:#1a140c!important}.ta-b.o{color:#fff!important}
+.ta-fg{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.3fr;gap:40px;padding:56px 64px 36px;max-width:1280px;margin:0 auto}
+.ta-foot h4{font:400 17px Marcellus,Georgia,serif;color:#c59d5f;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid #aa6d2b;display:inline-block}
+.ta-foot ul{list-style:none;margin:0;padding:0}.ta-foot li{margin:0 0 9px}.ta-foot li a:before{content:"› ";color:#c59d5f}
+.ta-foot img{height:46px;background:#fff;padding:6px 12px;border-radius:8px;margin-bottom:14px;display:block}
+.ta-soc{display:flex;gap:10px;margin-top:16px}.ta-soc a{width:40px;height:40px;border-radius:50%;border:1px solid #5a4a33;display:flex;align-items:center;justify-content:center}.ta-soc a:hover{background:#aa6d2b}
+.ta-ct div{margin:0 0 12px}.ta-ct b{color:#fff;display:block}
+.ta-legal{border-top:1px solid #2a2218;text-align:center;padding:18px 20px;font-size:12px;color:#9a8f7e}
+@media(max-width:1200px){.ta-hdr nav{gap:14px!important}.ta-hdr nav a{font-size:13px!important}.ta-hdr>a.btn{padding:10px 12px!important;font-size:12px!important}}
+@media(max-width:960px){.ta-fg{grid-template-columns:1fr 1fr;padding:40px 28px 24px}.ta-cta{padding:36px 28px}.hs-next{right:76px!important}}
+@media(max-width:640px){.ta-fg{grid-template-columns:1fr;padding:34px 18px 20px}.ta-cta{padding:30px 18px}.ta-cta h3{font-size:23px}
+ .ta-float{right:8px;gap:8px}.ta-float a{width:42px;height:42px}.ta-float a:after{display:none}}
+`;
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+function chrome(){
+ var n=document.querySelector('nav');
+ if(n){var here=location.pathname.split('/').pop()||'index.html',tr=[['Doctors','doctors.html'],['Treatments','index.html#sv'],['Price calculator','price-calculator.html'],['How it works','index.html#journey'],['Plan your visit','plan-your-visit.html'],['FAQ','faq.html'],['Contact','contact.html']];
+  n.innerHTML=tr.map(function(t){var p=t[1].split('#')[0];return '<a href="'+t[1]+'"'+((p===here&&t[1].indexOf('#')<0)?' class="cur"':'')+'>'+t[0]+'</a>'}).join('');
+  var hb=n.parentElement.querySelector('a.btn');if(hb){hb.href=WA;hb.target='_blank';hb.rel='noopener'}}
+ /* remove placeholder footers */
+ [].forEach.call(document.querySelectorAll('.tag'),function(t){if(/footer/i.test(t.textContent)&&t.parentElement&&t.parentElement!==document.body)t.parentElement.remove()});
+ [].forEach.call(document.querySelectorAll('body>footer, body footer:not(.ta-foot)'),function(f){f.remove()});
+ var f=document.createElement('footer');f.className='ta-foot';
+ f.innerHTML='<div class="ta-cta"><div><small>Begin your journey</small><h3>Start your cosmetic surgery <i>journey in India</i> today</h3><p>Talk to our international patient team. No commitment, just clarity.</p></div><div class="bs"><a class="ta-b g" href="'+WA+'" target="_blank" rel="noopener">Chat on WhatsApp →</a><a class="ta-b o" href="contact.html">Send an enquiry</a></div></div>'
+ +'<div class="ta-fg"><div><img src="/assets/logo.png" alt="TRUE ARTIS"><p>Hospital-grade plastic and cosmetic surgery across Gurgaon and Delhi, India. Senior MCh surgeons. Transparent care for international patients.</p><div class="ta-soc"><a href="'+IG+'" target="_blank" rel="noopener" aria-label="Instagram">'+ic.ig+'</a><a href="'+YT+'" target="_blank" rel="noopener" aria-label="YouTube">'+ic.yt+'</a><a href="'+WA+'" target="_blank" rel="noopener" aria-label="WhatsApp">'+ic.wa.replace('width="24" height="24"','width="20" height="20"')+'</a><a href="'+EM+'" aria-label="Email">'+ic.em+'</a></div></div>'
+ +'<div><h4>Quick links</h4><ul><li><a href="index.html">Home</a></li><li><a href="doctors.html">Our doctors</a></li><li><a href="index.html#sv">Treatments</a></li><li><a href="price-calculator.html">Price calculator</a></li><li><a href="index.html#journey">How it works</a></li><li><a href="plan-your-visit.html">Plan your visit</a></li><li><a href="faq.html">FAQs</a></li><li><a href="contact.html">Contact</a></li></ul></div>'
+ +'<div><h4>Our services</h4><ul><li><a href="index.html#sv">Face &amp; neck</a></li><li><a href="index.html#sv">Breast surgeries</a></li><li><a href="index.html#sv">Body contouring</a></li><li><a href="index.html#sv">Non-surgical</a></li><li><a href="index.html#sv">Hair restoration</a></li></ul></div>'
+ +'<div class="ta-ct"><h4>Contact us</h4><div><b>WhatsApp / phone</b><a href="'+WA+'" target="_blank" rel="noopener">+91 92204 72227</a></div><div><b>Email</b><a href="'+EM+'">hello@trueartis.com</a></div><div><b>Gurgaon</b>Near 372, Artemis Hospital Rd, Wazirabad, Sector 52, Gurugram, Haryana 122003</div><div><b>Delhi</b>15 A, Ring Rd, Vikram Vihar, Lajpat Nagar 4, New Delhi, Delhi 110024</div></div></div>'
+ +'<div class="ta-legal">© True Artis · International patient services · Cosmetic &amp; plastic surgery in Delhi, Gurgaon, India</div>';
+ document.body.appendChild(f);
+ var fl=document.createElement('div');fl.className='ta-float';
+ fl.innerHTML='<a class="w" href="'+WA+'" target="_blank" rel="noopener" data-t="WhatsApp" aria-label="WhatsApp">'+ic.wa+'</a><a class="i" href="'+IG+'" target="_blank" rel="noopener" data-t="Instagram" aria-label="Instagram">'+ic.ig+'</a><a class="e" href="'+EM+'" data-t="Email us" aria-label="Email">'+ic.em+'</a>';
+ document.body.appendChild(fl);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',chrome);else chrome();
 })();

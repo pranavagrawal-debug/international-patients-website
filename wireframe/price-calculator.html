@@ -172,9 +172,10 @@ function placeCard(id){
 function showGal(t){var g=document.getElementById('gal');if(!g||S.place!==t.id)return;
   var u=(PH[t.id]||[]).slice(0,3);if(!u.length&&t.ph)u=['/assets/places/'+t.ph+'.jpg'];
   g.className='gal'+(u.length<3?' one':'');if(u.length<3)u=u.slice(0,1);
-  g.innerHTML=(u.length?u:[null]).map(function(x,i){return '<div>'+(x?'<img alt="'+esc(t.n)+'" src="'+esc(x)+'">':'<span style="display:flex;height:100%;align-items:center;justify-content:center;font:400 54px var(--serif);color:#fff">'+esc(t.n.charAt(0))+'</span>')+'</div>'}).join('')}
+  g.innerHTML=(u.length?u:[null]).map(function(x,i){return '<div>'+(x?'<img alt="" src="'+esc(x)+'" data-fb="'+(t.ph?'/assets/places/'+esc(t.ph)+'.jpg':'')+'">':'<span style="display:flex;height:100%;align-items:center;justify-content:center;font:400 54px var(--serif);color:#fff">'+esc(t.n.charAt(0))+'</span>')+'</div>'}).join('');
+  [].forEach.call(g.querySelectorAll('img'),function(im){im.onerror=function(){var f=im.getAttribute('data-fb');if(f&&im.getAttribute('src')!==f){im.setAttribute('src',f)}else{im.style.display='none'}}})}
 function loadPh(t){var X=(window.PLACEX||{})[t.id];if(!X||PH[t.id]!==undefined)return;PH[t.id]=[];
-  Promise.all((X.wiki||[]).map(function(w){return fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+w).then(function(r){return r.ok?r.json():null}).then(function(j){return j&&j.thumbnail?j.thumbnail.source.replace(/\/\d+px-/,'/800px-'):null}).catch(function(){return null})}))
+  Promise.all((X.wiki||[]).map(function(w){return fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+w).then(function(r){return r.ok?r.json():null}).then(function(j){return j&&j.thumbnail?j.thumbnail.source.replace(/\/\d+px-/,'/960px-'):null}).catch(function(){return null})}))
    .then(function(u){PH[t.id]=u.filter(Boolean);showGal(t)})}
 function side(){
   var c=calc(),p=c&&c.p,ts=C.trips.filter(function(t){return S.trips[t.id]}).map(function(t){return t.n}).join(', ');

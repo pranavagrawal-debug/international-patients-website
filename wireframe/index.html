@@ -24,14 +24,7 @@ a{color:#222;text-decoration:none}a:hover{text-decoration:underline}
 
 /* EDIT HERE: hero background photo. Upload your image to public/assets/hero.jpg (GitHub: Add file > Upload files) and it appears automatically. */
 :root{--hero-image:url('/assets/hero.jpg')}
-.hero{position:relative;min-height:620px;padding:84px 64px 150px;box-sizing:border-box;color:#fff;border-bottom:1px dashed #aaa;background:#222;overflow:hidden}
-.hero-slides,.hero-shade{position:absolute;inset:0}.hero-slides{z-index:0}
-.hero-shade{z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 66%,rgba(0,0,0,.92) 86%),linear-gradient(90deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.18) 50%,rgba(0,0,0,0) 100%)}
-.hs-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .6s ease}.hs-slide.on{opacity:1}
-.hs-arrow{position:absolute;z-index:3;top:46%;width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);background:rgba(0,0,0,.35);color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:0}.hs-arrow:hover{background:var(--gold);border-color:var(--gold)}
-.hs-prev{left:20px}.hs-next{right:20px}
-.hs-dots{position:absolute;z-index:3;right:64px;bottom:44px;display:flex;gap:8px}.hs-dots button{width:10px;height:10px;border-radius:50%;border:1.5px solid #fff;background:transparent;padding:0;cursor:pointer}.hs-dots button.on{background:var(--gold);border-color:var(--gold);width:26px;border-radius:6px}
-@media(max-width:800px){.hs-arrow{top:auto;bottom:90px;width:40px;height:40px}.hs-dots{right:20px;bottom:104px}}
+.hero{position:relative;min-height:620px;padding:84px 64px 150px;box-sizing:border-box;color:#fff;border-bottom:1px dashed #aaa;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 66%,rgba(0,0,0,.92) 86%),linear-gradient(90deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.58) 48%,rgba(0,0,0,.12) 100%),var(--hero-image),linear-gradient(135deg,#6a6a6a,#222);background-size:cover;background-position:center top}
 .hero .tag{color:#ddd}
 .hero .t{background:rgba(255,255,255,.85);border-radius:2px}
 .chip{border:1.5px solid #bbb;padding:10px 14px;font:600 12px system-ui;color:#222;background:#fff;text-align:center;min-width:76px}
@@ -56,8 +49,7 @@ nav{font-family:var(--sans)!important}
 .dr-arrow:disabled{opacity:.35;cursor:default}
 .dr-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 14px;scrollbar-width:none}
 .dr-track::-webkit-scrollbar{display:none}
-.dr-card{flex:0 0 270px;scroll-snap-align:start;background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:10px;color:inherit}
-.dr-exp{font-size:12px;color:#555}.dr-exp b{color:var(--brown)}.dr-tags{display:flex;flex-wrap:wrap;gap:5px}.dr-tags span{border:1px solid var(--gold);border-radius:999px;padding:3px 9px;font:600 10.5px var(--sans);background:#fbf4e6}
+.dr-card{flex:0 0 250px;scroll-snap-align:start;background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:10px;color:inherit}
 .dr-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.12);text-decoration:none}
 .dr-photo{width:100%;aspect-ratio:1/1;border-radius:10px;border:2px solid var(--gold);background:#e9dcc6;overflow:hidden;display:flex;align-items:center;justify-content:center;font:400 54px var(--serif);color:var(--gold)}
 .dr-photo img{width:100%;height:100%;object-fit:cover;object-position:top}
@@ -70,39 +62,57 @@ nav{font-family:var(--sans)!important}
 .bm{background:#fff}.bm-grid{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:48px;align-items:center}
 .bm h2{font:400 36px var(--serif);margin:0 0 10px}.bm p{color:#555;max-width:520px;line-height:1.6}
 .bm-fig{background:var(--bg);border-radius:20px;padding:16px;text-align:center}
-.bm-fig{padding:8px}.bm-img{position:relative;max-width:360px;margin:0 auto}.bm-img img{display:block;width:100%;height:auto;border-radius:14px}.bm-hint{margin:6px 0 0;font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--brown)}
-.hs{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;border-radius:50%;border:2px solid rgba(197,157,95,.9);background:rgba(197,157,95,.12);cursor:pointer;padding:0;animation:hsp 2.2s infinite}
-.hs span{position:absolute;bottom:115%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#1d1d1b;color:#fff;font:600 11px var(--sans);padding:5px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:.15s}
-.hs:hover,.hs:focus-visible,.hs.hot{background:rgba(197,157,95,.55);border-color:var(--brown);animation:none;z-index:3}.hs:hover span,.hs:focus-visible span{opacity:1}
-@keyframes hsp{0%{box-shadow:0 0 0 0 rgba(197,157,95,.55)}70%{box-shadow:0 0 0 12px rgba(197,157,95,0)}100%{box-shadow:0 0 0 0 rgba(197,157,95,0)}}
+.bm-tog{display:inline-flex;gap:6px;margin-bottom:8px}.bm-tog span{padding:7px 18px;border-radius:999px;border:1.5px solid var(--gold);font:600 12px var(--sans);cursor:pointer}.bm-tog span.on{background:var(--gold);color:#fff}
+.bm svg{width:100%;max-width:300px;height:auto}.body{fill:#e9dcc6}
+.hs{fill:var(--gold);fill-opacity:.35;stroke:var(--gold);stroke-width:2;cursor:pointer;transition:.2s;transform-box:fill-box;transform-origin:center}
+.hs:hover,.hs.hot{fill-opacity:.9;transform:scale(1.35)}.hs.pulse{animation:pl 2s infinite}@keyframes pl{50%{fill-opacity:.7}}
+.bm [data-side=rear]{display:none}.bm.rear [data-side=front]{display:none}.bm.rear [data-side=rear]{display:inline}
 .bm-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.bm-chips a{border:1.5px solid var(--gold);border-radius:999px;padding:10px 18px;font:600 13px var(--sans);cursor:pointer;background:#fff}.bm-chips a:hover,.bm-chips a.hot{background:var(--gold);color:#fff;text-decoration:none}
 .zoomfx{position:fixed;inset:0;z-index:9999;pointer-events:none;background:radial-gradient(circle at var(--x) var(--y),#f8f7f4 0,#c59d5f 60%,#aa6d2b 100%);clip-path:circle(0 at var(--x) var(--y));transition:clip-path .75s cubic-bezier(.6,0,.2,1)}
 .zoomfx.go{clip-path:circle(150% at var(--x) var(--y))}
 @media(max-width:800px){.bm-grid{grid-template-columns:1fr}}
+
+.bm-img{position:relative;max-width:380px;margin:0 auto;line-height:0}.bm-img img{width:100%;height:auto;border-radius:12px;user-select:none}
+.hsb{position:absolute;width:11%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(197,157,95,.9);background:rgba(197,157,95,.18);cursor:pointer;padding:0;transition:.2s;animation:hsp 2.2s infinite}
+.hsb:hover,.hsb.hot{background:rgba(197,157,95,.55);transform:translate(-50%,-50%) scale(1.25);box-shadow:0 0 0 8px rgba(197,157,95,.25);animation:none}
+@keyframes hsp{0%{box-shadow:0 0 0 0 rgba(197,157,95,.55)}70%{box-shadow:0 0 0 14px rgba(197,157,95,0)}100%{box-shadow:0 0 0 0 rgba(197,157,95,0)}}
+.bm-pop{position:absolute;left:58%;top:2%;background:#fff;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:8px;display:flex;flex-direction:column;gap:2px;z-index:5;line-height:1.3}
+.bm-pop[hidden]{display:none}.bm-pop a{padding:9px 16px;border-radius:10px;font:600 13px var(--sans);white-space:nowrap}.bm-pop a:hover{background:var(--gold);color:#fff;text-decoration:none}
+.brand{display:flex;flex-direction:column;align-items:flex-start;line-height:1;text-decoration:none}.brand img{height:40px;width:auto;display:block}.brand small{font:600 9px var(--sans,system-ui);letter-spacing:.24em;text-transform:uppercase;color:#aa6d2b;margin-top:4px;padding-left:2px}
+
+.hst{display:flex;flex-direction:column;gap:2px;max-width:200px}.hst b{font:400 34px var(--serif);color:#f1dcb5}.hst span{font:500 12px/1.4 var(--sans);color:#eee}
+.sv{background:var(--bg)}.sv h2{font:400 36px var(--serif);margin:0 0 6px}.sv .sub{color:#666;margin:0 0 24px;font-size:14px}
+.sv-row{display:flex;gap:16px}.sv-card{flex:1;min-width:0;background:#fff;border-radius:14px;overflow:hidden;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.06);border-bottom:3px solid transparent;transition:.2s;color:inherit}
+.sv-card:hover,.sv-card.on{border-bottom-color:var(--gold);box-shadow:0 8px 22px rgba(0,0,0,.12);text-decoration:none}
+.sv-ph{aspect-ratio:4/3;background:linear-gradient(135deg,#e9dcc6,#c59d5f);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font:400 46px var(--serif);color:rgba(255,255,255,.85)}
+.sv-t{padding:14px 16px;font:400 19px var(--serif)}.sv-card.on .sv-t,.sv-card:hover .sv-t{color:var(--brown)}.sv-t small{display:block;font:500 12px var(--sans);color:#888;margin-top:3px}
+.sv-pan{position:relative;background:#fff;border-radius:14px;margin-top:18px;padding:22px 26px;box-shadow:0 8px 28px rgba(0,0,0,.1);border-top:3px solid var(--gold);min-height:120px}
+.sv-pan:before{content:"";position:absolute;top:-12px;left:var(--cx,10%);width:20px;height:20px;background:#fff;border-left:3px solid var(--gold);border-top:3px solid var(--gold);transform:translateX(-50%) rotate(45deg)}
+.sv-pan h3{font:400 22px var(--serif);margin:0 0 12px;color:var(--brown)}.sv-list{columns:3;column-gap:28px;margin:0 0 14px;padding:0;list-style:none}
+.sv-list li{break-inside:avoid;padding:6px 0;border-bottom:1px solid #f0ebe0}.sv-list a{font:500 14px var(--sans)}.sv-list a:hover{color:var(--brown)}.sv-all{font:600 13px var(--sans);color:var(--brown)}
+@media(max-width:800px){.sv-row{flex-wrap:wrap}.sv-card{flex:0 0 calc(50% - 8px)}.sv-list{columns:1}}
+[dir=rtl] .dr-track{direction:ltr}[dir=rtl] .dr-card{direction:rtl}
 </style>
 <div style="width:100%;max-width:1280px;margin:0 auto;background:#fff">
 <div style="display:flex;align-items:center;justify-content:space-between;padding:0 64px;height:72px;border-bottom:1px solid #888">
-<a href="index.html" class="img" style="width:150px;height:40px"><span>LOGO</span></a>
+<a href="index.html" class="brand"><img src="/assets/logo.png" alt="TRUE ARTIS"><small>International Patients</small></a>
 <nav style="display:flex;gap:28px;font:500 14px system-ui"><a href="treatments.html">Treatments</a><a href="doctors.html">Doctors</a><a href="price-calculator.html">Price calculator</a><a href="plan-your-visit.html">Plan your visit</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
 <a href="contact.html" class="btn f">WhatsApp / Send an enquiry</a>
 </div>
 
 <div class="hero">
-<div class="hero-slides" id="heroSlides"></div><div class="hero-shade"></div>
-<button class="hs-arrow hs-prev" id="hsPrev" aria-label="Previous photo">&#8592;</button><button class="hs-arrow hs-next" id="hsNext" aria-label="Next photo">&#8594;</button><div class="hs-dots" id="hsDots"></div>
-<div class="tag" style="z-index:2">1 · Hero (rotating photos, text on the left)</div>
-<div class="img" style="position:absolute;z-index:2;top:28px;right:40px;width:84px;height:84px;border-radius:42px;background:rgba(255,255,255,.2);border-color:#ddd;color:#fff"><span style="background:transparent">BADGE</span></div>
-<div style="position:relative;z-index:2;max-width:520px;display:flex;flex-direction:column;gap:18px">
-<div style="font:600 11px system-ui;letter-spacing:.14em;text-transform:uppercase;color:#eee">Eyebrow: international patient services</div>
-<div style="font:700 56px/1.08 system-ui">Headline goes here, two or three lines</div>
-<div style="font:400 15px/1.6 system-ui;color:#eee">Short supporting paragraph: what you treat, who it is for, and what makes you different. Three or four lines.</div>
-<div style="display:flex;gap:14px;align-items:center;margin-top:6px"><a href="contact.html" class="btn f" style="background:#fff;color:#222;border-color:#fff">Primary button</a><a href="treatments.html" class="btn" style="color:#fff;border-color:#fff">Secondary button</a></div>
-<div style="display:flex;gap:28px;font:600 12px system-ui;color:#eee;margin-top:10px"><div>10,000+ patients</div><div>40+ countries</div><div>15+ years</div></div>
+<div class="tag">1 · Hero (full-width background photo, text on the left)</div>
+<div style="max-width:620px;display:flex;flex-direction:column;gap:18px">
+<div style="font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#f1dcb5">International patient services</div>
+<h1 style="font:400 54px/1.1 var(--serif);margin:0">Cosmetic surgery in India, with complete confidence.</h1>
+<div style="font:400 16px/1.65 var(--sans);color:#eee">A state-of-the-art hospital, quick turnaround, highly qualified surgeons and warm, attentive care. One team supports you from consultation, visa and accommodation through surgery and recovery.</div>
+<div style="display:flex;gap:14px;align-items:center;margin-top:6px;flex-wrap:wrap"><a href="contact.html" class="btn f">Request a private consultation</a><a href="price-calculator.html" class="btn" style="color:#fff;border-color:#fff;background:transparent">Try the price calculator</a></div>
+<div style="display:flex;gap:36px;margin-top:12px;flex-wrap:wrap"><div class="hst"><b>10,000+</b><span>Happy clients across India and worldwide</span></div><div class="hst"><b>25+</b><span>Years of experience</span></div></div>
 </div>
-<div style="position:absolute;z-index:2;left:64px;right:auto;bottom:36px;display:flex;background:#fff;border:1px solid #aaa;color:#222;max-width:1000px">
+<div style="position:absolute;left:64px;right:auto;bottom:36px;display:flex;background:#fff;border:1px solid #aaa;color:#222;max-width:1000px">
 <div style="background:#333;color:#fff;padding:18px 22px;min-width:170px;display:flex;flex-direction:column;gap:6px;font:700 14px system-ui">Plan your treatment<span style="font:400 11px system-ui;color:#ddd">Step 1 of 3</span></div>
-<div style="padding:14px 18px;display:flex;flex-direction:column;gap:8px"><div style="font:600 9px system-ui;letter-spacing:.12em;color:#555">WHICH TREATMENT</div><div style="display:flex;gap:8px"><div class="chip on">Treatment 1</div><div class="chip">Treatment 2</div><div class="chip">Treatment 3</div><div class="chip">Treatment 4</div><div class="chip">Not sure</div></div></div>
-<a href="contact.html" class="btn f" style="align-self:center;margin:0 18px">Begin my plan →</a>
+<div style="padding:14px 18px;display:flex;flex-direction:column;gap:8px"><div style="font:600 9px system-ui;letter-spacing:.12em;color:#555">WHICH TREATMENT</div><div style="display:flex;gap:8px"><a class="chip on" href="price-calculator.html?area=eyes">Face &amp; Neck</a><a class="chip" href="price-calculator.html?area=breast">Breast</a><a class="chip" href="price-calculator.html?area=body">Body</a><a class="chip" href="price-calculator.html?area=skin">Skin</a><a class="chip" href="price-calculator.html?area=hair">Hair</a></div></div>
+<a href="price-calculator.html" class="btn f" style="align-self:center;margin:0 18px;white-space:nowrap">Begin my plan →</a>
 </div>
 </div>
 
@@ -115,7 +125,11 @@ nav{font-family:var(--sans)!important}
 <div class="dr-track" id="drTrack"></div>
 </div>
 
-<div class="sec bm" id="bm" style="padding-top:56px;padding-bottom:56px"><div class="tag">Price calculator</div><div class="bm-grid"><div class="bm-fig"><div class="bm-img"><img src="/assets/body-map.png" alt="Body map. Tap a glowing circle to choose an area."><button type="button" class="hs" data-area="face" aria-label="Face, eyes, nose & hair" style="left:49.8%;top:6.9%;width:11.5%"><span>Face, eyes, nose & hair</span></button><button type="button" class="hs" data-area="face" aria-label="Face & neck" style="left:49.8%;top:15.2%;width:11.5%"><span>Face & neck</span></button><button type="button" class="hs" data-area="body" aria-label="Shoulders & arms" style="left:35.8%;top:23.6%;width:11.5%"><span>Shoulders & arms</span></button><button type="button" class="hs" data-area="body" aria-label="Shoulders & arms" style="left:63.2%;top:23.6%;width:11.5%"><span>Shoulders & arms</span></button><button type="button" class="hs" data-area="breast" aria-label="Breast & chest" style="left:42.0%;top:28.8%;width:11.5%"><span>Breast & chest</span></button><button type="button" class="hs" data-area="breast" aria-label="Breast & chest" style="left:58.0%;top:28.8%;width:11.5%"><span>Breast & chest</span></button><button type="button" class="hs" data-area="body" aria-label="Abdomen & body contouring" style="left:49.8%;top:36.2%;width:11.5%"><span>Abdomen & body contouring</span></button><button type="button" class="hs" data-area="buttocks" aria-label="Hips & buttocks" style="left:38.0%;top:42.1%;width:11.5%"><span>Hips & buttocks</span></button><button type="button" class="hs" data-area="buttocks" aria-label="Hips & buttocks" style="left:60.8%;top:42.1%;width:11.5%"><span>Hips & buttocks</span></button><button type="button" class="hs" data-area="body" aria-label="Lower abdomen" style="left:49.8%;top:48.3%;width:11.5%"><span>Lower abdomen</span></button><button type="button" class="hs" data-area="buttocks" aria-label="Thighs & legs" style="left:34.8%;top:65.0%;width:11.5%"><span>Thighs & legs</span></button><button type="button" class="hs" data-area="body" aria-label="Inner thighs" style="left:49.8%;top:66.0%;width:11.5%"><span>Inner thighs</span></button><button type="button" class="hs" data-area="buttocks" aria-label="Thighs & legs" style="left:64.8%;top:65.0%;width:11.5%"><span>Thighs & legs</span></button></div><p class="bm-hint">Tap a glowing circle</p></div><div><div class="eyebrow" style="font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--brown)">Price calculator</div><h2>Where would you like to start?</h2><p>Tap the area of the body you are interested in. We will take you straight to the price calculator for that area, where you can pick your procedure, options, stay and more.</p><div class="bm-chips"><a data-area="eyes" href="price-calculator.html?area=eyes">Eyes</a><a data-area="nose" href="price-calculator.html?area=nose">Nose</a><a data-area="face" href="price-calculator.html?area=face">Face & neck</a><a data-area="breast" href="price-calculator.html?area=breast">Breast & chest</a><a data-area="body" href="price-calculator.html?area=body">Body contouring</a><a data-area="buttocks" href="price-calculator.html?area=buttocks">Buttocks, hips & legs</a><a data-area="hair" href="price-calculator.html?area=hair">Hair</a><a data-area="skin" href="price-calculator.html?area=skin">Skin & non-surgical</a></div></div></div></div>
+<div class="sec sv" id="sv" style="padding-top:56px;padding-bottom:56px"><div class="tag">Our services (hover or tap a category)</div>
+<h2>Our services</h2><p class="sub">Hover over or tap a category to see its procedures.</p>
+<div class="sv-row" id="svRow"></div><div class="sv-pan" id="svPan"></div></div>
+
+<div class="sec bm" id="bm" style="padding-top:56px;padding-bottom:56px"><div class="tag">Body map (click an area to open the price calculator)</div><div class="bm-grid"><div class="bm-fig"><div class="bm-img"><img src="/assets/body-map.png" alt="Body map. Tap a glowing area." draggable="false"><button class="hsb" data-area="face" data-pop="1" style="left:49.5%;top:6.9%" title="Eyes, nose, hair & face" aria-label="Eyes, nose, hair & face"></button><button class="hsb" data-area="face" style="left:49.5%;top:15.2%" title="Face & neck" aria-label="Face & neck"></button><button class="hsb" data-area="body" style="left:35.0%;top:23.6%" title="Shoulders & arms" aria-label="Shoulders & arms"></button><button class="hsb" data-area="body" style="left:63.9%;top:23.6%" title="Shoulders & arms" aria-label="Shoulders & arms"></button><button class="hsb" data-area="breast" style="left:41.6%;top:29.0%" title="Breast & chest" aria-label="Breast & chest"></button><button class="hsb" data-area="breast" style="left:58.4%;top:29.0%" title="Breast & chest" aria-label="Breast & chest"></button><button class="hsb" data-area="body" style="left:49.5%;top:36.2%" title="Abdomen" aria-label="Abdomen"></button><button class="hsb" data-area="body" style="left:30.8%;top:37.1%" title="Arms" aria-label="Arms"></button><button class="hsb" data-area="body" style="left:69.2%;top:37.1%" title="Arms" aria-label="Arms"></button><button class="hsb" data-area="body" style="left:37.4%;top:42.1%" title="Waist & flanks" aria-label="Waist & flanks"></button><button class="hsb" data-area="body" style="left:61.3%;top:42.1%" title="Waist & flanks" aria-label="Waist & flanks"></button><button class="hsb" data-area="body" style="left:49.5%;top:48.3%" title="Lower abdomen" aria-label="Lower abdomen"></button><button class="hsb" data-area="buttocks" style="left:33.9%;top:64.8%" title="Hips & thighs" aria-label="Hips & thighs"></button><button class="hsb" data-area="body" style="left:49.5%;top:65.5%" title="Body contouring" aria-label="Body contouring"></button><button class="hsb" data-area="buttocks" style="left:65.5%;top:64.8%" title="Hips & thighs" aria-label="Hips & thighs"></button><div class="bm-pop" id="bmPop" hidden><a data-area="eyes" href="price-calculator.html?area=eyes">Eyes</a><a data-area="nose" href="price-calculator.html?area=nose">Nose</a><a data-area="hair" href="price-calculator.html?area=hair">Hair</a><a data-area="face" href="price-calculator.html?area=face">Face & neck</a><a data-area="skin" href="price-calculator.html?area=skin">Skin</a></div></div></div><div><div class="eyebrow" style="font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--brown)">Price calculator</div><h2>Where would you like to start?</h2><p>Tap the area of the body you are interested in. We will take you straight to the price calculator for that area, where you can pick your procedure, options, stay and more.</p><div class="bm-chips"><a data-area="eyes" href="price-calculator.html?area=eyes">Eyes</a><a data-area="nose" href="price-calculator.html?area=nose">Nose</a><a data-area="face" href="price-calculator.html?area=face">Face & neck</a><a data-area="breast" href="price-calculator.html?area=breast">Breast & chest</a><a data-area="body" href="price-calculator.html?area=body">Body contouring</a><a data-area="buttocks" href="price-calculator.html?area=buttocks">Buttocks, hips & legs</a><a data-area="hair" href="price-calculator.html?area=hair">Hair</a><a data-area="skin" href="price-calculator.html?area=skin">Skin & non-surgical</a></div></div></div></div>
 
 <div class="sec">
 <div class="tag">3 · Treatments grid (links to each treatment page)</div>
@@ -172,9 +186,7 @@ nav{font-family:var(--sans)!important}
      +'<div class="dr-photo" data-i="'+i+'">'+ini+'</div>'
      +'<h3 class="dr-name">'+esc(d.name)+'</h3>'
      +'<div class="dr-deg">'+esc(d.degrees)+'</div>'
-     +'<div class="dr-role">'+esc(d.role)+'</div>'
-     +'<div class="dr-exp"><b>'+esc(d.exp||'')+'</b> experience'+(d.cases?' · <b>'+esc(d.cases)+'</b> cases':'')+'</div>'
-     +'<div class="dr-tags">'+(d.special||[]).slice(0,4).map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div>'
+     +'<div class="dr-role">'+esc(d.role)+'</div>'+(d.exp?'<div class="dr-role"><b>'+d.exp+' years of experience</b></div>':'')+((d.procs&&d.procs.length)?'<div class="dr-role">Specialises in '+esc(d.procs.slice(0,3).join(', '))+'</div>':'')
      +'<span class="dr-link">View profile &rarr;</span></a>';
   }).join('');
   Array.prototype.forEach.call(t.querySelectorAll('.dr-photo'),function(box){
@@ -192,28 +204,8 @@ nav{font-family:var(--sans)!important}
 </script>
 <script>
 (function(){
-  /* EDIT HERE: hero photos in order. First one is shown first. Upload new photos to public/assets and add them here. */
-  var PHOTOS=['/assets/hero.jpg','/assets/hero-2.jpg','/assets/hero-3.jpg','/assets/hero-4.jpg','/assets/hero-5.jpg'];
-  var SECONDS=3;
-  var box=document.getElementById('heroSlides'),dots=document.getElementById('hsDots');if(!box)return;
-  var cur=0,timer=null,slides=[],ds=[];
-  PHOTOS.forEach(function(u,i){
-    var d=document.createElement('div');d.className='hs-slide'+(i===0?' on':'');d.style.backgroundImage="url('"+u+"')";if(i===0)d.style.backgroundPosition='center top';box.appendChild(d);slides.push(d);
-    var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Photo '+(i+1));b.className=i===0?'on':'';b.onclick=function(){go(i,true)};dots.appendChild(b);ds.push(b);
-    if(i>0){var im=new Image();im.src=u}
-  });
-  function go(n,manual){slides[cur].classList.remove('on');ds[cur].classList.remove('on');cur=(n+slides.length)%slides.length;slides[cur].classList.add('on');ds[cur].classList.add('on');if(manual)restart()}
-  function restart(){clearInterval(timer);timer=setInterval(function(){go(cur+1)},SECONDS*1000)}
-  document.getElementById('hsNext').onclick=function(){go(cur+1,true)};
-  document.getElementById('hsPrev').onclick=function(){go(cur-1,true)};
-    restart();
-})();
-</script>
-<script>
-(function(){
-  var bm=document.getElementById('bm');if(!bm)return;
-  [].forEach.call(bm.querySelectorAll('.bm-tog span'),function(t){t.onclick=function(){
-    [].forEach.call(bm.querySelectorAll('.bm-tog span'),function(x){x.classList.remove('on')});t.classList.add('on');bm.classList.toggle('rear',t.getAttribute('data-s')==='rear')}});
+  var bm=document.getElementById('bm');if(!bm)return;var pop=document.getElementById('bmPop');
+  function all(q){return [].slice.call(bm.querySelectorAll(q))}
   function go(area,x,y){
     var url='price-calculator.html?area='+area+'&from=map';
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){location.href=url;return}
@@ -222,13 +214,35 @@ nav{font-family:var(--sans)!important}
     requestAnimationFrame(function(){fx.classList.add('go');document.body.style.transform='scale(2.4)';document.body.style.opacity='0'});
     setTimeout(function(){location.href=url},720);
   }
-  [].forEach.call(bm.querySelectorAll('.hs'),function(h){
-    h.addEventListener('click',function(e){go(h.getAttribute('data-area'),e.clientX,e.clientY)});
-    h.addEventListener('mouseenter',function(){var a=h.getAttribute('data-area');[].forEach.call(bm.querySelectorAll('.bm-chips a'),function(c){c.classList.toggle('hot',c.getAttribute('data-area')===a)})});
-    h.addEventListener('mouseleave',function(){[].forEach.call(bm.querySelectorAll('.bm-chips a'),function(c){c.classList.remove('hot')})});
+  all('.hsb').forEach(function(h){
+    h.addEventListener('click',function(e){e.stopPropagation();if(h.getAttribute('data-pop')){pop.hidden=!pop.hidden;return}pop.hidden=true;go(h.getAttribute('data-area'),e.clientX,e.clientY)});
+    h.addEventListener('mouseenter',function(){var a=h.getAttribute('data-area');all('.bm-chips a').forEach(function(c){c.classList.toggle('hot',c.getAttribute('data-area')===a)})});
+    h.addEventListener('mouseleave',function(){all('.bm-chips a').forEach(function(c){c.classList.remove('hot')})});
   });
-  [].forEach.call(bm.querySelectorAll('.bm-chips a'),function(c){c.addEventListener('click',function(e){e.preventDefault();go(c.getAttribute('data-area'),e.clientX,e.clientY)})});
+  all('.bm-chips a,.bm-pop a').forEach(function(c){c.addEventListener('click',function(e){e.preventDefault();go(c.getAttribute('data-area'),e.clientX,e.clientY)})});
+  document.addEventListener('click',function(){pop.hidden=true});
   window.addEventListener('pageshow',function(){document.body.style.transform='';document.body.style.opacity='';var z=document.querySelector('.zoomfx');if(z)z.remove()});
+})();
+</script>
+<script src="/assets/i18n.js"></script>
+<script src="/assets/calculator-data.js"></script>
+<script>
+(function(){
+  var C=window.CALC,row=document.getElementById('svRow'),pan=document.getElementById('svPan');if(!C||!row)return;
+  var CATS=[['Face & Neck','face-neck',['eyes','nose','face']],['Breast Surgeries','breast',['breast']],['Body Contouring','body',['body','buttocks']],['Non-Surgical','non-surgical',['skin']],['Hair','hair',['hair']]];
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  CATS.forEach(function(c){var seen={},l=[];C.areas.forEach(function(a){if(c[2].indexOf(a.id)<0)return;a.groups.forEach(function(g){if(!seen[g.n]){seen[g.n]=1;l.push(g.n)}})});c.push(l)});
+  row.innerHTML=CATS.map(function(c,i){return '<a class="sv-card" href="treatments.html" data-i="'+i+'"><div class="sv-ph" data-s="'+c[1]+'">'+c[0].charAt(0)+'</div><div class="sv-t"><span>'+c[0]+'</span><small>'+c[3].length+' types of procedure</small></div></a>'}).join('');
+  [].forEach.call(row.querySelectorAll('.sv-ph'),function(p){var u='/assets/services/'+p.getAttribute('data-s')+'.jpg',im=new Image();im.onload=function(){p.textContent='';p.style.backgroundImage='url('+u+')'};im.src=u});
+  function show(i){var c=CATS[i];
+    [].forEach.call(row.children,function(el,k){el.classList.toggle('on',k===i)});
+    var el=row.children[i],r=el.getBoundingClientRect(),pr=pan.getBoundingClientRect();pan.style.setProperty('--cx',Math.max(6,Math.min(94,((r.left+r.width/2)-pr.left)/pr.width*100))+'%');
+    var shown=c[3].slice(0,12);
+    pan.innerHTML='<h3><span>'+c[0]+'</span></h3><ul class="sv-list">'+shown.map(function(n){return '<li><a href="treatment-detail.html">'+esc(n)+'</a></li>'}).join('')+'</ul>'+(c[3].length>12?'<p style="margin:0 0 10px;color:#888;font-size:13px">+ '+(c[3].length-12)+' more</p>':'')+'<a class="sv-all" href="treatments.html"><span>View all</span> →</a>';
+  }
+  [].forEach.call(row.children,function(el,i){el.addEventListener('mouseenter',function(){show(i)});el.addEventListener('focus',function(){show(i)});
+    el.addEventListener('click',function(e){if(window.matchMedia('(hover:none)').matches&&!el.classList.contains('on')){e.preventDefault();show(i)}})});
+  show(0);window.addEventListener('resize',function(){var o=row.querySelector('.on');if(o)show(+o.getAttribute('data-i'))});
 })();
 </script>
 </body>

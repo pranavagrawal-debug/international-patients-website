@@ -107,7 +107,7 @@ nav{font-family:var(--sans)!important}
 
 /* ---- Your journey (how it works) ---- */
 .jr{background:#fff;padding:70px 64px 90px}
-.jr-pin{position:sticky;top:0;z-index:1;background:#fff;padding-top:12px}
+.jr-pin{position:sticky;top:var(--hh,72px);z-index:1;background:#fff;padding-top:12px}
 .jr-top{display:flex;gap:6px;margin-bottom:6px}
 .jr-tab{flex:1;text-align:left;background:none;border:0;padding:0;cursor:pointer;font:600 12px var(--sans);color:#999;transition:color .3s}
 .jr-tab i{display:block;height:3px;background:#e4ddd0;border-radius:2px;overflow:hidden;margin-bottom:10px}.jr-tab i b{display:block;height:100%;width:0;background:var(--gold)}
@@ -325,7 +325,7 @@ nav{font-family:var(--sans)!important}
   stack.innerHTML=PH.map(function(p,i){var n=p.steps.length,cols=n<=3?n:(n===6?3:4);
     return '<div class="jr-c'+(i===PH.length-1?' dark':'')+'" style="--i:'+i+'"><div class="jr-in"><div class="jr-head"><div class="jr-num">'+String(i+1).padStart(2,'0')+'</div><div><h3>'+esc(p.t)+'</h3><span>Steps '+p.n+'</span></div></div><p class="jr-note">'+esc(p.sub)+'</p><div class="jr-steps" style="--cols:'+cols+'">'+p.steps.map(function(s,k){return '<div class="jr-step'+((k%cols!==cols-1&&k<n-1)?' ln':'')+'"><div class="jr-no">'+s[0]+'</div><div class="jr-ic">'+s[1]+'</div><b>'+esc(s[2])+'</b><em>'+esc(s[3])+'</em><u>'+esc(s[4])+'</u></div>'}).join('')+'</div>'+(i===PH.length-1?'<div class="jr-tag">Heal, recover and experience India.</div>':'')+'</div></div>'}).join('');
   var cards=[].slice.call(stack.children),bars=[].slice.call(tabs.querySelectorAll('i b')),tb=[].slice.call(tabs.children);
-  var T0=200;function measure(){var pin=document.querySelector('.jr-pin');var m=window.innerWidth<=800?28:62;T0=pin.offsetHeight-m;stack.style.setProperty('--t0',T0+'px')}
+  var T0=200;function measure(){var pin=document.querySelector('.jr-pin'),nv=document.querySelector('nav'),hh=nv&&nv.parentElement?nv.parentElement.offsetHeight:0;var m=window.innerWidth<=800?28:62;sec.style.setProperty('--hh',hh+'px');T0=hh+pin.offsetHeight-m;stack.style.setProperty('--t0',T0+'px')}
   function topOf(i){return T0+i*12}
   function upd(){
     var act=0,vh=window.innerHeight;
@@ -346,7 +346,7 @@ nav{font-family:var(--sans)!important}
   window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',function(){measure();req()});
   tabs.addEventListener('click',function(e){var b=e.target.closest('.jr-tab');if(!b)return;var i=+b.getAttribute('data-i'),c=cards[i];
     var y=window.scrollY+c.getBoundingClientRect().top-topOf(i)+(i?window.innerHeight*0.5:-40);if(i===0)y=sec.getBoundingClientRect().top+window.scrollY;window.scrollTo({top:y,behavior:'smooth'})});
-  measure();upd();
+  measure();upd();window.addEventListener('load',function(){measure();upd()});setTimeout(function(){measure();upd()},400);
 })();
 </script>
 <script src="/assets/calculator-data.js"></script>

@@ -110,3 +110,55 @@ function build(){
 function init(){build();obs=new MutationObserver(function(){if(!busy)apply()});apply()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+
+/* ---- Responsive layer: phones, tablets, split-screen. Injected on every page. ---- */
+(function(){
+var css=`
+*{box-sizing:border-box}img,video,svg{max-width:100%}
+.bar,.h,.img,.card,[style*="width:"]{max-width:100%}
+html,body{max-width:100%;overflow-x:hidden}
+.ta-menu{display:none;background:#fff;border:1.5px solid #c59d5f;color:#222;border-radius:10px;font:600 13px Montserrat,system-ui,sans-serif;padding:9px 14px;cursor:pointer}
+@media(max-width:1100px){
+ .sec{padding-left:32px!important;padding-right:32px!important}
+ div[style*="padding:0 64px"]{padding-left:28px!important;padding-right:28px!important}
+ .hero{padding-left:32px!important;padding-right:32px!important}.hs-dots{right:32px!important}
+ [style*="grid-template-columns:repeat(5"]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ [style*="grid-template-columns:repeat(4"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:960px){
+ [style*="bottom:36px"][style*="z-index:2"]{left:20px!important;right:20px!important;flex-wrap:wrap;max-width:none!important}
+ [style*="bottom:36px"][style*="z-index:2"]>div{min-width:0!important}
+ [style*="bottom:36px"][style*="z-index:2"] div[style*="display:flex;gap:8px"]{flex-wrap:wrap}
+ [style*="bottom:36px"][style*="z-index:2"]>div:first-child{width:100%;flex-direction:row!important;justify-content:space-between;align-items:center}
+ [style*="bottom:36px"][style*="z-index:2"]>a.btn{margin:0 14px 14px!important}
+ .hero{padding-bottom:340px!important}.hs-arrow{display:none!important}.hs-dots{bottom:300px!important}
+ .ta-hdr{height:auto!important;min-height:64px;flex-wrap:wrap;gap:10px;padding-top:10px!important;padding-bottom:10px!important;position:relative}
+ .ta-hdr nav{display:none!important;order:5;width:100%;flex-direction:column;gap:0!important;background:#fff;border-top:1px solid #eee}
+ .ta-hdr.open nav{display:flex!important}
+ .ta-hdr nav a{padding:13px 4px;border-bottom:1px solid #f0ece3;font-size:15px}
+ .ta-hdr .ta-menu{display:block;margin-left:auto}
+ .ta-hdr>a.btn{display:none}
+ .ta-hdr.open>a.btn{display:block;order:6;width:100%}
+ .bm-grid{grid-template-columns:1fr!important}
+ [style*="grid-template-columns:repeat(3"],[style*="grid-template-columns:1fr 1fr"],[style*="grid-template-columns:2fr"],[style*="grid-template-columns:1fr 2fr"],[style*="grid-template-columns:3fr"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px!important}
+}
+@media(max-width:640px){
+ .sec{padding:44px 16px 40px!important}
+ div[style*="padding:0 64px"]{padding-left:14px!important;padding-right:14px!important}
+ .brand img{height:32px!important}.brand small{display:none}
+ .hero{padding:56px 16px 340px!important;min-height:560px}.hero h1{font-size:32px!important}.hero .lead{font-size:15px!important}.hs-dots{right:16px!important;bottom:300px!important}
+ [style*="grid-template-columns:repeat("],[style*="grid-template-columns:1fr"],[style*="grid-template-columns:2fr"],[style*="grid-template-columns:3fr"],[style*="grid-template-columns:minmax"]{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+ .jr-steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ h1{font-size:30px!important;line-height:1.15!important}h2{font-size:24px!important}
+ .btn{padding:12px 16px}
+ [style*="display:flex"][style*="gap"]:not(.ta-hdr):not(nav):not(.jr-top):not(.dr-track){flex-wrap:wrap}
+ table{display:block;overflow-x:auto}
+ input,select,textarea{max-width:100%;font-size:16px}
+}
+`;
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+function hdr(){var n=document.querySelector('nav');if(!n)return;var h=n.parentElement;if(!h||h.classList.contains('ta-hdr'))return;h.classList.add('ta-hdr');
+ var b=document.createElement('button');b.className='ta-menu';b.type='button';b.textContent='☰ Menu';b.setAttribute('aria-label','Menu');
+ b.onclick=function(){h.classList.toggle('open')};h.insertBefore(b,n.nextSibling)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hdr);else hdr();
+})();

@@ -194,11 +194,78 @@ nav{font-family:var(--sans)!important}
 <div class="card" style="flex-direction:row;gap:16px;align-items:center"><div class="img" style="width:96px;height:96px;border-radius:48px;flex:none"><span>PHOTO</span></div><div style="flex:1;display:flex;flex-direction:column;gap:9px"><div class="h" style="width:75%"></div><div class="bar" style="width:55%"></div><div class="bar" style="width:85%"></div></div></div><div class="card" style="flex-direction:row;gap:16px;align-items:center"><div class="img" style="width:96px;height:96px;border-radius:48px;flex:none"><span>PHOTO</span></div><div style="flex:1;display:flex;flex-direction:column;gap:9px"><div class="h" style="width:75%"></div><div class="bar" style="width:55%"></div><div class="bar" style="width:85%"></div></div></div><div class="card" style="flex-direction:row;gap:16px;align-items:center"><div class="img" style="width:96px;height:96px;border-radius:48px;flex:none"><span>PHOTO</span></div><div style="flex:1;display:flex;flex-direction:column;gap:9px"><div class="h" style="width:75%"></div><div class="bar" style="width:55%"></div><div class="bar" style="width:85%"></div></div></div>
 </div></div>
 
-<div class="sec" style="background:#f4f4f4">
-<div class="tag">6 · Patient stories (optional)</div>
-<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">
-<div class="card"><div class="bar"></div><div class="bar"></div><div class="bar" style="width:70%"></div><div style="display:flex;gap:10px;align-items:center;margin-top:8px"><div class="img" style="width:40px;height:40px;border-radius:20px;flex:none"></div><div class="bar" style="width:100px"></div></div></div><div class="card"><div class="bar"></div><div class="bar"></div><div class="bar" style="width:70%"></div><div style="display:flex;gap:10px;align-items:center;margin-top:8px"><div class="img" style="width:40px;height:40px;border-radius:20px;flex:none"></div><div class="bar" style="width:100px"></div></div></div><div class="card"><div class="bar"></div><div class="bar"></div><div class="bar" style="width:70%"></div><div style="display:flex;gap:10px;align-items:center;margin-top:8px"><div class="img" style="width:40px;height:40px;border-radius:20px;flex:none"></div><div class="bar" style="width:100px"></div></div></div>
-</div></div>
+<div class="sec ts" id="testimonials">
+<div class="ts-eyebrow">Testimonials</div>
+<h2 class="ts-h">Trusted by patients, in their own words</h2>
+<div class="ts-sum"><span class="ts-stars">★★★★★</span><b>5.0</b><span>Google reviews of True Artis · Delhi &amp; Gurgaon</span></div>
+<div class="ts-sub">International patients</div>
+<div class="ts-vids" id="tsVids"></div>
+<div class="ts-sub">Patients from India</div>
+<div class="ts-wrap"><button class="ts-arr" id="tsPrev" aria-label="Previous">‹</button><div class="ts-track" id="tsTrack"></div><button class="ts-arr" id="tsNext" aria-label="Next">›</button></div>
+<div class="ts-ba"><div class="ts-ba-t"><small>Rhinoplasty · Gurgaon patient</small><h3>Before and after</h3><p>Individual results vary. Your surgeon will discuss what is realistic for you at your consultation.</p></div>
+<figure><img loading="lazy" src="https://trueartis.com/assets/images/home/rhinoplastybefore4.png" alt="Rhinoplasty before"><figcaption>Before</figcaption></figure>
+<figure><img loading="lazy" src="https://trueartis.com/assets/images/home/rhinoplastyafter4.png" alt="Rhinoplasty after"><figcaption>After</figcaption></figure></div>
+<div class="ts-fine">Reviews shown are from True Artis patients treated in India, as published on trueartis.com.</div>
+</div>
+<style>
+.ts{background:#faf6ee;padding:72px 64px 60px;text-align:center}
+.ts-eyebrow{font:600 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--brown)}
+.ts-h{font:400 36px/1.15 var(--serif);margin:12px auto 14px;max-width:700px}
+.ts-sum{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:14px;color:#666;margin-bottom:34px}.ts-sum b{font:700 18px var(--sans);color:#222}.ts-stars{color:var(--gold);letter-spacing:2px;font-size:18px}
+.ts-sub{font:400 24px var(--serif);margin:10px 0 20px}
+.ts-vids{display:flex;justify-content:center;flex-wrap:wrap;gap:26px;margin-bottom:44px}
+.vt-card{width:270px;max-width:100%;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.10);text-align:left}
+.vt-box{position:relative;aspect-ratio:9/16;background:#1d1d1b}.vt-box video{width:100%;height:100%;object-fit:cover;display:block}
+.vt-play{position:absolute;inset:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.vt-play span{width:68px;height:68px;border-radius:50%;background:rgba(197,157,95,.95);color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;padding-left:5px;box-shadow:0 0 0 10px rgba(197,157,95,.3);transition:.2s}
+.vt-play:hover span{transform:scale(1.1)}.vt-box.playing .vt-play{display:none}
+.vt-meta{padding:14px 16px 16px}.vt-meta b{display:block;font:400 18px/1.3 var(--serif);margin-bottom:6px}
+.vt-tag{display:inline-block;background:#fbf4e6;color:var(--brown);border-radius:999px;padding:3px 12px;font:600 11px var(--sans)}
+.ts-vids:empty{display:none}
+.ts-v{background:#000;border-radius:18px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.15);text-align:left}.ts-v video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#111}.ts-v div{background:#fff;padding:12px 16px;font-size:13px;color:#555}.ts-v b{display:block;color:#222;font-size:14px}
+.ts-wrap{display:flex;align-items:center;gap:12px;max-width:1180px;margin:0 auto}
+.ts-track{flex:1;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:8px 4px 20px;scrollbar-width:none}.ts-track::-webkit-scrollbar{display:none}
+.ts-arr{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);background:#fff;font-size:24px;line-height:1;cursor:pointer;color:var(--brown)}.ts-arr:disabled{opacity:.35;cursor:default}
+.ts-c{flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start;background:#fff;border-radius:18px;padding:26px 24px;text-align:left;box-shadow:0 6px 24px rgba(60,40,10,.08);border:1px solid #efe5d2;display:flex;flex-direction:column;gap:12px}
+.ts-c .st{color:var(--gold);letter-spacing:2px}.ts-c q{quotes:none;font:400 16px/1.6 var(--sans);color:#333;flex:1}.ts-c q:before{content:"\201C";font:400 34px/0 var(--serif);color:var(--gold);vertical-align:-10px;margin-right:4px}
+.ts-p{display:flex;align-items:center;gap:12px;border-top:1px solid #f0e8d8;padding-top:14px}.ts-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#c59d5f,#aa6d2b);color:#fff;display:flex;align-items:center;justify-content:center;font:700 15px var(--sans);flex:none}
+.ts-p b{display:block;font:600 14px var(--sans)}.ts-p span{font-size:12px;color:#888}
+.ts-ba{max-width:900px;margin:34px auto 0;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:18px;align-items:center;text-align:left;background:#fff;border-radius:20px;padding:22px;border:1px solid #efe5d2}
+.ts-ba small{font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--brown)}.ts-ba h3{font:400 24px var(--serif);margin:8px 0}.ts-ba p{font-size:12.5px;color:#777;line-height:1.55;margin:0}
+.ts-ba figure{margin:0;position:relative}.ts-ba img{width:100%;border-radius:12px;display:block;aspect-ratio:1/1;object-fit:cover}.ts-ba figcaption{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font:600 11px var(--sans);padding:4px 10px;border-radius:999px}
+.ts-fine{font-size:12px;color:#999;margin-top:22px}
+@media(max-width:1000px){.ts{padding:56px 28px 48px}.ts-c{flex-basis:calc((100% - 20px)/2)}.ts-ba{grid-template-columns:1fr 1fr}.ts-ba-t{grid-column:1/-1}}
+@media(max-width:640px){.ts{padding:44px 14px 40px}.ts-h{font-size:26px}.ts-c{flex-basis:88%}.ts-arr{display:none}.ts-ba{padding:16px}}
+</style>
+<script>
+(function(){
+/* Add video testimonials here: {src:'/assets/patient-1.mp4',poster:'/assets/patient-1.jpg',name:'Patient name',tx:'Procedure · Country'} */
+var VIDEOS=[{file:'/assets/testimonials/patient-1.mp4',poster:'/assets/testimonials/patient-1.jpg',title:'A Russian patient shares her experience',country:'Russia'},{file:'/assets/testimonials/patient-2.mp4',poster:'/assets/testimonials/patient-2.jpg',title:'A Russian patient shares her experience',country:'Russia'}];
+var T=[
+['Ali Ali','Gynecomastia surgery','I had gynecomastia surgery and the experience was excellent. Smooth recovery and natural-looking results.'],
+['Khushi Mishra','Plastic surgery','Excellent plastic surgery experience with natural-looking results. Thank you Dr. Ritesh and Dr. Hitesh.'],
+['Hiyank Bhardwaj','Gynecomastia treatment','Went for gynecomastia treatment with Dr. Ritesh and I\u2019m fully satisfied. Would highly recommend the clinic for aesthetic surgery.'],
+['Manish Kumar','Plastic surgery','I\u2019m very happy with my plastic surgery results. The doctor listened patiently and recovery was smooth.'],
+['Sushil Kumar','Aesthetic surgery','I underwent aesthetic surgery and had a very positive experience. Everything was handled professionally from consultation to recovery.'],
+['Deepak Verma','Cosmetic surgery','Amazing experience at TRUE Hospitals. The medical team is very professional and caring.'],
+['Bajrang Kargwal','Burn injury, plastic surgery OPD','Dr. Hitesh carefully examined the burn area, explained the treatment clearly and guided me well. Thank you TRUE Hospital.']
+];
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var tr=document.getElementById('tsTrack');if(!tr)return;
+tr.innerHTML=T.map(function(t){return '<div class="ts-c"><div class="st">\u2605\u2605\u2605\u2605\u2605</div><q>'+esc(t[2])+'</q><div class="ts-p"><div class="ts-av">'+esc(t[0].charAt(0))+'</div><div><b>'+esc(t[0])+'</b><span>'+esc(t[1])+' · Google review</span></div></div></div>'}).join('');
+var vw=document.getElementById('tsVids');
+vw.innerHTML=VIDEOS.map(function(v){return '<div class="vt-card"><div class="vt-box"><video preload="none" playsinline poster="'+esc(v.poster)+'"><source src="'+esc(v.file)+'" type="video/mp4"></video><button class="vt-play" aria-label="Play video"><span>&#9658;</span></button></div><div class="vt-meta"><b>'+esc(v.title)+'</b><span class="vt-tag">'+esc(v.country)+'</span></div></div>'}).join('');
+[].forEach.call(vw.querySelectorAll('.vt-box'),function(box){var vid=box.querySelector('video');box.querySelector('.vt-play').onclick=function(){[].forEach.call(vw.querySelectorAll('video'),function(o){if(o!==vid)o.pause()});box.classList.add('playing');vid.controls=true;vid.play()}});
+var P=document.getElementById('tsPrev'),N=document.getElementById('tsNext');
+function step(){var c=tr.firstElementChild;return c?c.offsetWidth+20:300}
+function st(){P.disabled=tr.scrollLeft<=2;N.disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-2}
+P.onclick=function(){tr.scrollBy({left:-step()})};N.onclick=function(){tr.scrollBy({left:step()})};
+tr.addEventListener('scroll',st,{passive:true});st();
+var auto=setInterval(function(){if(document.hidden)return;if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)tr.scrollTo({left:0});else tr.scrollBy({left:step()})},5000);
+tr.addEventListener('pointerdown',function(){clearInterval(auto)});
+})();
+</script>
+</div>
 
 <div class="sec" style="display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;background:#e6e6e6">
 <div class="tag">7 · Closing call to action</div>

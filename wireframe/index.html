@@ -201,10 +201,12 @@ nav{font-family:var(--sans)!important}
 <div class="ts-sub">International patients</div>
 <div class="ts-vids" id="tsVids"></div>
 <div class="ts-sub">Patients from India</div>
-<div class="ts-wrap"><button class="ts-arr" id="tsPrev" aria-label="Previous">‹</button><div class="ts-track" id="tsTrack"></div><button class="ts-arr" id="tsNext" aria-label="Next">›</button></div>
+<div class="ts-gal" id="tsGal"></div>
 <div class="ts-ba"><div class="ts-ba-t"><small>Rhinoplasty · Gurgaon patient</small><h3>Before and after</h3><p>Individual results vary. Your surgeon will discuss what is realistic for you at your consultation.</p></div>
 <figure><img loading="lazy" src="https://trueartis.com/assets/images/home/rhinoplastybefore4.png" alt="Rhinoplasty before"><figcaption>Before</figcaption></figure>
 <figure><img loading="lazy" src="https://trueartis.com/assets/images/home/rhinoplastyafter4.png" alt="Rhinoplasty after"><figcaption>After</figcaption></figure></div>
+<div class="ts-sub2">What our patients say</div>
+<div class="ts-wrap"><button class="ts-arr" id="tsPrev" aria-label="Previous">‹</button><div class="ts-track" id="tsTrack"></div><button class="ts-arr" id="tsNext" aria-label="Next">›</button></div>
 <div class="ts-fine">Reviews shown are from True Artis patients treated in India, as published on trueartis.com.</div>
 </div>
 <style>
@@ -213,9 +215,14 @@ nav{font-family:var(--sans)!important}
 .ts-h{font:400 36px/1.15 var(--serif);margin:12px auto 14px;max-width:700px}
 .ts-sum{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:14px;color:#666;margin-bottom:34px}.ts-sum b{font:700 18px var(--sans);color:#222}.ts-stars{color:var(--gold);letter-spacing:2px;font-size:18px}
 .ts-sub{font:400 24px var(--serif);margin:10px 0 20px}
-.ts-vids{display:flex;justify-content:center;flex-wrap:wrap;gap:26px;margin-bottom:44px}
-.vt-card{width:270px;max-width:100%;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.10);text-align:left}
-.vt-box{position:relative;aspect-ratio:9/16;background:#1d1d1b}.vt-box video{width:100%;height:100%;object-fit:cover;display:block}
+.ts-sub2{font:400 20px var(--serif);color:var(--brown);margin:34px 0 14px}
+.ts-gal{columns:3 260px;column-gap:18px;max-width:1100px;margin:0 auto 22px}
+.ts-gal figure{margin:0 0 18px;break-inside:avoid;position:relative;background:#fff;border-radius:14px;overflow:hidden;border:1px solid #efe5d2}.ts-gal img{display:block;width:100%;height:auto}.ts-gal figcaption{padding:9px 14px;font:600 12px var(--sans);color:var(--brown);text-align:left}
+.ts-vids{display:flex;justify-content:center;flex-wrap:wrap;gap:30px;margin-bottom:44px}
+.vt-card{width:380px;max-width:100%;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.10);text-align:left}
+.vt-box{position:relative;aspect-ratio:3/4;background:#1d1d1b}.vt-box video{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.vt-box video::cue{font:600 15px var(--sans);background:rgba(0,0,0,.65);color:#fff}
+.vt-snd{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.65);color:#fff;border:0;border-radius:999px;padding:8px 14px;font:600 12px var(--sans);cursor:pointer;z-index:2}.vt-box.sound .vt-snd{display:none}
 .vt-play{position:absolute;inset:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 .vt-play span{width:68px;height:68px;border-radius:50%;background:rgba(197,157,95,.95);color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;padding-left:5px;box-shadow:0 0 0 10px rgba(197,157,95,.3);transition:.2s}
 .vt-play:hover span{transform:scale(1.1)}.vt-box.playing .vt-play{display:none}
@@ -254,8 +261,17 @@ function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 var tr=document.getElementById('tsTrack');if(!tr)return;
 tr.innerHTML=T.map(function(t){return '<div class="ts-c"><div class="st">\u2605\u2605\u2605\u2605\u2605</div><q>'+esc(t[2])+'</q><div class="ts-p"><div class="ts-av">'+esc(t[0].charAt(0))+'</div><div><b>'+esc(t[0])+'</b><span>'+esc(t[1])+' · Google review</span></div></div></div>'}).join('');
 var vw=document.getElementById('tsVids');
-vw.innerHTML=VIDEOS.map(function(v){return '<div class="vt-card"><div class="vt-box"><video preload="none" playsinline poster="'+esc(v.poster)+'"><source src="'+esc(v.file)+'" type="video/mp4"></video><button class="vt-play" aria-label="Play video"><span>&#9658;</span></button></div><div class="vt-meta"><b>'+esc(v.title)+'</b><span class="vt-tag">'+esc(v.country)+'</span></div></div>'}).join('');
-[].forEach.call(vw.querySelectorAll('.vt-box'),function(box){var vid=box.querySelector('video');box.querySelector('.vt-play').onclick=function(){[].forEach.call(vw.querySelectorAll('video'),function(o){if(o!==vid)o.pause()});box.classList.add('playing');vid.controls=true;vid.play()}});
+vw.innerHTML=VIDEOS.map(function(v){return '<div class="vt-card"><div class="vt-box"><video muted loop playsinline preload="metadata" poster="'+esc(v.poster)+'"><source src="'+esc(v.file)+'" type="video/mp4">'+(v.vtt?'<track kind="captions" srclang="en" label="English" src="'+esc(v.vtt)+'" default>':'')+'</video><button class="vt-snd" type="button">\uD83D\uDD0A Tap for sound</button></div><div class="vt-meta"><b>'+esc(v.title)+'</b><span class="vt-tag">'+esc(v.country)+'</span></div></div>'}).join('');
+var vids=[].slice.call(vw.querySelectorAll('video'));
+[].forEach.call(vw.querySelectorAll('.vt-box'),function(box){var vid=box.querySelector('video');
+ function sound(){vids.forEach(function(o){if(o!==vid){o.muted=true;o.parentNode.classList.remove('sound');o.parentNode.querySelector('.vt-snd')&&0}});
+  box.classList.add('sound');vid.muted=false;vid.controls=true;vid.currentTime=0;vid.play()}
+ box.querySelector('.vt-snd').onclick=sound;
+ vid.addEventListener('click',function(){if(!box.classList.contains('sound'))sound()});
+ var tt=vid.textTracks;if(tt&&tt[0])tt[0].mode='showing'});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}else v.pause()})},{threshold:.35});vids.forEach(function(v){io.observe(v)})}else{vids.forEach(function(v){v.play()})}
+var G=[['https://trueartis.com/assets/images/before-after/1.webp','Facial contouring · Gurgaon patient'],['https://trueartis.com/assets/images/before-after/2.webp','Body contouring · Delhi patient'],['https://trueartis.com/assets/images/Rhino.webp','Rhinoplasty · Gurgaon patient'],['https://trueartis.com/assets/images/before-after/3.webp','Aesthetic surgery · True Artis patient'],['https://trueartis.com/assets/images/before-after/4.webp','Cosmetic surgery · True Artis patient']];
+var gl=document.getElementById('tsGal');if(gl)gl.innerHTML=G.map(function(g){return '<figure><img loading="lazy" src="'+esc(g[0])+'" alt="'+esc(g[1])+'" onerror="this.parentNode.style.display=\'none\'"><figcaption>'+esc(g[1])+'</figcaption></figure>'}).join('');
 var P=document.getElementById('tsPrev'),N=document.getElementById('tsNext');
 function step(){var c=tr.firstElementChild;return c?c.offsetWidth+20:300}
 function st(){P.disabled=tr.scrollLeft<=2;N.disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-2}

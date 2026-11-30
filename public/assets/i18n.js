@@ -175,7 +175,7 @@ var ic={
 var css=`
 html{scroll-padding-top:96px;scroll-behavior:smooth}
 .ta-hdr{position:sticky!important;top:0;z-index:200;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.08)}
-.ta-hdr nav{gap:22px!important}.ta-hdr nav a,.ta-hdr>a.btn,.ta-hdr .brand small,.langbox button{white-space:nowrap}.ta-hdr .langbox{flex:none}
+.ta-hdr nav{display:flex;flex:1 1 auto;justify-content:space-evenly;gap:0!important;padding:0 12px;min-width:0}.ta-hdr nav a{padding:0 8px}.ta-hdr nav a,.ta-hdr>a.btn,.ta-hdr .brand small,.langbox button{white-space:nowrap}.ta-hdr .langbox{flex:none}
 .ta-hdr nav a.cur{color:#aa6d2b;font-weight:700}
 .ta-float{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:300;display:flex;flex-direction:column;gap:10px}
 .ta-float a{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .2s;text-decoration:none!important;position:relative}
@@ -200,7 +200,8 @@ html{scroll-padding-top:96px;scroll-behavior:smooth}
 .ta-soc{display:flex;gap:10px;margin-top:16px}.ta-soc a{width:40px;height:40px;border-radius:50%;border:1px solid #5a4a33;display:flex;align-items:center;justify-content:center}.ta-soc a:hover{background:#aa6d2b}
 .ta-ct div{margin:0 0 12px}.ta-ct b{color:#fff;display:block}
 .ta-legal{border-top:1px solid #2a2218;text-align:center;padding:18px 20px;font-size:12px;color:#9a8f7e}
-@media(max-width:1200px){.ta-hdr nav{gap:14px!important}.ta-hdr nav a{font-size:13px!important}.ta-hdr>a.btn{padding:10px 12px!important;font-size:12px!important}}
+@media(max-width:1200px){.ta-hdr{height:auto!important;min-height:64px;flex-wrap:wrap;gap:10px;padding-top:10px!important;padding-bottom:10px!important}.ta-hdr nav{display:none!important;order:5;width:100%;flex:none;flex-direction:column;justify-content:flex-start;padding:0;background:#fff;border-top:1px solid #eee}.ta-hdr.open nav{display:flex!important}.ta-hdr nav a{padding:13px 4px;border-bottom:1px solid #f0ece3;font-size:15px!important}.ta-hdr .ta-menu{display:block;margin-left:auto}.ta-hdr>a.btn{display:none}.ta-hdr.open>a.btn{display:block;order:6;width:100%}}
+@media(max-width:1280px){.ta-hdr nav{gap:0!important}.ta-hdr nav a{padding:0 6px}.ta-hdr nav a{font-size:13px!important}.ta-hdr>a.btn{padding:10px 12px!important;font-size:12px!important}}
 @media(max-width:960px){.ta-fg{grid-template-columns:1fr 1fr;padding:40px 28px 24px}.ta-cta{padding:36px 28px}.hs-next{right:76px!important}}
 @media(max-width:640px){.ta-fg{grid-template-columns:1fr;padding:34px 18px 20px}.ta-cta{padding:30px 18px}.ta-cta h3{font-size:23px}
  .ta-float{right:8px;gap:8px}.ta-float a{width:42px;height:42px}.ta-float a:after{display:none}}
@@ -208,7 +209,7 @@ html{scroll-padding-top:96px;scroll-behavior:smooth}
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 function chrome(){
  var n=document.querySelector('nav');
- if(n){var here=location.pathname.split('/').pop()||'index.html',tr=[['Doctors','index.html#doctors'],['Treatments','index.html#sv'],['Price calculator','price-calculator.html'],['Plan your visit','index.html#journey'],['FAQ','faq.html'],['Contact','contact.html']];
+ if(n){var here=location.pathname.split('/').pop()||'index.html',tr=[['Doctors','index.html#doctors'],['Treatments','index.html#sv'],['Price calculator','price-calculator.html'],['Plan your visit','index.html#journey'],['Testimonials','index.html#testimonials'],['FAQ','faq.html'],['Contact','contact.html']];
   n.innerHTML=tr.map(function(t){var p=t[1].split('#')[0];return '<a href="'+t[1]+'"'+((p===here&&t[1].indexOf('#')<0)?' class="cur"':'')+'>'+t[0]+'</a>'}).join('');
   var hb=n.parentElement.querySelector('a.btn');if(hb){hb.href=WA;hb.target='_blank';hb.rel='noopener'}}
  /* remove placeholder footers */
@@ -217,7 +218,7 @@ function chrome(){
  var f=document.createElement('footer');f.className='ta-foot';
  f.innerHTML='<div class="ta-cta"><div><small>Begin your journey</small><h3>Start your cosmetic surgery <i>journey in India</i> today</h3><p>Talk to our international patient team. No commitment, just clarity.</p></div><div class="bs"><a class="ta-b g" href="'+WA+'" target="_blank" rel="noopener">Chat on WhatsApp →</a><a class="ta-b o" href="contact.html">Send an enquiry</a></div></div>'
  +'<div class="ta-fg"><div><img src="/assets/logo.png" alt="TRUE ARTIS"><p>Hospital-grade plastic and cosmetic surgery across Gurgaon and Delhi, India. Senior MCh surgeons. Transparent care for international patients.</p><div class="ta-soc"><a href="'+IG+'" target="_blank" rel="noopener" aria-label="Instagram">'+ic.ig+'</a><a href="'+YT+'" target="_blank" rel="noopener" aria-label="YouTube">'+ic.yt+'</a><a href="'+WA+'" target="_blank" rel="noopener" aria-label="WhatsApp">'+ic.wa.replace('width="24" height="24"','width="20" height="20"')+'</a><a href="'+EM+'" aria-label="Email">'+ic.em+'</a></div></div>'
- +'<div><h4>Quick links</h4><ul><li><a href="index.html">Home</a></li><li><a href="index.html#doctors">Our doctors</a></li><li><a href="index.html#sv">Treatments</a></li><li><a href="price-calculator.html">Price calculator</a></li><li><a href="index.html#journey">Plan your visit</a></li><li><a href="faq.html">FAQs</a></li><li><a href="contact.html">Contact</a></li></ul></div>'
+ +'<div><h4>Quick links</h4><ul><li><a href="index.html">Home</a></li><li><a href="index.html#doctors">Our doctors</a></li><li><a href="index.html#sv">Treatments</a></li><li><a href="price-calculator.html">Price calculator</a></li><li><a href="index.html#journey">Plan your visit</a></li><li><a href="index.html#testimonials">Testimonials</a></li><li><a href="faq.html">FAQs</a></li><li><a href="contact.html">Contact</a></li></ul></div>'
  +'<div><h4>Our services</h4><ul><li><a href="index.html#sv">Face &amp; neck</a></li><li><a href="index.html#sv">Breast surgeries</a></li><li><a href="index.html#sv">Body contouring</a></li><li><a href="index.html#sv">Non-surgical</a></li><li><a href="index.html#sv">Hair restoration</a></li></ul></div>'
  +'<div class="ta-ct"><h4>Contact us</h4><div><b>WhatsApp / phone</b><a href="'+WA+'" target="_blank" rel="noopener">+91 92204 72227</a></div><div><b>Email</b><a href="'+EM+'">hello@trueartis.com</a></div><div><b>Gurgaon</b>Near 372, Artemis Hospital Rd, Wazirabad, Sector 52, Gurugram, Haryana 122003</div><div><b>Delhi</b>15 A, Ring Rd, Vikram Vihar, Lajpat Nagar 4, New Delhi, Delhi 110024</div></div></div>'
  +'<div class="ta-legal">© True Artis · International patient services · Cosmetic &amp; plastic surgery in Delhi, Gurgaon, India</div>';

@@ -437,11 +437,12 @@ tr.addEventListener('pointerdown',function(){clearInterval(auto)});
   /* EDIT HERE: thumbnails. These are the clinic's own pictures from trueartis.com. To use your own, upload to public/assets/services/ and put the path here. */
   var THUMB={'face-neck':'https://trueartis.com/assets/images/FACE-%26-Neck.webp','breast':'/assets/breast.jpg','body':'https://trueartis.com/assets/images/body-contouring-true-artis.png','non-surgical':'https://trueartis.com/assets/images/non-surgical-skin-true-artis.png','hair':'https://trueartis.com/assets/images/Hair-Restoration.webp'};
   [].forEach.call(row.querySelectorAll('.sv-ph'),function(p){var u=THUMB[p.getAttribute('data-s')],im=new Image();im.onload=function(){p.textContent='';p.style.backgroundImage="url('"+u+"')"};im.src=u});
+  function slugOf(n){var t=n.toLowerCase();if(t.indexOf('liposuction')>=0)return 'liposuction';if(t.indexOf('rhinoplasty')>=0||t.indexOf('nose')>=0)return 'rhinoplasty';return n.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
   function show(i){var c=CATS[i];
     [].forEach.call(row.children,function(el,k){el.classList.toggle('on',k===i)});
     var el=row.children[i],r=el.getBoundingClientRect(),pr=pan.getBoundingClientRect();pan.style.setProperty('--cx',Math.max(6,Math.min(94,((r.left+r.width/2)-pr.left)/pr.width*100))+'%');
     var shown=c[3].slice(0,12);
-    pan.innerHTML='<h3><span>'+c[0]+'</span></h3><ul class="sv-list">'+shown.map(function(n){return '<li><a href="treatment-detail.html">'+esc(n)+'</a></li>'}).join('')+'</ul>'+(c[3].length>12?'<p style="margin:0 0 10px;color:#888;font-size:13px">+ '+(c[3].length-12)+' more</p>':'')+'<a class="sv-all" href="treatments.html"><span>View all</span> →</a>';
+    pan.innerHTML='<h3><span>'+c[0]+'</span></h3><ul class="sv-list">'+shown.map(function(n){return '<li><a href="treatment-detail.html?p='+slugOf(n)+'">'+esc(n)+'</a></li>'}).join('')+'</ul>'+(c[3].length>12?'<p style="margin:0 0 10px;color:#888;font-size:13px">+ '+(c[3].length-12)+' more</p>':'')+'<a class="sv-all" href="treatments.html"><span>View all</span> →</a>';
   }
   [].forEach.call(row.children,function(el,i){el.addEventListener('mouseenter',function(){show(i)});el.addEventListener('focus',function(){show(i)});
     el.addEventListener('click',function(e){if(window.matchMedia('(hover:none)').matches&&!el.classList.contains('on')){e.preventDefault();show(i)}})});

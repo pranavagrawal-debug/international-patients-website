@@ -72,7 +72,7 @@ var ITEM={},GRP={},AREA={};
 C.areas.forEach(function(a){AREA[a.id]=a;a.groups.forEach(function(g,gi){g.id=a.id+gi;g.area=a.id;g.items.forEach(function(i){ITEM[i.i]=i;GRP[i.i]=g})})});
 var S={step:0,area:AREA[Q.get('area')]?Q.get('area'):'eyes',proc:null,add:{},ch:{},rev:false,h:'',w:'',cond:{},doc:'',room:'standard',occ:'single',extra:0,tr:false,lang:'',trips:{},date:'',flex:false,sent:false,place:'',allDocs:false};
 if(Q.get('q')){var qq=Q.get('q').toLowerCase(),hit=null;C.areas.forEach(function(a){a.groups.forEach(function(g){if(!hit&&g.n.toLowerCase().indexOf(qq)>=0){var pp=g.items.filter(function(i){return i.t==='P'})[0];if(pp){hit=pp;S.area=a.id}}})});if(hit)S.proc=hit.i}
-S.country=Q.get('country')||'';S.qname=Q.get('name')||'';
+S.country=Q.get('country')||'';S.qname=Q.get('name')||'';S.qphone='';S.qemail='';try{var L0=JSON.parse(sessionStorage.getItem('ta_lead')||'{}');S.qname=S.qname||L0.n||'';S.country=S.country||L0.c||'';S.qphone=L0.p||'';S.qemail=L0.e||''}catch(x){}
 var $=function(s){return document.querySelector(s)};
 var $$=function(s){return [].slice.call(document.querySelectorAll(s))};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -160,7 +160,7 @@ function(){ // 7 date & estimate
   h+='<h3 class="g">Your estimate breakdown</h3><table><tr><td>Operation'+(S.rev?' (revision)':'')+' and add-ons</td><td>'+rng(c.mn,c.mx)+'</td></tr><tr><td>Hotel · '+C.rooms[S.room].n+', '+C.occ[S.occ].n.toLowerCase()+', '+c.nights+' nights</td><td>'+money(c.hotel)+'</td></tr>'+(S.tr?'<tr><td>Translator ('+esc(S.lang||'language to confirm')+')</td><td>'+money(c.tr)+'</td></tr>':'')+(c.trip?'<tr><td>Explore India</td><td>'+money(c.trip)+'</td></tr>':'')+'<tr class="tot"><td>Estimated total</td><td>'+rng(c.tmn,c.tmx)+'</td></tr></table>';
   h+='<div class="note">Estimate only. Your exact quote is confirmed after a free assessment.</div>';
   if(S.sent)return h+'<div class="note"><b>Thank you.</b> Your request is ready in WhatsApp. If it did not open, message us on +'+C.wa+'.</div>'+foot();
-  h+='<h3 class="g">Get your detailed quote</h3><div class="row"><div><label class="l">Name</label><input id="qn" value="'+esc(S.qname)+'"></div><div><label class="l">WhatsApp / phone (with country code)</label><input id="qp"></div></div><div class="row" style="margin-top:12px"><div><label class="l">Email</label><input id="qe" type="email"></div><div><label class="l">Country</label><input id="qc" value="'+esc(S.country)+'"></div></div><div id="qerr" style="color:var(--red);font-size:13px;margin-top:8px"></div><div style="margin-top:14px"><button class="btn f" data-a="send">Send my estimate on WhatsApp</button></div>';
+  h+='<h3 class="g">Get your detailed quote</h3><div class="row"><div><label class="l">Name</label><input id="qn" value="'+esc(S.qname)+'"></div><div><label class="l">WhatsApp / phone (with country code)</label><input id="qp" value="'+esc(S.qphone)+'"></div></div><div class="row" style="margin-top:12px"><div><label class="l">Email</label><input id="qe" type="email" value="'+esc(S.qemail)+'"></div><div><label class="l">Country</label><input id="qc" value="'+esc(S.country)+'"></div></div><div id="qerr" style="color:var(--red);font-size:13px;margin-top:8px"></div><div style="margin-top:14px"><button class="btn f" data-a="send">Send my estimate on WhatsApp</button></div>';
   return h+foot()}
 ];
 var PH={};

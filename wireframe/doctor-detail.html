@@ -1,85 +1,236 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Doctor | TRUE ARTIS</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our surgeons | True Artis International Patients</title>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* EDIT HERE: brand colours and fonts */
-:root{--gold:#c59d5f;--brown:#aa6d2b;--bg:#f8f7f4;--ink:#1d1d1b;--red:#b3472d;--serif:'Marcellus',Georgia,serif;--sans:'Montserrat',system-ui,sans-serif}
-*{box-sizing:border-box}
-body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg)}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1280px;margin:0 auto;background:var(--bg)}
-.top{display:flex;align-items:center;justify-content:space-between;padding:0 64px;height:72px;background:#fff;border-bottom:1px solid #e6e1d8}
-.top nav{display:flex;gap:28px;font:500 14px var(--sans)}
-.logo{font:400 22px var(--serif);letter-spacing:.06em}
-.btn{display:inline-block;padding:13px 24px;border:1.5px solid var(--gold);border-radius:999px;font:600 13px var(--sans);text-align:center;cursor:pointer}
-.btn.f{background:var(--gold);color:#fff}
-.btn:hover{opacity:.88}
-.crumb{padding:28px 64px 0;font-size:13px;color:#777}
-.crumb a{color:var(--brown)}
-.main{display:grid;grid-template-columns:360px 1fr;gap:48px;padding:28px 64px 80px;align-items:start}
-.photo{width:100%;aspect-ratio:1/1;border-radius:16px;border:3px solid var(--gold);background:#e9dcc6;overflow:hidden;display:flex;align-items:center;justify-content:center;font:400 72px var(--serif);color:var(--gold)}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:top}
-h1{font:400 44px/1.15 var(--serif);margin:0 0 14px}
-.deg{color:var(--red);font-size:14px;line-height:1.6;margin:0 0 10px;font-weight:500}
-.role{font-size:17px;margin:0 0 28px}
-.actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px}
-.box{background:#fff;border-radius:14px;padding:22px 26px;margin-bottom:16px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-.box h3{font:400 20px var(--serif);margin:0 0 8px}
-.box p{margin:0;line-height:1.7;font-size:15px}
-footer{padding:28px 64px;background:#1d1d1b;color:#bbb;font-size:13px}
-@media(max-width:800px){.top{padding:0 20px}.top nav{display:none}.crumb{padding:20px 20px 0}.main{grid-template-columns:1fr;padding:20px 20px 60px;gap:28px}h1{font-size:34px}}
-.brand{display:flex;flex-direction:column;align-items:flex-start;line-height:1;text-decoration:none}.brand img{height:40px;width:auto;display:block}.brand small{font:600 9px var(--sans,system-ui);letter-spacing:.24em;text-transform:uppercase;color:#aa6d2b;margin-top:4px;padding-left:2px}
+:root{--gold:#c59d5f;--brown:#aa6d2b;--ink:#1d1d1b;--cream:#faf6ee;--serif:'Marcellus',Georgia,serif;--sans:'Montserrat',system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.6}a{color:inherit;text-decoration:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px;background:#fff;border-bottom:1px solid #e6e1d8;padding:0 48px}
+.top nav{display:flex;gap:24px;font:500 14px var(--sans)}.brand{display:flex;flex-direction:column;align-items:flex-start;line-height:1}.brand img{height:40px;width:auto;display:block}
+.brand small{font:600 9px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--brown);margin-top:4px;padding-left:2px}
+.btn{display:inline-block;padding:13px 26px;border:1.5px solid var(--gold);border-radius:999px;font:600 13px var(--sans);background:var(--gold);color:#fff;cursor:pointer}
+.btn.o{background:transparent;color:#fff;border-color:#fff}.btn.d{background:var(--ink);border-color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+/* hero */
+.hero{position:relative;color:#fff;background:#1a1612 center/cover;padding:30px 0 0}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,12,9,.94) 0%,rgba(15,12,9,.78) 48%,rgba(15,12,9,.35) 100%)}
+.hero .wrap{position:relative}
+.crumb{font:500 13px var(--sans);color:#d8cdbb}.crumb a:hover{color:#fff}.crumb b{color:var(--gold);font-weight:500}
+.hero h1{font:400 clamp(34px,5vw,56px)/1.1 var(--serif);margin:22px 0 14px;max-width:760px}
+.hero p.hs{max-width:620px;color:#e8dfce;font-size:16px;margin:0 0 26px}
+.hbtn{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:38px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:rgba(255,255,255,.96);color:var(--ink);border-radius:16px 16px 0 0;padding:20px 28px;max-width:1000px}
+.stats div{padding:0 18px;border-left:1px solid #e4ddd0}.stats div:first-child{border:0;padding-left:0}
+.stats small{display:block;font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#777}.stats b{display:block;font:600 20px var(--sans);margin-top:4px}
+/* in-page menu */
+.sub{position:sticky;top:72px;z-index:90;background:#fff;border-bottom:1px solid #eee;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.sub .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px}.sub .wrap::-webkit-scrollbar{display:none}
+.sub a{flex:none;padding:9px 16px;border-radius:999px;font:600 13px var(--sans);color:#555;white-space:nowrap}.sub a:hover{background:#f6efe2}
+.sub a.on{background:var(--ink);color:#fff}
+/* sections */
+.s{padding:64px 0;scroll-margin-top:130px}.s.alt{background:var(--cream)}
+.eyebrow{font:700 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--brown)}
+h2{font:400 clamp(26px,3.4vw,38px)/1.15 var(--serif);margin:8px 0 18px}
+.lead{max-width:760px;color:#444;font-size:16.5px}.lead p{margin:0 0 14px}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:44px;align-items:start}
+.cbox{background:var(--cream);border:1px solid #eadfc9;border-radius:18px;padding:24px}.s.alt .cbox{background:#fff}
+.cbox h3{font:400 20px var(--serif);margin:0 0 12px}.tick{list-style:none;margin:0;padding:0}.tick li{padding:6px 0 6px 28px;position:relative;font-size:15px}.tick li:before{content:"✓";position:absolute;left:0;top:6px;width:19px;height:19px;border-radius:50%;background:var(--gold);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.tile{background:#fff;border:1px solid #eadfc9;border-radius:16px;padding:20px}.s.alt .tile{background:#fff}.tile h3{font:400 19px var(--serif);margin:0 0 6px}.tile p{margin:0;color:#666;font-size:14px}
+.tile i{display:block;font:400 30px var(--serif);color:var(--gold);font-style:normal;line-height:1;margin-bottom:8px}
+/* why india */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:8px}
+.why div{background:#fff;border-radius:16px;padding:22px;border:1px solid #eadfc9}.why b{display:block;font:400 19px var(--serif);margin-bottom:6px}.why span{color:#666;font-size:14.5px}
+.note{margin-top:20px;padding:16px 20px;background:#fff;border-left:4px solid var(--gold);border-radius:8px;color:#444;font-size:15px;max-width:860px}
+/* surgeons */
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.doc{background:#fff;border:1px solid #eadfc9;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}.doc:hover{transform:translateY(-4px);box-shadow:0 10px 26px rgba(60,40,10,.12)}
+.doc .ph{aspect-ratio:4/4.2;background:linear-gradient(135deg,#e8d9bb,#c59d5f) center top/cover}.doc .in{padding:16px 18px 18px}.doc b{display:block;font:400 19px var(--serif)}.doc small{display:block;color:#777;font-size:12.5px;margin:4px 0 8px}.doc span{display:inline-block;background:#fbf4e6;color:var(--brown);border-radius:999px;padding:3px 12px;font:600 11.5px var(--sans)}
+/* steps/timeline */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.step{position:relative;background:#fff;border:1px solid #eadfc9;border-radius:16px;padding:22px 20px}.step:before{counter-increment:s;content:counter(s);font:400 40px/1 var(--serif);color:transparent;-webkit-text-stroke:1.2px var(--gold);display:block;margin-bottom:8px}
+.step h3{font:600 15px var(--sans);margin:0 0 6px}.step p{margin:0;color:#666;font-size:14px}
+.tl{position:relative;max-width:860px;margin:0 auto 0 0;padding-left:30px;border-left:2px dashed #d9c49a}
+.tl div{position:relative;margin:0 0 22px;background:#fff;border:1px solid #eadfc9;border-radius:14px;padding:16px 20px}.tl div:before{content:"";position:absolute;left:-39px;top:20px;width:16px;height:16px;border-radius:50%;background:var(--gold);border:3px solid var(--cream)}
+.tl small{font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--brown)}.tl b{display:block;font:400 20px var(--serif);margin:2px 0 4px}.tl p{margin:0;color:#555;font-size:14.5px}
+/* machines */
+.mach{display:grid;grid-template-columns:1fr 1.1fr;gap:30px;align-items:start}.mach>img{width:100%;border-radius:20px;display:block;box-shadow:0 10px 30px rgba(0,0,0,.12)}.mach figcaption{font-size:12.5px;color:#777;margin-top:8px}
+.mc{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid #eadfc9;border-radius:16px;padding:12px;margin-bottom:14px}.mc img{width:110px;height:100px;object-fit:cover;border-radius:12px;flex:none}.mc b{display:block;font:400 18px var(--serif)}.mc span{color:#666;font-size:14px}
+/* price */
+.price{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.big{background:var(--ink);color:#fff;border-radius:20px;padding:30px}.big small{font:700 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}.big b{display:block;font:400 clamp(28px,4vw,40px) var(--serif);margin:8px 0 4px}.big p{margin:0 0 6px;color:#d8cdbb;font-size:14px}
+.cmp{width:100%;border-collapse:collapse;font-size:14.5px}.cmp td{padding:14px 12px;border-bottom:1px solid #eadfc9;vertical-align:top}.cmp td:first-child{font-weight:600;width:32%}.cmp small{display:block;color:#888;font-size:12px}
+.src{font-size:12px;color:#888;margin-top:14px}.src a{text-decoration:underline}
+/* faq */
+details{background:#fff;border:1px solid #eadfc9;border-radius:14px;padding:16px 20px;margin-bottom:10px}summary{cursor:pointer;font:600 15.5px var(--sans)}details p{margin:10px 0 0;color:#555;font-size:15px}
+/* book */
+.book{background:linear-gradient(120deg,#2a2218,#4a3a26);color:#fff;border-radius:24px;padding:44px;display:grid;grid-template-columns:1fr 1.1fr;gap:40px}
+.book h2{color:#fff}.book p{color:#e8dfce}.book form{display:grid;gap:12px}
+.book input,.book select,.book textarea{width:100%;padding:13px 14px;border-radius:10px;border:0;font:400 15px var(--sans);background:#fff}.book textarea{min-height:80px;resize:vertical}
+.book .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.docs{grid-template-columns:1fr 1fr;gap:12px}.doc .in{padding:12px}.doc b{font-size:16px}.grid{grid-template-columns:1fr 1fr;gap:12px}.tile{padding:14px}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.two,.mach,.price,.book{grid-template-columns:1fr}.book{padding:28px 20px}.top{padding:0 18px}.stats{grid-template-columns:1fr;padding:14px 18px}.stats div{border:0;padding:8px 0;border-bottom:1px solid #eee}.stats div:last-child{border:0}.sub{top:64px}.s{padding:46px 0}.book .row{grid-template-columns:1fr}.mc img{width:84px;height:80px}}
+
+.bafig{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 22px}.bafig figure{margin:0;flex:1 1 280px;max-width:520px}.bafig img{width:100%;border-radius:14px;display:block}.bafig figcaption{font-size:12px;color:#777;margin-top:8px}
+.rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}.rvc{background:#fff;border-radius:16px;padding:22px;box-shadow:0 4px 16px rgba(0,0,0,.07);border-top:3px solid var(--gold)}
+.rvc .st{color:var(--gold);letter-spacing:2px;margin-bottom:10px}.rvc q{display:block;line-height:1.65;font-size:15px;margin-bottom:14px;quotes:none}.rvc b{display:block;font-family:var(--serif)}.rvc small{color:#777}
+.bk-fab{position:fixed;left:0;top:50%;z-index:250;background:var(--gold);color:#fff!important;text-decoration:none!important;padding:18px 12px;border-radius:12px 0 0 12px;box-shadow:-4px 6px 18px rgba(0,0,0,.25);font:700 13px var(--sans);letter-spacing:.06em;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);transition:.2s}
+.bk-fab:hover{padding-left:18px}.bk-fab.off{opacity:0;pointer-events:none}
+@media(max-width:700px){.bk-fab{top:auto;bottom:18px;left:14px;transform:none;writing-mode:horizontal-tb;border-radius:999px;padding:13px 20px}.bk-fab:hover{padding-left:20px}}
+.hero-ph{position:absolute;right:0;top:0;bottom:0;width:46%;background:#2b2218 center/cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 42%);mask-image:linear-gradient(90deg,transparent,#000 42%)}
+@media(max-width:900px){.hero-ph{opacity:.35;width:100%}}
+#lead{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px}#lead[hidden]{display:none}.lead-b{position:absolute;inset:0;background:rgba(15,10,5,.7)}
+.lead-c{position:relative;width:min(980px,100%);max-height:94vh;overflow:auto;display:grid;grid-template-columns:minmax(260px,.85fr) 1.35fr;background:#fff;color:#222;border-radius:26px;box-shadow:0 30px 90px rgba(0,0,0,.55);animation:leadin .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes leadin{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+.lead-side{position:relative;background:#2b2218 center/cover;color:#fff;padding:44px 34px;display:flex;align-items:flex-end;min-height:540px}
+.lead-side:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,8,.3),rgba(20,14,8,.92))}.lead-sidein{position:relative}
+.lead-side h3,.lead-mh{font:400 32px/1.15 var(--serif);margin:10px 0 12px}.lead-side p{color:#eadfca;line-height:1.65;margin:0 0 18px;font-size:15px}
+.lead-pts{list-style:none;margin:0;padding:0;font-size:14px;line-height:2}.lead-pts li:before{content:"✓  ";color:var(--gold);font-weight:700}
+.lead-main{padding:46px 44px 38px}.lead-mh{display:none;margin:0 0 20px;color:#222}
+.lf-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.lead-main label{display:block;font:600 12px var(--sans);color:#555;letter-spacing:.02em}
+.lead-main input,.lead-main select{display:block;width:100%;margin-top:7px;padding:14px 15px;border:1.5px solid #e2dccf;border-radius:12px;font:400 15px var(--sans);background:#fff;color:#222}
+.lead-main input:focus,.lead-main select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(197,157,95,.25)}
+.lead-main label.lf-photo{display:flex;gap:10px;align-items:flex-start;margin:4px 0 6px;font:500 14px var(--sans);color:#333}.lf-photo input{width:auto;margin:3px 0 0}
+.lead-main .eq-ph{display:block}.lead-main .eq-phrow input{margin-top:0}
+.lf-note{font-size:12px;color:#777;margin:0 0 22px 26px;line-height:1.5}
+.lead-c .go{width:100%;border:0;border-radius:999px;background:var(--gold);color:#fff;font:700 15px var(--sans);padding:17px;cursor:pointer}.lead-c .go:hover{filter:brightness(.95)}
+.lead-calc{display:block;text-align:center;margin:18px 0 4px;font:700 14px var(--sans);color:var(--brown)!important}
+.lead-conn{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:18px;padding-top:18px;border-top:1px solid #eee;font-size:13px;color:#666}
+.lead-conn a{padding:9px 16px;border:1.5px solid var(--gold);border-radius:999px;font-weight:600;color:var(--brown)!important}
+.lead-skip[hidden]{display:none!important}.lead-skip{display:block;text-align:center;margin-top:14px;font-size:13px;color:#888!important}
+.lead-x{position:absolute;right:16px;top:12px;z-index:3;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#222;font-size:24px;cursor:pointer;line-height:1}
+.lead-thx{padding:30px 0;text-align:center}.lead-thx h3{font:400 30px var(--serif);margin:0 0 12px}.lead-thx p{color:#555;line-height:1.65;margin:0 0 22px}
+@media(max-width:820px){.lead-c{grid-template-columns:1fr}.lead-side{display:none}.lead-main{padding:36px 22px 26px}.lead-mh{display:block}.lf-row{grid-template-columns:1fr;gap:14px;margin-bottom:14px}}
+
+/* ---- doctor profile ---- */
+.dh{background:linear-gradient(115deg,#f8f3ea 0%,#efe4d1 60%,#e6d4b6 100%);position:relative;overflow:hidden}
+.dh .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:end;min-height:520px}
+.dh-txt{padding:46px 0 54px}.dh .btn.o{color:var(--brown)!important;border-color:var(--gold)!important;background:rgba(255,255,255,.6)}.dh .crumb{color:#8a7a66}.dh .crumb a{color:var(--brown)}
+.dh h1{font:400 52px/1.08 var(--serif);margin:14px 0 8px;color:var(--ink)}
+.dh .ttl{font:italic 500 18px var(--sans);color:var(--brown);margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.chips span{background:#fff;border:1px solid #e4d6bd;border-radius:999px;padding:7px 14px;font:600 12.5px var(--sans);color:#5a4a36}
+.pos{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:11px 16px;font:500 14px var(--sans);box-shadow:0 6px 20px rgba(120,90,40,.12);margin-bottom:24px}.pos:before{content:"★";color:var(--gold);font-size:18px}
+.dstats{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 26px}.dstats div{background:rgba(255,255,255,.75);border-radius:14px;padding:14px 18px;min-width:120px}.dstats b{display:block;font:400 30px var(--serif);color:var(--brown)}.dstats small{font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#7a6a55}
+.dh-ph{position:relative;align-self:end;display:flex;justify-content:center}.dh-ph:before{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:88%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff 0,#f1e4cc 55%,#e2c99c 100%);border:2px solid rgba(197,157,95,.5)}
+.dh-ph img{position:relative;max-height:500px;max-width:100%;display:block}
+.dh-ph .ini{position:relative;width:300px;height:300px;margin-bottom:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:400 90px var(--serif);color:var(--gold)}
+.two-d{display:grid;grid-template-columns:1.3fr .9fr;gap:40px;align-items:start}
+.quote{margin:22px 0 0;padding:18px 22px;border-left:3px solid var(--gold);background:#fbf7f0;border-radius:0 14px 14px 0;font:italic 400 17px/1.6 var(--serif);color:#4a3d2c}
+.edu{background:#fff;border:1px solid #eee3d2;border-radius:20px;padding:26px 28px}.edu h3{font:400 22px var(--serif);margin:0 0 14px}
+.edu ol{list-style:none;margin:0;padding:0;counter-reset:e}.edu li{position:relative;padding:0 0 14px 34px;line-height:1.5;font-size:15px}.edu li:before{counter-increment:e;content:"";position:absolute;left:8px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(197,157,95,.2)}
+.edu li:not(:last-child):after{content:"";position:absolute;left:12px;top:18px;bottom:-2px;width:2px;background:#eadbc2}
+.exg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ex{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;background:#fff;border:1px solid #eee3d2;border-radius:18px;padding:20px 12px;color:var(--ink)!important;text-decoration:none!important;transition:transform .2s,box-shadow .2s}
+a.ex:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(120,90,40,.14)}.ex img,.ex .mono{width:84px;height:84px}.ex .mono{border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font:400 26px var(--serif);color:var(--brown);background:#fbf6ee}
+.ex b{font:600 14px var(--sans)}.ex small{font:600 11px var(--sans);color:var(--brown)}
+.mem{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.mc2{background:#fff;border:1px solid #eee3d2;border-radius:18px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.lg{height:72px;width:100%;display:flex;align-items:center;justify-content:center}.lg img{max-height:72px;max-width:150px;object-fit:contain}
+.lg .mono{min-width:72px;height:72px;padding:0 12px;border-radius:36px;background:linear-gradient(135deg,#2a2218,#5a4329);color:#f0d7a8;display:flex;align-items:center;justify-content:center;font:700 15px var(--sans);letter-spacing:.04em}
+.mc2 b{font:600 13px/1.4 var(--sans)}
+.aw{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.aw div{display:flex;gap:12px;align-items:flex-start;background:#fbf7f0;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.5}.aw div:before{content:"🏅";font-size:18px}
+.vg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.vc{cursor:pointer;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #eee3d2;text-align:left;padding:0;font:inherit;color:inherit}
+.vc .th{position:relative;aspect-ratio:16/9;background:#222 center/cover}.vc .th:after{content:"";position:absolute;left:50%;top:50%;width:62px;height:44px;transform:translate(-50%,-50%);border-radius:12px;background:rgba(200,0,0,.9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/26px no-repeat}
+.vc b{display:block;padding:12px 14px 4px;font:600 14px/1.4 var(--sans)}.vc small{display:block;padding:0 14px 14px;color:#888;font-size:12px}
+.vmore{display:inline-block;margin-top:20px;font:700 14px var(--sans);color:var(--brown)!important}
+#vbox{position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:20px}#vbox[hidden]{display:none}
+#vbox .in{width:min(1000px,100%);aspect-ratio:16/9;position:relative}#vbox iframe{width:100%;height:100%;border:0;border-radius:12px}#vbox button{position:absolute;top:-46px;right:0;background:none;border:0;color:#fff;font-size:34px;cursor:pointer}
+.stor img{width:100%;border-radius:18px;display:block;box-shadow:0 14px 40px rgba(0,0,0,.12)}.stor p{font-size:12px;color:#888;margin:10px 0 0}
+.others{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px}.oc{flex:0 0 170px;text-align:center;color:var(--ink)!important;text-decoration:none!important}.oc div{width:130px;height:130px;margin:0 auto 10px;border-radius:50%;background:#efe4d1 center 12%/cover;border:2px solid var(--gold)}.oc b{font:600 13px var(--sans)}
+@media(max-width:900px){.dh .wrap{grid-template-columns:1fr;min-height:0}.dh-txt{padding:30px 0 0}.dh h1{font-size:38px}.dh-ph img{max-height:360px}.two-d{grid-template-columns:1fr}.exg{grid-template-columns:repeat(2,minmax(0,1fr))}.vg{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<div class="top">
-  <a href="index.html" class="brand"><img src="/assets/logo.png" alt="TRUE ARTIS"><small>International Patients</small></a>
-  <nav><a href="treatments.html">Treatments</a><a href="doctors.html">Doctors</a><a href="price-calculator.html">Price calculator</a><a href="plan-your-visit.html">Plan your visit</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
-  <a href="contact.html" class="btn f">WhatsApp / Send an enquiry</a>
-</div>
-<div class="crumb"><a href="index.html">Home</a> / <a href="doctors.html">Doctors</a> / <span id="crumbName">Doctor</span></div>
-<div class="main" id="main"></div>
-<footer>© TRUE ARTIS · International patient services</footer>
-</div>
+<div class="top"><a href="index.html" class="brand"><img src="/assets/logo.png" alt="TRUE ARTIS"><small>International Patients</small></a>
+<nav><a href="index.html#doctors">Doctors</a><a href="index.html#sv">Treatments</a><a href="price-calculator.html">Price calculator</a><a href="index.html#journey">Plan your visit</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
+<a href="contact.html" class="btn">WhatsApp / Send an enquiry</a></div>
+<div id="app"></div>
+<script src="/assets/calculator-data.js"></script>
 <script src="/assets/doctors.js"></script>
+<script src="/assets/enquiry.js"></script>
 <script>
 (function(){
-  var slug=new URLSearchParams(location.search).get('d');
-  var list=window.DOCTORS||[];
-  var d=list.filter(function(x){return x.slug===slug})[0];
-  var m=document.getElementById('main');
-  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  if(!d){
-    m.innerHTML='<div><h1>Doctor not found</h1><p class="role">Please choose a doctor from the list.</p><a class="btn f" href="doctors.html">See all doctors</a></div>';
-    return;
-  }
-  document.title=d.name+' | TRUE ARTIS';
-  document.getElementById('crumbName').textContent=d.name;
-  var initials=d.name.replace('Dr. ','').split(' ').map(function(w){return w[0]}).join('');
-  var html='<div class="photo" id="ph">'+initials+'</div><div>'
-   +'<h1>'+esc(d.name)+'</h1>'
-   +'<p class="deg">'+esc(d.degrees)+'</p>'
-   +'<p class="role">'+esc(d.role)+'</p>'+(d.exp?'<p class="role"><b>'+d.exp+' years of experience</b></p>':'')+((d.procs&&d.procs.length)?'<p class="role">Specialises in '+esc(d.procs.join(', '))+'</p>':'')
-   +'<div class="actions"><a class="btn f" href="contact.html">Book appointment</a><a class="btn" href="doctors.html">← All doctors</a></div>';
-  if(d.about) html+='<div class="box"><h3>About</h3><p>'+esc(d.about)+'</p></div>';
-  if(d.experience) html+='<div class="box"><h3>Experience</h3><p>'+esc(d.experience)+'</p></div>';
-  if(d.langs&&d.langs.length) html+='<div class="box"><h3>Languages</h3><p>'+esc(d.langs.join(', '))+'</p></div>';
-  if(d.languages) html+='<div class="box"><h3>Languages</h3><p>'+esc(d.languages)+'</p></div>';
-  html+='</div>';
-  m.innerHTML=html;
-  if(d.photo){
-    var img=new Image();
-    img.alt=d.name;
-    img.onload=function(){var ph=document.getElementById('ph');ph.textContent='';ph.appendChild(img)};
-    img.src=d.photo;
-  }
+var WA='https://api.whatsapp.com/send/?phone=919220472227',YT='https://www.youtube.com/@trueartis.official';
+function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var L=window.DOCTORS||[],slug=new URLSearchParams(location.search).get('d'),d=L.filter(function(x){return x.slug===slug})[0],app=document.getElementById('app');
+if(!d){app.innerHTML='<section class="s"><div class="wrap"><h1>Doctor not found</h1><p><a class="btn" href="index.html#doctors">See all our surgeons</a></p></div></section>';return}
+document.title=d.name+' – '+(d.title||'Plastic Surgeon')+' | True Artis International Patients';
+var ini=d.name.replace(/^Dr\.?\s*(\([^)]*\)\s*)*/,'').split(' ').map(function(w){return w[0]}).join('').slice(0,2);
+function sec(id,html,alt){return '<section class="s'+(alt?' alt':'')+'" id="'+id+'"><div class="wrap">'+html+'</div></section>'}
+var h='';
+/* hero */
+h+='<div class="dh"><div class="wrap"><div class="dh-txt"><div class="crumb"><a href="index.html">Home</a> / <a href="index.html#doctors">Our surgeons</a> / <b>'+esc(d.name)+'</b></div>'
+ +'<h1>'+esc(d.name)+'</h1><p class="ttl">'+esc(d.title||d.role||'')+'</p>'
+ +'<div class="chips">'+String(d.degrees||'').split(/,\s*(?![^()]*\))/).map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div>'
+ +(d.position||d.role?'<div class="pos">'+esc(d.position||d.role)+'</div>':'')
+ +'<div class="dstats">'+(d.exp?'<div><b>'+esc(d.exp)+'</b><small>Years of experience</small></div>':'')+(d.surgeries?'<div><b>'+esc(d.surgeries)+'</b><small>Surgeries</small></div>':'')+(/MCh|DNB/.test(d.degrees||'')?'<div><b>'+(/MCh/.test(d.degrees)?'MCh':'DNB')+'</b><small>Plastic surgery</small></div>':'')+'</div>'
+ +'<div class="hbtn"><a class="btn" href="#book">Book a consultation</a><a class="btn o" target="_blank" rel="noopener" href="'+WA+'&text='+encodeURIComponent('Hello True Artis, I would like a consultation with '+d.name+'.')+'">Chat on WhatsApp</a></div></div>'
+ +'<div class="dh-ph">'+(d.cutout||d.photo?'<img src="'+esc(d.cutout||d.photo)+'" alt="'+esc(d.name)+'" onerror="this.outerHTML=\'<div class=ini>'+esc(ini)+'</div>\'">':'<div class="ini">'+esc(ini)+'</div>')+'</div></div></div>';
+/* about + education */
+var edu=d.education||String(d.degrees||'').split(/,\s*(?![^()]*\))/);
+h+=sec('about','<div class="two-d"><div><div class="eyebrow">About</div><h2>Meet '+esc(d.name)+'</h2><div class="lead"><p>'+esc(d.bio||d.about||'')+'</p></div>'+(d.philosophy?'<p class="quote">“'+esc(d.philosophy)+'”</p>':'')+'</div>'
+ +'<div class="edu"><h3>Education & training</h3><ol>'+edu.map(function(e){return '<li>'+esc(e)+'</li>'}).join('')+'</ol></div></div>');
+/* expertise */
+var EX=window.EXPERTISE||{},ex=(d.expertise||[]).map(function(k){return typeof k==='string'?(EX[k]||{n:k}):k});
+if(!ex.length&&d.procs)ex=d.procs.map(function(n){return {n:n}});
+if(ex.length)h+=sec('expertise','<div class="eyebrow">Surgical expertise</div><h2>What '+esc(d.name.split(' ').slice(0,2).join(' ').replace(/\(.*$/,'').trim())+' treats</h2><div class="exg">'+ex.map(function(x){
+  var ic=x.icon?'<img src="/assets/expertise/'+esc(x.icon)+'.png" alt="" loading="lazy">':'<span class="mono">'+esc(x.n.split(/[\s&]+/).filter(Boolean).slice(0,2).map(function(w){return w[0].toUpperCase()}).join(''))+'</span>';
+  return x.p?'<a class="ex" href="treatment-detail.html?p='+esc(x.p)+'">'+ic+'<b>'+esc(x.n)+'</b><small>Learn more →</small></a>':'<div class="ex">'+ic+'<b>'+esc(x.n)+'</b></div>'}).join('')+'</div>',true);
+/* memberships */
+var M=window.MEMBERSHIPS||{},mem=(d.memberships||[]).map(function(k){return M[k]?Object.assign({k:k},M[k]):{n:k,s:k}});
+if(mem.length||(d.awards&&d.awards.length))h+=sec('memberships','<div class="eyebrow">Memberships & recognition</div><h2>Professional memberships</h2>'
+ +(mem.length?'<div class="mem">'+mem.map(function(m,i){return '<div class="mc2"><div class="lg" data-m="'+i+'"><span class="mono">'+esc(m.s||m.n)+'</span></div><b>'+esc(m.n)+'</b></div>'}).join('')+'</div>':'')
+ +((d.awards&&d.awards.length)?'<h3 style="font:400 24px var(--serif);margin:34px 0 0">Awards & highlights</h3><div class="aw">'+d.awards.map(function(a){return '<div>'+esc(a)+'</div>'}).join('')+'</div>':''));
+/* videos (filled in below) */
+h+='<section class="s alt" id="videos" hidden><div class="wrap"><div class="eyebrow">Videos</div><h2>Watch '+esc(d.name)+'</h2><div class="vg" id="vg"></div><a class="vmore" target="_blank" rel="noopener" href="'+YT+'">More videos on the True Artis YouTube channel →</a></div></section>';
+/* patient stories */
+if(d.stories)h+=sec('stories','<div class="eyebrow">Patient stories</div><h2>Before & after, and what patients say</h2><div class="stor"><a href="'+esc(d.stories)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(d.stories)+'" alt="Before and after results and Google reviews for '+esc(d.name)+'" onerror="this.closest(\'section\').remove()"></a><p>Results shown with patient consent. Individual results vary.</p></div>');
+/* book */
+h+=sec('book','<div class="book"><div><div class="eyebrow" style="color:var(--gold)">Book a consultation</div><h2>Consult '+esc(d.name)+'</h2><p>Share your details, requirements and photos. Our international patient team will arrange a video consultation with '+esc(d.name)+' and reply in your language, usually within a few hours.</p><p style="font-size:14px">WhatsApp: +91 92204 72227 · Email: hello@trueartis.com</p></div>'
+ +'<form id="bf"><div class="row"><input name="n" placeholder="Full name" required autocomplete="name"><input name="c" placeholder="Country you are coming from" list="bfCt" autocomplete="country-name"></div><datalist id="bfCt">'+TAEnquiry.DIAL.map(function(c){return '<option value="'+esc(c.name)+'">'}).join('')+'</datalist>'
+ +TAEnquiry.phoneField('WhatsApp number')+'<input name="e" type="email" placeholder="Email" autocomplete="email"><select name="l"><option value="">Preferred language</option>'+((window.CALC&&window.CALC.langs)||[]).map(function(l){return '<option>'+esc(l)+'</option>'}).join('')+'</select>'
+ +'<textarea name="m" placeholder="Describe your requirements: which treatment, any earlier surgery or health conditions, preferred travel dates"></textarea>'+TAEnquiry.photoField()+'<button class="btn" type="submit">Send enquiry</button><div class="eq-status" id="bfSt" style="color:#e8dfce"></div></form></div>');
+/* other surgeons */
+h+=sec('others','<div class="eyebrow">Our team</div><h2>Other surgeons at True Artis</h2><div class="others">'+L.filter(function(x){return x!==d}).map(function(x){return '<a class="oc" href="doctor-detail.html?d='+encodeURIComponent(x.slug)+'"><div style="background-image:url(\''+esc(x.cutout||x.photo||'')+'\')"></div><b>'+esc(x.name)+'</b></a>'}).join('')+'</div>',true);
+app.innerHTML=h;
+
+/* membership logos: official logo → Google logo service → name badge */
+[].forEach.call(document.querySelectorAll('.lg[data-m]'),function(box){var m=mem[+box.getAttribute('data-m')],c=[];
+ if(m.logo)c.push(m.logo);if(m.domain)c.push('https://www.google.com/s2/favicons?domain='+encodeURIComponent(m.domain)+'&sz=128');
+ (function next(){if(!c.length)return;var u=c.shift(),im=new Image();im.alt=m.n+' logo';im.referrerPolicy='no-referrer';
+  im.onload=function(){if(im.naturalWidth<48){next();return}box.innerHTML='';box.appendChild(im)};im.onerror=next;im.src=u})()});
+
+/* YouTube: videos from the True Artis channel that mention this doctor, plus any pinned in doctors.js */
+function vid(x){var m=String(x).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(x)?x:null)}
+var pinned=(d.videos||[]).map(function(v){return typeof v==='string'?{id:vid(v),title:''}:{id:vid(v.id||v.url),title:v.title||''}}).filter(function(v){return v.id});
+function norm(s){return String(s||'').toLowerCase().replace(/[.\-_]/g,' ').replace(/\s+/g,' ')}
+function show(list){var seen={},out=[];pinned.concat(list).forEach(function(v){if(v.id&&!seen[v.id]){seen[v.id]=1;out.push(v)}});
+ if(!out.length)return;var g=document.getElementById('vg');document.getElementById('videos').hidden=false;
+ g.innerHTML=out.slice(0,9).map(function(v){return '<button type="button" class="vc" data-v="'+esc(v.id)+'"><div class="th" style="background-image:url(\'https://i.ytimg.com/vi/'+esc(v.id)+'/hqdefault.jpg\')"></div><b>'+esc(v.title||('Video with '+d.name))+'</b>'+(v.date?'<small>'+esc(v.date)+'</small>':'')+'</button>'}).join('');
+ [].forEach.call(g.querySelectorAll('.vc'),function(b){b.onclick=function(){openV(b.getAttribute('data-v'))}})}
+var vb=document.createElement('div');vb.id='vbox';vb.hidden=true;vb.innerHTML='<div class="in"><button type="button" aria-label="Close">×</button><iframe allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';document.body.appendChild(vb);
+function closeV(){vb.hidden=true;vb.querySelector('iframe').src=''}
+function openV(id){vb.querySelector('iframe').src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';vb.hidden=false}
+vb.onclick=function(e){if(e.target===vb||e.target.tagName==='BUTTON')closeV()};document.addEventListener('keydown',function(e){if(e.key==='Escape')closeV()});
+var terms=(d.yt||[d.name.replace(/^Dr\.?\s*/,'')]).map(norm);
+fetch('/api/youtube').then(function(r){return r.json()}).then(function(j){
+  show((j.videos||[]).filter(function(v){var t=norm(v.title+' '+v.desc);return terms.some(function(k){return t.indexOf(k)>=0})}))
+}).catch(function(){show([])});
+
+/* booking form */
+var BF=document.getElementById('bf');TAEnquiry.bind(BF);
+BF.onsubmit=function(e){e.preventDefault();var f=BF,st=document.getElementById('bfSt'),btn=f.querySelector('button[type=submit]'),ph=BF._eq.phone();
+ var lead={name:f.n.value.trim(),phone:ph,email:f.e.value.trim(),country:f.c.value.trim(),treatment:'Consultation with '+d.name,language:f.l.value,message:f.m.value.trim(),source:'doctor-page:'+d.slug};
+ var txt=['Hello True Artis, I would like a consultation with '+d.name+'.','Name: '+lead.name,'Country: '+lead.country,'WhatsApp: '+ph,lead.email?'Email: '+lead.email:'',lead.language?'Language: '+lead.language:'',lead.message?'My requirements: '+lead.message:''].filter(Boolean).join('\n');
+ btn.disabled=true;st.textContent=BF._eq.files.length?'Uploading your photos…':'Sending…';
+ TAEnquiry.send(BF,lead).then(function(r){btn.disabled=false;
+  st.innerHTML=(r.ok?'<b style="color:#fff">Thank you, we have your enquiry'+(r.photos?' and '+r.photos+' photo'+(r.photos>1?'s':''):'')+'.</b> We will reply on WhatsApp or email, usually within a few hours. ':'<b style="color:#fff">Please send this on WhatsApp</b> so it reaches us'+(BF._eq.files.length?' and attach your photos there':'')+'. ')
+   +'<a target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline" href="'+WA+'&text='+encodeURIComponent(txt+(!r.ok&&BF._eq.files.length?'\nI will attach my photos here.':''))+'">Open WhatsApp</a>';
+  if(!r.ok&&TAEnquiry.canSharePhotos(BF)){var b=document.createElement('button');b.type='button';b.className='btn o';b.style.marginTop='10px';b.textContent='Share my photos to WhatsApp';b.onclick=function(){TAEnquiry.sharePhotos(BF,txt)};st.appendChild(document.createElement('br'));st.appendChild(b)}})};
 })();
 </script>
 <script src="/assets/i18n.js"></script>

@@ -6,6 +6,19 @@ require __DIR__ . '/../includes/bootstrap.php';
 $path = rtrim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/', '/') ?: '/';
 
 
+// True Artis YouTube videos for the doctor pages.
+if ($path === '/api/youtube') {
+    require __DIR__ . '/../includes/youtube-endpoint.php';
+    exit;
+}
+
+// Enquiry form endpoint (procedure pop-up and Book form, with photos).
+if ($path === '/api/enquiry') {
+    require __DIR__ . '/../includes/enquiry-endpoint.php';
+    exit;
+}
+
+
 // For now the wireframe is the public site. Set SHOW_WIREFRAME=0 in Vercel env vars to show the real PHP pages again.
 if (getenv('SHOW_WIREFRAME') !== '0') {
     $wf = ['/' => 'index'];

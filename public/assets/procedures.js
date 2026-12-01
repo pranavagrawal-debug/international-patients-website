@@ -16,6 +16,7 @@ liposuction:{
  sub:"Body contouring by senior MCh plastic surgeons at True Artis, Delhi & Gurgaon, with one team looking after you from first message to flying home.",
  hero:"https://trueartis.com/assets/images/body-contouring-true-artis.png",
  stats:[["Op time","1.5–3 h"],["Hospital stay","1 night"],["Stay in India","7–10 days"],["Back to work","~2 weeks"]],
+ calcQ:"liposuction",ba:[["https://trueartis.com/assets/images/before-after/2.webp","Body contouring · Delhi patient"]],testimonials:[],
  what:["Liposuction removes stubborn pockets of fat that diet and exercise do not shift. It reshapes the body; it is not a weight-loss treatment, and the best results come when you are close to your healthy weight.","Through tiny incisions, a thin cannula loosens and removes fat with controlled suction. Your surgeon plans the technique (traditional, power-assisted, VASER ultrasound, laser or high-definition etching) around your body type, skin quality and goals."],
  candidate:["Fat pockets that do not respond to diet or exercise","Close to your healthy weight","Reasonably elastic, healthy skin","Good general health","Realistic expectations about contouring, not weight loss"],
  areas:[["Abdomen & waist","Define the waistline and flatten the stomach, including flanks and love handles."],["Thighs","Inner and outer thighs, for better lower-body proportions."],["Arms","Slimmer, more toned-looking upper arms."],["Back & bra-roll","Smooth the upper and lower back."],["Chin & neck","Sharper jawline and a refined neck contour."],["Male chest","Contour the chest where excess fat is the cause."],["Knees, calves & ankles","Refine the lower leg."],["Full body (360°)","Combined areas for an all-round contour."]],
@@ -48,3 +49,12 @@ rhinoplasty:{
  docKey:"Rhinoplasty"
 }
 };
+
+/* Reviews shown on procedure pages. Add liposuction-specific reviews to that procedure's "testimonials" list
+   (each as ["Name","Treatment","Review text"]); while it is empty these general True Artis reviews are shown. */
+window.REVIEWS=[
+ ["Khushi Mishra","Plastic surgery","Excellent plastic surgery experience with natural-looking results. Thank you Dr. Ritesh and Dr. Hitesh."],
+ ["Manish Kumar","Plastic surgery","I’m very happy with my plastic surgery results. The doctor listened patiently and recovery was smooth."],
+ ["Deepak Verma","Cosmetic surgery","Amazing experience at TRUE Hospitals. The medical team is very professional and caring."],
+ ["Sushil Kumar","Aesthetic surgery","I underwent aesthetic surgery and had a very positive experience. Everything was handled professionally from consultation to recovery."]
+];

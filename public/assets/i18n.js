@@ -177,6 +177,11 @@ html{scroll-padding-top:96px;scroll-behavior:smooth}
 .ta-hdr{position:sticky!important;top:0;z-index:200;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.08)}
 .ta-hdr nav{display:flex;flex:1 1 auto;justify-content:space-evenly;gap:0!important;padding:0 12px;min-width:0}.ta-hdr nav a{padding:0 8px}.ta-hdr nav a,.ta-hdr>a.btn,.ta-hdr .brand small,.langbox button{white-space:nowrap}.ta-hdr .langbox{flex:none}
 .ta-hdr nav a.cur{color:#aa6d2b;font-weight:700}
+.tag{display:none!important}
+body>div[style*="max-width:1280px"]{max-width:none!important}
+.sec,.hero{padding-left:max(64px,calc((100% - 1280px)/2))!important;padding-right:max(64px,calc((100% - 1280px)/2))!important}
+.hero>div[style*="left:64px"]{left:max(64px,calc((100% - 1280px)/2))!important}
+.ta-hdr{padding-left:max(clamp(16px,2.4vw,40px),calc((100% - 1280px)/2 + 24px))!important;padding-right:max(clamp(16px,2.4vw,40px),calc((100% - 1280px)/2 + 24px))!important}
 .ta-float{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:300;display:flex;flex-direction:column;gap:10px}
 .ta-float a{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .2s;text-decoration:none!important;position:relative}
 .ta-float a:hover{transform:scale(1.1)}

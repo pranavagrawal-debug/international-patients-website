@@ -52,7 +52,8 @@ function send_enquiry(array $lead): bool
         CURLOPT_HTTPHEADER     => ['Content-Type: application/json'],
         CURLOPT_POSTFIELDS     => json_encode($lead, JSON_UNESCAPED_UNICODE),
         CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_TIMEOUT        => 10,
+        CURLOPT_TIMEOUT        => 25,          // photos make the request larger
+        CURLOPT_FOLLOWLOCATION => true,        // Google Apps Script web apps answer with a redirect
     ]);
     curl_exec($ch);
     $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);

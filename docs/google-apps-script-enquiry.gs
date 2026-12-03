@@ -21,7 +21,7 @@ function doPost(e) {
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(['Received', 'Name', 'Phone / WhatsApp', 'Email', 'Country', 'Treatment', 'Language',
-                     'Requirements', 'Photos', 'Source', 'Page']);
+                     'Requirements', 'Photos', 'Source', 'Page', 'Gender', 'Heard about True Artis']);
   }
 
   var links = [];
@@ -37,6 +37,6 @@ function doPost(e) {
   }
 
   sheet.appendRow([new Date(), lead.name, "'" + (lead.phone || ''), lead.email, lead.country, lead.treatment,
-                   lead.language, lead.message, links.join('\n'), lead.source, lead.page]);
+                   lead.language, lead.message, links.join('\n'), lead.source, lead.page, lead.gender, lead.heard_from]);
   return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
 }

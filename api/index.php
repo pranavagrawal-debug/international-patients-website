@@ -12,6 +12,12 @@ if ($path === '/api/youtube') {
     exit;
 }
 
+// Live currency rates for the price calculator.
+if ($path === '/api/rates') {
+    require __DIR__ . '/../includes/rates-endpoint.php';
+    exit;
+}
+
 // Enquiry form endpoint (procedure pop-up and Book form, with photos).
 if ($path === '/api/enquiry') {
     require __DIR__ . '/../includes/enquiry-endpoint.php';
@@ -22,7 +28,7 @@ if ($path === '/api/enquiry') {
 // For now the wireframe is the public site. Set SHOW_WIREFRAME=0 in Vercel env vars to show the real PHP pages again.
 if (getenv('SHOW_WIREFRAME') !== '0') {
     $wf = ['/' => 'index'];
-    foreach (['index', 'home-mobile', 'treatments', 'treatment-detail', 'doctors', 'doctor-detail', 'price-calculator', 'plan-your-visit', 'faq', 'contact'] as $p) {
+    foreach (['index', 'home-mobile', 'treatments', 'treatment-detail', 'doctors', 'doctor-detail', 'price-calculator', 'plan-your-visit', 'faq', 'contact', 'enquiry'] as $p) {
         $wf['/' . $p . '.html'] = $p;
     }
     if (isset($wf[$path])) {

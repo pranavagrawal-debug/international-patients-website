@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Send an enquiry | True Artis International Patients</title>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c59d5f;--brown:#aa6d2b;--ink:#1d1d1b;--bg:#f8f7f4;--serif:'Marcellus',Georgia,serif;--sans:'Montserrat',system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.6}a{color:inherit;text-decoration:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px;background:#fff;border-bottom:1px solid #e6e1d8;padding:0 48px}
+.top nav{display:flex;gap:24px;font:500 14px var(--sans)}.brand{display:flex;flex-direction:column;align-items:flex-start;line-height:1}.brand img{height:40px;width:auto;display:block}
+.brand small{font:600 9px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--brown);margin-top:4px;padding-left:2px}
+.btn{display:inline-block;padding:13px 26px;border:1.5px solid var(--gold);border-radius:999px;font:600 13px var(--sans);background:var(--gold);color:#fff;cursor:pointer}.btn:hover{background:var(--brown);border-color:var(--brown)}.btn[disabled]{opacity:.6}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;max-width:1280px;margin:0 auto;padding:64px 64px 56px}
+.eyebrow{display:flex;align-items:center;gap:12px;font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--brown)}.eyebrow:before{content:"";width:38px;height:1px;background:var(--gold)}
+.hero h1{font:400 50px/1.12 var(--serif);margin:16px 0 18px;color:#2b2620}.hero h1 em{font-style:normal;color:var(--brown)}
+.hero p{font-size:17px;color:#6f6454;max-width:520px;margin:0 0 22px}
+.ticks{display:flex;gap:22px;flex-wrap:wrap;font:600 13px var(--sans);color:#4a4034}.ticks span:before{content:"✓ ";color:var(--gold)}
+.hpic{position:relative;border-radius:240px 240px 24px 24px;overflow:hidden;aspect-ratio:4/5;background:linear-gradient(160deg,#e8d5b3,#c59d5f);box-shadow:0 24px 60px rgba(90,60,20,.22)}
+.hpic img{width:100%;height:100%;object-fit:cover;display:block}
+.wrap{max-width:1280px;margin:0 auto;padding:0 64px 80px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:44px;align-items:start}
+.fm{background:#fff;border:1px solid #e6dfd1;border-radius:20px;padding:36px 38px;box-shadow:0 10px 34px rgba(60,40,10,.07)}
+.fm h2{font:400 30px var(--serif);margin:0 0 6px}.fm .sub{color:#8b7f6e;margin:0 0 24px;font-size:15px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.fld{display:block;margin:0 0 18px}.fld>span,.eq-lbl{display:block;font:600 12px var(--sans);color:#555;letter-spacing:.02em;margin-bottom:7px}.fld i{font-style:normal;font-weight:500;color:#999}
+.fm input:not([type=checkbox]):not([type=file]),.fm select,.fm textarea{width:100%;padding:13px 15px;border:1.5px solid #e2dccf;border-radius:12px;font:400 15px var(--sans);background:#fff;color:#222}
+.fm input:focus,.fm select:focus,.fm textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(197,157,95,.25)}
+.fm .eq-ph{margin:0 0 18px}.fm textarea{min-height:110px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#6f6454;margin:6px 0 22px}.chk input{margin-top:4px}
+.fm .btn{width:100%;padding:16px;font-size:15px}.st{margin-top:14px;font-size:14px;color:#555;text-align:center}.st a{color:var(--brown);text-decoration:underline}.ok{background:#f3f8ee;border:1px solid #cfe3bd;border-radius:12px;padding:18px;text-align:left;color:#2f4a1d}
+.side{display:flex;flex-direction:column;gap:20px}
+.card{background:#fff;border:1px solid #e6dfd1;border-radius:20px;padding:26px 28px}.card h3{font:400 22px var(--serif);margin:0 0 14px;color:var(--brown)}
+.ct{display:flex;gap:12px;margin:0 0 14px;font-size:14.5px}.ct b{display:block;font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#8b7f6e;margin-bottom:2px}.ct svg{flex:none;width:22px;height:22px;stroke:var(--brown);fill:none;stroke-width:1.8;margin-top:2px}.ct a:hover{color:var(--brown);text-decoration:underline}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1;padding:10px;border:1.5px solid #e2dccf;border-radius:10px;background:#fff;font:600 13px var(--sans);cursor:pointer}.tabs button.on{background:var(--brown);border-color:var(--brown);color:#fff}
+.map{width:100%;height:260px;border:0;border-radius:14px;background:#eee}.dir{display:inline-block;margin-top:10px;font:600 13px var(--sans);color:var(--brown)}
+.ent{border-radius:20px;overflow:hidden;position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#d9c3a0,#b88a4a)}.ent img{width:100%;height:100%;object-fit:cover;display:block}.ent span{position:absolute;left:0;right:0;bottom:0;padding:26px 20px 14px;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font:400 16px var(--serif)}
+@media(max-width:980px){.hero{grid-template-columns:1fr;padding:40px 24px 30px;gap:30px}.hero h1{font-size:36px}.hpic{max-width:420px;margin:0 auto;width:100%}.wrap{grid-template-columns:1fr;padding:0 20px 60px}.fm{padding:26px 20px}.g2{grid-template-columns:1fr;gap:0}.top{padding:0 18px}}
+</style></head>
+<body>
+<div class="top"><a href="index.html" class="brand"><img src="/assets/logo.png" alt="TRUE ARTIS"><small>International Patients</small></a><nav></nav><a href="enquiry.html" class="btn">Send an enquiry</a></div>
+
+<section class="hero">
+ <div><div class="eyebrow">Send an enquiry</div>
+  <h1>The first step towards <em>your transformation</em> with True Artis</h1>
+  <p>Tell us a little about yourself and what you have in mind. Our international patient team replies personally, in your language, usually within a few hours. No obligation, only clarity.</p>
+  <div class="ticks"><span>Free first assessment</span><span>Reply in your language</span><span>Your photos stay private</span></div></div>
+ <!-- HERO PHOTO: replace the address below with your own licensed photo (e.g. /assets/enquiry-hero.jpg) -->
+ <div class="hpic"><img id="hpic" alt="A happy, smiling patient" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=900&q=80" onerror="this.style.display='none'"></div>
+</section>
+
+<div class="wrap">
+ <form class="fm" id="ef" novalidate>
+  <h2>Tell us about you</h2><p class="sub">Fields marked * are needed so we can reach you.</p>
+  <div class="g2">
+   <label class="fld"><span>Full name *</span><input name="n" required autocomplete="name"></label>
+   <label class="fld"><span>Email *</span><input name="e" type="email" required autocomplete="email"></label>
+   <label class="fld"><span>Country you are coming from *</span><input name="c" required list="ctl" autocomplete="country-name" placeholder="Start typing your country"></label>
+   <label class="fld"><span>Gender *</span><select name="g" required><option value="">Select</option><option>Female</option><option>Male</option><option>Non-binary</option><option>Prefer not to say</option></select></label>
+  </div>
+  <datalist id="ctl"></datalist>
+  <div id="phs"></div>
+  <div class="g2">
+   <label class="fld"><span>Preferred language *</span><select name="l" required><option value="">Select</option></select></label>
+   <label class="fld"><span>Treatment of interest</span><select name="t"><option value="">Not sure yet</option></select></label>
+  </div>
+  <label class="fld"><span>Describe your requirements</span><textarea name="m" placeholder="What would you like to change? Any earlier surgery, health conditions or medicines? Preferred travel dates?"></textarea></label>
+  <div id="phf"></div>
+  <div class="g2">
+   <label class="fld"><span>Where did you hear about True Artis? <i>(optional)</i></span><select name="h"><option value="">Select</option><option>Instagram</option><option>YouTube</option><option>Facebook</option><option>Google search</option><option>Friend or family</option><option>A doctor or hospital referral</option><option>Previous patient</option><option>News or magazine</option><option>Other</option></select></label>
+   <label class="fld" id="hoWrap" hidden><span>Please tell us more <i>(optional)</i></span><input name="ho" maxlength="120"></label>
+  </div>
+  <label class="chk"><input type="checkbox" name="ok" required><span>I agree that True Artis may contact me about this enquiry on WhatsApp, phone or email.</span></label>
+  <button class="btn" type="submit">Send my enquiry</button>
+  <div class="st" id="st" role="status"></div>
+ </form>
+
+ <aside class="side">
+  <div class="card"><h3>Talk to us directly</h3>
+   <div class="ct"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><div><b>Phone / WhatsApp</b><a href="https://api.whatsapp.com/send/?phone=919220472227" target="_blank" rel="noopener">+91 92204 72227</a><br><a href="tel:+918882781474">+91 88827 81474 (Delhi)</a></div></div>
+   <div class="ct"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><div><b>Email</b><a href="mailto:hello@trueartis.com">hello@trueartis.com</a></div></div>
+   <div class="ct"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><div><b>Gurgaon</b>Near 372, Artemis Hospital Rd, Wazirabad, Sector 52, Gurugram, Haryana 122003</div></div>
+   <div class="ct" style="margin-bottom:0"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><div><b>Delhi</b>15 A, Ring Rd, Vikram Vihar, Lajpat Nagar 4, New Delhi, Delhi 110024</div></div>
+  </div>
+  <div class="card"><h3>Find us</h3><div class="tabs"><button type="button" class="on" data-m="g">Gurgaon</button><button type="button" data-m="d">Delhi</button></div>
+   <iframe class="map" id="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="True Artis on the map"></iframe><a class="dir" id="dir" target="_blank" rel="noopener">Open in Google Maps →</a></div>
+  <div class="ent"><img alt="The True Artis centre entrance" src="https://trueartis.com/assets/images/spaceslides/1.png" onerror="this.style.display='none'"><span>Our centre, Sector 52, Gurugram</span></div>
+ </aside>
+</div>
+
+<script src="/assets/calculator-data.js"></script><script src="/assets/enquiry.js"></script>
+<script>
+(function(){
+var C=window.CALC||{},E=window.TAEnquiry,F=document.getElementById('ef'),Q=new URLSearchParams(location.search);
+function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+document.getElementById('ctl').innerHTML=E.DIAL.map(function(c){return '<option value="'+esc(c.name)+'">'}).join('');
+document.getElementById('phs').innerHTML=E.phoneField('Mobile / WhatsApp number *');
+document.getElementById('phf').innerHTML=E.photoField();
+var langs=['English'].concat((C.langs||[]).filter(function(l){return l!=='Other'}),['Other']);
+F.l.innerHTML+=langs.map(function(l){return '<option>'+esc(l)+'</option>'}).join('');
+var seen={},tl='';(C.areas||[]).forEach(function(a){a.groups.forEach(function(g){if(!seen[g.n]){seen[g.n]=1;tl+='<option>'+esc(g.n)+'</option>'}})});F.t.innerHTML+=tl+'<option>Other / not listed</option>';
+if(Q.get('t')){var t=Q.get('t').toLowerCase();[].forEach.call(F.t.options,function(o){if(o.text.toLowerCase().indexOf(t)>=0)F.t.value=o.value})}
+if(Q.get('country'))F.c.value=Q.get('country');if(Q.get('name'))F.n.value=Q.get('name');
+E.bind(F);
+F.h.onchange=function(){var w=document.getElementById('hoWrap');w.hidden=!/^(Other|A doctor|Friend|Previous)/.test(F.h.value)};
+/* map tabs */
+var MAPS={g:{q:'Artemis Hospital Road Sector 52 Gurugram Haryana 122003 True Artis',l:'Gurgaon'},d:{q:'15A Ring Road Vikram Vihar Lajpat Nagar 4 New Delhi 110024 True Artis',l:'Delhi'}};
+function setMap(k){var m=MAPS[k];document.getElementById('map').src='https://www.google.com/maps?q='+encodeURIComponent(m.q)+'&output=embed';document.getElementById('dir').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(m.q);
+ [].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.classList.toggle('on',b.getAttribute('data-m')===k)})}
+document.querySelector('.tabs').onclick=function(e){var b=e.target.closest('button');if(b)setMap(b.getAttribute('data-m'))};setMap('g');
+/* submit */
+F.onsubmit=function(e){e.preventDefault();var st=document.getElementById('st'),btn=F.querySelector('button[type=submit]'),ph=F._eq.phone(),miss=[];
+ if(!F.n.value.trim())miss.push('your name');if(!F.e.value.trim()||!/^\S+@\S+\.\S+$/.test(F.e.value.trim()))miss.push('a valid email');if(!F.c.value.trim())miss.push('your country');if(!ph)miss.push('your phone number');if(!F.g.value)miss.push('gender');if(!F.l.value)miss.push('preferred language');if(!F.ok.checked)miss.push('your consent to be contacted');
+ if(miss.length){st.innerHTML='<span style="color:#b3261e">Please add '+miss.join(', ')+'.</span>';return}
+ var heard=F.h.value+(F.ho.value.trim()?' – '+F.ho.value.trim():'');
+ var lead={name:F.n.value.trim(),phone:ph,email:F.e.value.trim(),country:F.c.value.trim(),gender:F.g.value,language:F.l.value,treatment:F.t.value,heard_from:heard.trim(),message:F.m.value.trim(),source:'enquiry-page'};
+ var txt=['Hello True Artis, I would like to send an enquiry.','Name: '+lead.name,'Gender: '+lead.gender,'Country: '+lead.country,'WhatsApp: '+ph,'Email: '+lead.email,'Language: '+lead.language,lead.treatment?'Treatment: '+lead.treatment:'',lead.message?'My requirements: '+lead.message:''].filter(Boolean).join('\n');
+ btn.disabled=true;st.textContent=F._eq.files.length?'Uploading your photos…':'Sending…';
+ E.send(F,lead).then(function(r){btn.disabled=false;var wa='https://api.whatsapp.com/send/?phone=919220472227&text='+encodeURIComponent(txt+(!r.ok&&F._eq.files.length?'\nI will attach my photos here.':''));
+  if(r.ok){F.innerHTML='<div class="ok"><h2 style="margin:0 0 8px">Thank you, '+esc(lead.name.split(' ')[0])+'.</h2>We have your enquiry'+(r.photos?' and '+r.photos+' photo'+(r.photos>1?'s':''):'')+'. Our international patient team will reply on WhatsApp or email, usually within a few hours.<br><br><a class="btn" style="width:auto;display:inline-block" href="index.html">Back to home</a></div>';window.scrollTo({top:0,behavior:'smooth'})}
+  else{st.innerHTML='<b>Please send this on WhatsApp</b> so it reaches us'+(F._eq.files.length?' and attach your photos there':'')+'. <a target="_blank" rel="noopener" href="'+wa+'">Open WhatsApp</a>';
+   if(E.canSharePhotos(F)){var b=document.createElement('button');b.type='button';b.className='btn';b.style.marginTop='10px';b.textContent='Share my photos to WhatsApp';b.onclick=function(){E.sharePhotos(F,txt)};st.appendChild(document.createElement('br'));st.appendChild(b)}}})};
+})();
+</script>
+<script src="/assets/i18n.js"></script>
+</body>
+</html>

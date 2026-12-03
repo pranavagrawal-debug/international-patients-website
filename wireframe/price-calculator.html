@@ -57,10 +57,10 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:10px 0;borde
 .pph{aspect-ratio:16/10;background:linear-gradient(135deg,#e9dcc6,#c59d5f);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font:400 54px var(--serif);color:rgba(255,255,255,.9)}
 .pbody{padding:18px 20px 20px}.pbody h3{font:400 26px var(--serif);margin:0 0 4px}.pbody p{margin:0 0 12px;color:#666;font-size:14px}
 @media(max-width:800px){.mapwrap{grid-template-columns:1fr}}
-</style></head><body>
+.curbox{margin:10px 0 4px;padding:10px 12px;background:rgba(255,255,255,.08);border-radius:10px}.curbox label{display:block;font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#d8cdbb;margin-bottom:6px}.curbox select{width:100%;padding:8px 10px;border-radius:8px;border:0;font:500 14px var(--sans);background:#fff;color:#222}.curbox small{display:block;margin-top:6px;font-size:11px;color:#bbb;line-height:1.4}.un{margin-top:6px;font-size:13px}.two{display:flex;gap:8px}.two input{min-width:0}select#sex{width:100%;padding:12px;border:1.5px solid #e2dccf;border-radius:12px;font:500 15px var(--sans);background:#fff}</style></head><body>
 <div class="top"><a href="index.html" class="brand"><img src="/assets/logo.png" alt="TRUE ARTIS"><small>International Patients</small></a>
-<nav><a href="treatments.html">Treatments</a><a href="doctors.html">Doctors</a><a href="price-calculator.html"><b>Price calculator</b></a><a href="plan-your-visit.html">Plan your visit</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
-<a href="contact.html" class="btn f">WhatsApp / Send an enquiry</a></div>
+<nav><a href="treatments.html">Treatments</a><a href="doctors.html">Doctors</a><a href="price-calculator.html"><b>Price calculator</b></a><a href="plan-your-visit.html">Plan your visit</a><a href="faq.html">FAQ</a><a href="enquiry.html">Contact</a></nav>
+<a href="enquiry.html" class="btn f">WhatsApp / Send an enquiry</a></div>
 <div class="sample" id="sample" hidden>Sample prices for design only. Real True Artis prices will replace these before launch.</div>
 <div class="shell"><div class="card" id="main"></div><aside class="side" id="side"></aside></div>
 <script src="/assets/calculator-data.js"></script><script src="/assets/doctors.js"></script><script src="/assets/india-map.js"></script><script src="/assets/place-data.js"></script>
@@ -68,15 +68,22 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:10px 0;borde
 (function(){
 var C=window.CALC,D=window.DOCTORS||[],Q=new URLSearchParams(location.search);
 var STEPS=['Operation','Options','About you','Surgeon','Stay & services','Explore India','Date & estimate'];
-var ITEM={},GRP={},AREA={};
+var ITEM={},GRP={},AREA={},Y={};(C.yellow||[]).forEach(function(i){Y[i]=1});
+C.areas=C.areas.map(function(a){return Object.assign({},a,{groups:a.groups.map(function(g){return Object.assign({},g,{items:g.items.filter(function(i){return !C.yellow||Y[i.i]})})}).filter(function(g){return g.items.length})})});
 C.areas.forEach(function(a){AREA[a.id]=a;a.groups.forEach(function(g,gi){g.id=a.id+gi;g.area=a.id;g.items.forEach(function(i){ITEM[i.i]=i;GRP[i.i]=g})})});
-var S={step:0,area:AREA[Q.get('area')]?Q.get('area'):'eyes',proc:null,add:{},ch:{},rev:false,h:'',w:'',cond:{},doc:'',room:'standard',occ:'single',extra:0,tr:false,lang:'',trips:{},date:'',flex:false,sent:false,place:'',allDocs:false};
+var S={step:0,area:AREA[Q.get('area')]?Q.get('area'):'eyes',proc:null,add:{},ch:{},rev:false,h:'',h2:'',w:'',w2:'',hu:'cm',wu:'kg',age:'',sex:'',cond:{},doc:'',room:'standard',occ:'single',extra:0,tr:false,lang:'',trips:{},date:'',flex:false,sent:false,place:'',allDocs:false};
 if(Q.get('q')){var qq=Q.get('q').toLowerCase(),hit=null;C.areas.forEach(function(a){a.groups.forEach(function(g){if(!hit&&g.n.toLowerCase().indexOf(qq)>=0){var pp=g.items.filter(function(i){return i.t==='P'})[0];if(pp){hit=pp;S.area=a.id}}})});if(hit)S.proc=hit.i}
 S.country=Q.get('country')||'';S.qname=Q.get('name')||'';S.qphone='';S.qemail='';try{var L0=JSON.parse(sessionStorage.getItem('ta_lead')||'{}');S.qname=S.qname||L0.n||'';S.country=S.country||L0.c||'';S.qphone=L0.p||'';S.qemail=L0.e||''}catch(x){}
 var $=function(s){return document.querySelector(s)};
 var $$=function(s){return [].slice.call(document.querySelectorAll(s))};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function money(n){return C.cur+Math.round(n).toLocaleString('en-US')}
+var CURS=['USD','EUR','GBP','AED','SAR','QAR','KWD','OMR','BHD','INR','AUD','CAD','NZD','SGD','CHF','JPY','CNY','KRW','THB','TRY','RUB','NGN','KES','ZAR','ETB','TZS','UGX','BDT','NPR','LKR','MVR','UZS','PKR','IQD','EGP','BRL','MXN'];
+var RATES={USD:1,EUR:.92,GBP:.79,AED:3.6725,SAR:3.75,QAR:3.64,KWD:.307,OMR:.385,BHD:.376,INR:88,AUD:1.52,CAD:1.38,NZD:1.65,SGD:1.34,CHF:.88,JPY:150,CNY:7.2,KRW:1400,THB:35,TRY:40,RUB:90,NGN:1500,KES:129,ZAR:18,ETB:130,TZS:2600,UGX:3700,BDT:122,NPR:140,LKR:300,MVR:15.4,UZS:12800,PKR:280,IQD:1310,EGP:50,BRL:5.5,MXN:19},RATE_NOTE='Approximate rates. Live rates could not be loaded.';
+var CUR='USD';try{CUR=sessionStorage.getItem('ta_cur')||'USD'}catch(x){}
+if(CURS.indexOf(CUR)<0)CUR='USD';
+function money(n,code){code=code||CUR;var v=n*(RATES[code]||1);try{return new Intl.NumberFormat('en-US',{style:'currency',currency:code,currencyDisplay:code==='USD'?'symbol':'code',maximumFractionDigits:0}).format(Math.round(v)).replace(/\u00a0/g,' ')}catch(e){return code+' '+Math.round(v).toLocaleString('en-US')}}
+function curBox(){return '<div class="curbox"><label for="cur">Show prices in</label><select id="cur">'+CURS.map(function(c){return '<option'+(c===CUR?' selected':'')+'>'+c+'</option>'}).join('')+'</select><small>'+esc(RATE_NOTE)+'</small></div>'}
+fetch('/api/rates').then(function(r){return r.json()}).then(function(j){if(j&&j.ok&&j.rates){Object.keys(j.rates).forEach(function(k){RATES[k]=j.rates[k]});RATES.USD=1;RATE_NOTE='Live rates, '+(j.date||'today')+'. Indicative only; your quote is confirmed in INR or USD.';rerender()}}).catch(function(){});
 function rng(a,b){return a===b?money(a):money(a)+' – '+money(b)}
 function calc(){
   var p=ITEM[S.proc];if(!p)return null;
@@ -88,19 +95,23 @@ function calc(){
   C.trips.forEach(function(t){if(S.trips[t.id])trip+=t.p});
   var x=hotel+tr+trip;return{p:p,mn:mn,mx:mx,days:days,nights:nights,hotel:hotel,tr:tr,trip:trip,n:n,tmn:mn+x,tmx:mx+x};
 }
-function bmi(){var h=+S.h/100,w=+S.w;return h>0&&w>0?w/(h*h):0}
+function hcm(){var a=parseFloat(S.h)||0,b=parseFloat(S.h2)||0;return S.hu==='cm'?a:S.hu==='m'?a*100:a*30.48+b*2.54}
+function wkg(){var a=parseFloat(S.w)||0,b=parseFloat(S.w2)||0;return S.wu==='kg'?a:S.wu==='lb'?a*0.45359237:a*6.35029318+b*0.45359237}
+function bmi(){var h=hcm()/100,w=wkg();return h>0&&w>0?w/(h*h):0}
 function flagged(){var b=bmi();return Object.keys(S.cond).some(function(k){return S.cond[k]})||(b&&(b>=35||b<17))}
 var CONDS=['Heart or circulation condition','Uncontrolled diabetes','Blood-thinning medication','Bleeding disorder','Pregnant or breastfeeding','Smoker'];
 function opt(on,act,data,t,s){return '<div class="opt'+(on?' on':'')+'" data-a="'+act+'" '+data+'><b>'+t+'</b>'+(s?'<small>'+s+'</small>':'')+'</div>'}
 function head(t,s){return '<div class="bar">'+STEPS.map(function(_,i){return '<i class="'+(i<=S.step?'on':'')+'"></i>'}).join('')+'</div><div class="eyebrow">Step '+(S.step+1)+' of '+STEPS.length+'</div><h1>'+t+'</h1><p class="sub">'+s+'</p>'}
-function validBody(){var h=+S.h,w=+S.w;return h>=100&&h<=250&&w>=25&&w<=300}
+function validBody(){var h=hcm(),w=wkg(),a=+S.age;return h>=100&&h<=250&&w>=25&&w<=300&&a>=18&&a<=100&&!!S.sex}
+function bodyMsg(){var a=+S.age;if(S.age&&a<18)return 'Surgery is only offered from age 18. For under-18s please send us an enquiry.';return 'Age (18+), gender, height and weight are required to continue.'}
 function withTop(h){if(S.step===0)return h;var i=h.lastIndexOf('<div class="nav">');if(i<0)return h;var nav=h.slice(i).replace('<div class="nav">','<div class="nav navtop">'),body=h.slice(0,i),k=body.indexOf('<div class="eyebrow">');return body.slice(0,k)+nav+body.slice(k)}
 function foot(ok){return '<div class="nav"><button class="btn" data-a="back"'+(S.step?'':' style="visibility:hidden"')+'>← Back</button>'+(S.step<6?'<button class="btn f" data-a="next"'+(ok===false?' disabled':'')+'>Continue →</button>':'')+'</div>'}
 var V=[
 function(){ // 1 operation
   var a=AREA[S.area];
   var h=head('Your operation','Pick the area, then the procedure you are considering. The length of your stay is set from it.');
-  h+='<div class="chips">'+C.areas.map(function(x){return '<span class="chip'+(x.id===S.area?' on':'')+'" data-a="area" data-v="'+x.id+'">'+esc(x.name)+'</span>'}).join('')+'</div>';
+  h+='<div class="chips">'+C.areas.filter(function(x){return x.groups.length}).map(function(x){return '<span class="chip'+(x.id===S.area?' on':'')+'" data-a="area" data-v="'+x.id+'">'+esc(x.name)+'</span>'}).join('')+'</div>';
+  if(!a.groups.length)h+='<div class="note"><b>Online estimate coming soon for '+esc(a.name)+'.</b> Please send us an enquiry and our team will share a personal quote.<br><br><a class="btn f" href="enquiry.html">Send an enquiry</a></div>';
   a.groups.forEach(function(g){var ps=g.items.filter(function(i){return i.t==='P'});if(!ps.length)return;
     h+='<h3 class="g">'+esc(g.n)+'</h3><div class="grid">'+ps.map(function(i){return opt(S.proc===i.i,'proc','data-v="'+i.i+'"',esc(i.n),'from '+money(i.a)+(i.d?' · '+i.d+'-day stay':' · no stay needed'))}).join('')+'</div>'});
   return h+foot(!!S.proc)},
@@ -114,9 +125,12 @@ function(){ // 2 options
 function(){ // 3 about you
   var h=head('About you','Revision surgery is more complex, so it costs more. A few health questions can also change your price, or whether surgery is safe right now.');
   h+='<div class="grid" style="max-width:480px">'+opt(!S.rev,'rev','data-v="0"','Primary','First-time procedure')+opt(S.rev,'rev','data-v="1"','Secondary / revision','Correcting earlier surgery · +40%')+'</div>';
-  h+='<h3 class="g">Health &amp; suitability</h3><div class="row"><div><label class="l">Height (cm) *</label><input id="h" type="number" placeholder="170" value="'+esc(S.h)+'"></div><div><label class="l">Weight (kg) *</label><input id="w" type="number" placeholder="70" value="'+esc(S.w)+'"></div><div><label class="l">Your BMI</label><div id="bmi" style="padding:12px 0;font-weight:600">'+(bmi()?bmi().toFixed(1):'–')+'</div></div></div>';
+  var hin=S.hu==='cm'?'<input id="h" type="number" inputmode="decimal" placeholder="170" value="'+esc(S.h)+'">':S.hu==='m'?'<input id="h" type="number" step="0.01" inputmode="decimal" placeholder="1.70" value="'+esc(S.h)+'">':'<div class="two"><input id="h" type="number" inputmode="numeric" placeholder="5 ft" value="'+esc(S.h)+'"><input id="h2" type="number" inputmode="decimal" placeholder="7 in" value="'+esc(S.h2)+'"></div>';
+  var win=S.wu==='st'?'<div class="two"><input id="w" type="number" inputmode="numeric" placeholder="11 st" value="'+esc(S.w)+'"><input id="w2" type="number" inputmode="decimal" placeholder="0 lb" value="'+esc(S.w2)+'"></div>':'<input id="w" type="number" inputmode="decimal" placeholder="'+(S.wu==='lb'?'154':'70')+'" value="'+esc(S.w)+'">';
+  h+='<h3 class="g">Health &amp; suitability</h3><div class="row"><div><label class="l">Age *</label><input id="age" type="number" inputmode="numeric" placeholder="35" min="18" max="100" value="'+esc(S.age)+'"></div><div><label class="l">Gender *</label><select id="sex"><option value="">Select</option>'+['Female','Male','Non-binary','Prefer not to say'].map(function(g){return '<option'+(S.sex===g?' selected':'')+'>'+g+'</option>'}).join('')+'</select></div></div>';
+  h+='<div class="row"><div><label class="l">Height *</label>'+hin+'<select id="hu" class="un" aria-label="Height unit"><option value="cm"'+(S.hu==='cm'?' selected':'')+'>centimetres (cm)</option><option value="ft"'+(S.hu==='ft'?' selected':'')+'>feet &amp; inches (ft, in)</option><option value="m"'+(S.hu==='m'?' selected':'')+'>metres (m)</option></select></div><div><label class="l">Weight *</label>'+win+'<select id="wu" class="un" aria-label="Weight unit"><option value="kg"'+(S.wu==='kg'?' selected':'')+'>kilograms (kg)</option><option value="lb"'+(S.wu==='lb'?' selected':'')+'>pounds (lb)</option><option value="st"'+(S.wu==='st'?' selected':'')+'>stone &amp; pounds (st, lb)</option></select></div><div><label class="l">Your BMI</label><div id="bmi" style="padding:12px 0;font-weight:600">'+(bmi()?bmi().toFixed(1):'–')+'</div></div></div>';
   h+='<h3 class="g" style="font-size:15px;font-family:var(--sans)">Do any of these apply to you?</h3><div class="chips"><span class="chip none'+(flagged()?'':' on')+'" data-a="condnone">None of these</span>'+CONDS.map(function(c){return '<span class="chip'+(S.cond[c]?' on':'')+'" data-a="cond" data-v="'+c+'">'+c+'</span>'}).join('')+'</div><div id="suit"></div>';
-  h+='<div class="req" id="req">'+(validBody()?'':'Height and weight are required to continue (height 100–250 cm, weight 25–300 kg).')+'</div>';
+  h+='<div class="req" id="req">'+(validBody()?'':bodyMsg())+'</div>';
   return h+foot(validBody())},
 function(){ // 4 surgeon
   var p=ITEM[S.proc],ar=GRP[S.proc].area,h=head('Choose your surgeon','Pick a surgeon, or let us match you on results, communication and character.');
@@ -183,7 +197,7 @@ function side(){
   var c=calc(),p=c&&c.p,ts=C.trips.filter(function(t){return S.trips[t.id]}).map(function(t){return t.n}).join(', ');
   var d=D.filter(function(x){return x.slug===S.doc})[0];
   var rows=[['Operation',p?esc(p.n):'–'],['Add-ons',c?c.n||'–':'–'],['Complexity',S.step>2||S.rev?(S.rev?'Revision':'Primary'):'–'],['Suitability',bmi()||flagged()?(flagged()?'Needs review':'Looks suitable'):'–'],['Surgeon',S.doc==='help'?'We will match you':d?esc(d.name):'–'],['Room',C.rooms[S.room].n],['Occupancy',C.occ[S.occ].n],['Nights',c?c.nights+(S.extra?'':' (auto)'):'–'],['Translator',S.tr?esc(S.lang||'Yes'):'No'],['Explore',ts?esc(ts):'–']];
-  $('#side').innerHTML='<h4>Estimated price</h4><div class="price">'+(c?rng(c.tmn,c.tmx):'–')+'</div><small>Indicative range, updates as you choose</small><div style="margin-top:12px">'+rows.map(function(r){return '<div class="r"><span>'+r[0]+'</span><span>'+r[1]+'</span></div>'}).join('')+'</div><p style="font-size:12px;color:#bbb;margin:14px 0 0">Estimate only. Your exact, all-inclusive quote is confirmed after a free assessment.</p>';
+  $('#side').innerHTML='<h4>Estimated price</h4>'+curBox()+'<div class="price">'+(c?rng(c.tmn,c.tmx):'–')+'</div><small>Indicative range, updates as you choose</small><div style="margin-top:12px">'+rows.map(function(r){return '<div class="r"><span>'+r[0]+'</span><span>'+r[1]+'</span></div>'}).join('')+'</div><p style="font-size:12px;color:#bbb;margin:14px 0 0">Estimate only. Your exact, all-inclusive quote is confirmed after a free assessment.</p>';
 }
 function suit(){var el=$('#suit');if(!el)return;if(!bmi()&&!flagged()){el.innerHTML='';return}
   el.innerHTML=flagged()?'<div class="note warn"><b>Needs a closer look.</b> Something here may affect your price, timing or safety. Your surgeon will review it with you before confirming anything.</div>':'<div class="note"><b>Looks suitable.</b> Nothing here should change your price, but your surgeon always confirms suitability before surgery.</div>'}
@@ -216,15 +230,21 @@ document.addEventListener('click',function(e){
 });
 document.addEventListener('mouseover',function(e){var p=e.target.closest&&e.target.closest('g.pin');if(p&&S.place!==p.getAttribute('data-v')){S.place=p.getAttribute('data-v');[].forEach.call(document.querySelectorAll('g.pin'),function(x){x.classList.toggle('act',x===p)});placeCard(S.place)}});
 document.addEventListener('input',function(e){var i=e.target.id;
-  if(i==='h'||i==='w'){S[i]=e.target.value;$('#bmi').textContent=bmi()?bmi().toFixed(1):'–';suit();side();var ok=validBody();$$('[data-a=next]').forEach(function(b){b.disabled=!ok});var rq=$('#req');if(rq)rq.textContent=ok?'':'Height and weight are required to continue (height 100–250 cm, weight 25–300 kg).'}
+  if(i==='h'||i==='w'||i==='h2'||i==='w2'||i==='age'){S[i]=e.target.value;$('#bmi').textContent=bmi()?bmi().toFixed(1):'–';suit();side();var ok=validBody();$$('[data-a=next]').forEach(function(b){b.disabled=!ok});var rq=$('#req');if(rq)rq.textContent=ok?'':bodyMsg()}
+  else if(i==='sex'){S.sex=e.target.value;var ok2=validBody();$$('[data-a=next]').forEach(function(b){b.disabled=!ok2});var rq2=$('#req');if(rq2)rq2.textContent=ok2?'':bodyMsg()}
+  else if(i==='hu'||i==='wu'){var cm=hcm(),kg=wkg(),v=e.target.value,r1=function(x){return String(Math.round(x*100)/100)};
+    if(i==='hu'){S.hu=v;if(!cm){S.h='';S.h2=''}else if(v==='cm'){S.h=r1(cm);S.h2=''}else if(v==='m'){S.h=r1(cm/100);S.h2=''}else{var ti=Math.round(cm/2.54);S.h=String(Math.floor(ti/12));S.h2=String(ti%12)}}
+    else{S.wu=v;if(!kg){S.w='';S.w2=''}else if(v==='kg'){S.w=r1(kg);S.w2=''}else if(v==='lb'){S.w=r1(kg/0.45359237);S.w2=''}else{var tl=Math.round(kg/0.45359237);S.w=String(Math.floor(tl/14));S.w2=String(tl%14)}}
+    rerender()}
+  else if(i==='cur'){CUR=e.target.value;try{sessionStorage.setItem('ta_cur',CUR)}catch(x){}rerender()}
   else if(i==='lang'){S.lang=e.target.value;side();$$('[data-a=next]').forEach(function(b){b.disabled=!S.lang})}else if(i==='date')S.date=e.target.value;else if(i==='flex')S.flex=e.target.checked});
 function send(){
   var n=$('#qn').value.trim(),p=$('#qp').value.trim();
   if(!n||!p){$('#qerr').textContent='Please add your name and phone number.';return}
   var c=calc(),pr=c.p,d=D.filter(function(x){return x.slug===S.doc})[0];
-  var m=['Price calculator request – TRUE ARTIS','Name: '+n,'Phone: '+p,'Email: '+$('#qe').value.trim(),'Country: '+$('#qc').value.trim(),'Operation: '+pr.n+(S.rev?' (revision)':''),
+  var m=['Price calculator request – TRUE ARTIS','Name: '+n,'Phone: '+p,'Email: '+$('#qe').value.trim(),'Country: '+$('#qc').value.trim(),'Age / gender: '+S.age+' / '+S.sex,'Height / weight: '+Math.round(hcm())+' cm / '+Math.round(wkg())+' kg (BMI '+(bmi()?bmi().toFixed(1):'–')+')','Operation: '+pr.n+(S.rev?' (revision)':''),
    'Surgeon: '+(S.doc==='help'?'Help me choose':d?d.name:'Not chosen'),'Stay: '+C.rooms[S.room].n+', '+C.occ[S.occ].n+', '+c.nights+' nights','Translator: '+(S.tr?(S.lang||'yes'):'no'),
-   'Explore India: '+(C.trips.filter(function(t){return S.trips[t.id]}).map(function(t){return t.n}).join(', ')||'none'),'Date: '+(S.date||'not chosen')+(S.flex?' (flexible)':''),'Estimate: '+rng(c.tmn,c.tmx)].join('\n');
+   'Explore India: '+(C.trips.filter(function(t){return S.trips[t.id]}).map(function(t){return t.n}).join(', ')||'none'),'Date: '+(S.date||'not chosen')+(S.flex?' (flexible)':''),'Estimate: '+rng(c.tmn,c.tmx)+(CUR!=='USD'?' (about USD '+Math.round(c.tmn).toLocaleString('en-US')+' – '+Math.round(c.tmx).toLocaleString('en-US')+')':'')].join('\n');
   S.sent=true;window.open('https://wa.me/'+C.wa+'?text='+encodeURIComponent(m),'_blank');rerender();
 }
 if(C.sample)$('#sample').hidden=false;

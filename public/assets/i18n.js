@@ -175,7 +175,8 @@ var ic={
 var css=`
 html{scroll-padding-top:96px;scroll-behavior:smooth}
 .ta-hdr{position:sticky!important;top:0;z-index:200;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.08)}
-.ta-hdr nav{display:flex;flex:1 1 auto;justify-content:space-evenly;gap:0!important;padding:0 12px;min-width:0}.ta-hdr nav a{padding:0 8px}.ta-hdr nav a,.ta-hdr>a.btn,.ta-hdr .brand small,.langbox button{white-space:nowrap}.ta-hdr .langbox{flex:none}
+.ta-hdr nav{display:flex;flex:1 1 auto;justify-content:space-evenly;gap:0!important;padding:0 12px;min-width:0}.ta-hdr nav a{padding:0 8px}.ta-hdr nav a,.ta-hdr>a.btn,.ta-hdr .brand small,.langbox button{white-space:nowrap}.ta-hdr .langbox{flex:none;margin-right:6px}
+.ta-hdr{gap:18px!important}.ta-hdr>a.btn{margin-left:10px!important}.ta-hdr .langbox{margin-right:10px!important}
 .ta-hdr nav a.cur{color:#aa6d2b;font-weight:700}
 .tag{display:none!important}
 body>div[style*="max-width:1280px"]{max-width:none!important}
@@ -188,7 +189,7 @@ body>div[style*="max-width:1280px"]{max-width:none!important}
 .ta-float{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:300;display:flex;flex-direction:column;gap:10px}
 .ta-float a{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .2s;text-decoration:none!important;position:relative}
 .ta-float a:hover{transform:scale(1.1)}
-.ta-float .w{background:#25d366}.ta-float .i{background:linear-gradient(45deg,#f09433,#dc2743 55%,#bc1888)}.ta-float .e{background:#aa6d2b}
+.ta-float .y{background:#e62117}.ta-float .w{background:#25d366}.ta-float .i{background:linear-gradient(45deg,#f09433,#dc2743 55%,#bc1888)}.ta-float .e{background:#aa6d2b}
 .ta-float a:after{content:attr(data-t);position:absolute;right:58px;background:#222;color:#fff;font:600 12px Montserrat,system-ui,sans-serif;padding:6px 10px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
 .ta-float a:hover:after{opacity:1}
 .hs-prev{left:52px!important}
@@ -235,7 +236,7 @@ function chrome(){
  +'<div class="ta-legal">© True Artis · International patient services · Cosmetic &amp; plastic surgery in Delhi, Gurgaon, India</div>';
  document.body.appendChild(f);
  var fl=document.createElement('div');fl.className='ta-float';
- fl.innerHTML='<a class="w" href="'+WA+'" target="_blank" rel="noopener" data-t="WhatsApp" aria-label="WhatsApp">'+ic.wa+'</a><a class="i" href="'+IG+'" target="_blank" rel="noopener" data-t="Instagram" aria-label="Instagram">'+ic.ig+'</a><a class="e" href="'+EM+'" data-t="Email us" aria-label="Email">'+ic.em+'</a>';
+ fl.innerHTML='<a class="w" href="'+WA+'" target="_blank" rel="noopener" data-t="WhatsApp" aria-label="WhatsApp">'+ic.wa+'</a><a class="i" href="'+IG+'" target="_blank" rel="noopener" data-t="Instagram" aria-label="Instagram">'+ic.ig+'</a><a class="y" href="'+YT+'" target="_blank" rel="noopener" data-t="YouTube" aria-label="YouTube">'+ic.yt+'</a><a class="e" href="'+EM+'" data-t="Email us" aria-label="Email">'+ic.em+'</a>';
  document.body.appendChild(fl);
  if(!/enquiry\.html$/.test(location.pathname)){var eq=document.createElement('a');eq.className='ta-enq';eq.href='enquiry.html';eq.textContent='Send an enquiry';document.body.appendChild(eq)}
 }

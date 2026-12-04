@@ -4,3 +4,7 @@
    {id:"dQw4w9WgXcQ",title:"Dr Hitesh Gupta explains rhinoplasty"},   */
 window.VIDEOS=[
 ];
+
+/* Pin a video to the FIRST position: any video whose title contains one of these phrases (not case-sensitive) is shown first.
+   Add more phrases to pin more videos, in the order you want them. */
+window.VIDEO_PIN=["You Googled It"];

@@ -70,6 +70,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:10px 0;borde
 (function(){
 var C=window.CALC,D=window.DOCTORS||[],Q=new URLSearchParams(location.search);
 var STEPS=['Operation','Options','About you','Surgeon','Stay & services','Explore India','Date & estimate'];
+(function(){var x=C.extra;if(!x)return;x.areas.forEach(function(a){if(!C.areas.some(function(o){return o.id===a.id}))C.areas.push({id:a.id,name:a.name,groups:[]})});
+ x.items.forEach(function(it){var ar=C.areas.filter(function(o){return o.id===it.area})[0];if(!ar)return;var g=ar.groups.filter(function(o){return o.n===it.g})[0];if(!g){g={n:it.g,items:[]};ar.groups.push(g)}g.items.push({i:it.i,t:it.t,n:it.n,d:it.d,a:it.a,b:it.b})})})();
 var ITEM={},GRP={},AREA={},Y={};(C.yellow||[]).forEach(function(i){Y[i]=1});
 C.areas=C.areas.map(function(a){return Object.assign({},a,{groups:a.groups.map(function(g){return Object.assign({},g,{items:g.items.filter(function(i){return !C.yellow||Y[i.i]})})}).filter(function(g){return g.items.length})})});
 C.areas.forEach(function(a){AREA[a.id]=a;a.groups.forEach(function(g,gi){g.id=a.id+gi;g.area=a.id;g.items.forEach(function(i){ITEM[i.i]=i;GRP[i.i]=g})})});

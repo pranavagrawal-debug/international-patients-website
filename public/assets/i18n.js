@@ -218,11 +218,15 @@ body>div[style*="max-width:1280px"]{max-width:none!important}
 @media(max-width:640px){.ta-enq{top:auto;bottom:16px;left:12px;transform:none;writing-mode:horizontal-tb;border-radius:30px;padding:12px 18px;font-size:12px}.ta-enq:hover{padding:12px 18px}
 .ta-fg{grid-template-columns:1fr;padding:34px 18px 20px}.ta-cta{padding:30px 18px}.ta-cta h3{font-size:23px}
  .ta-float{right:8px;gap:8px}.ta-float a{width:42px;height:42px}.ta-float a:after{display:none}}
+
+/* tidy header */
+@media(min-width:1201px){.ta-hdr{gap:12px!important}.ta-hdr nav{flex:1 1 auto!important;justify-content:center!important;gap:26px!important;padding:0 8px!important}.ta-hdr nav a{padding:0!important;font-size:14px!important}.ta-hdr .langbox{margin:0!important}.ta-hdr>a.btn{margin:0 0 0 2px!important;padding:11px 20px!important}}
+.ta-hdr .brand small{white-space:normal!important;width:min-content;align-self:center;text-align:center;line-height:1.55;letter-spacing:.2em!important;padding-left:0!important;margin-top:5px!important}
 `;
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 function chrome(){
  var n=document.querySelector('nav');
- if(n){var here=location.pathname.split('/').pop()||'index.html',tr=[['Doctors','index.html#doctors'],['Treatments','index.html#sv'],['Plan your visit','index.html#journey'],['Price calculator','price-calculator.html'],['Step inside True Artis','index.html#space'],['Testimonials','index.html#testimonials'],['FAQ','faq.html']];
+ if(n){var here=location.pathname.split('/').pop()||'index.html',tr=[['Doctors','index.html#doctors'],['Treatments','index.html#sv'],['Plan your visit','index.html#journey'],['Price calculator','price-calculator.html'],['Our space','index.html#space'],['Testimonials','index.html#testimonials'],['Partner with us','index.html#partner']];
   n.innerHTML=tr.map(function(t){var p=t[1].split('#')[0];return '<a href="'+t[1]+'"'+((p===here&&t[1].indexOf('#')<0)?' class="cur"':'')+'>'+t[0]+'</a>'}).join('');
   var hb=n.parentElement.querySelector('a.btn');if(hb){hb.href='enquiry.html';hb.removeAttribute('target');hb.textContent='Send an enquiry'}}
  /* remove placeholder footers */
@@ -231,7 +235,7 @@ function chrome(){
  var f=document.createElement('footer');f.className='ta-foot';
  f.innerHTML='<div class="ta-cta"><div><small>Begin your journey</small><h3>Start your cosmetic surgery <i>journey in India</i> today</h3><p>Talk to our international patient team. No commitment, just clarity.</p></div><div class="bs"><a class="ta-b g" href="'+WA+'" target="_blank" rel="noopener">Chat on WhatsApp →</a><a class="ta-b o" href="enquiry.html">Send an enquiry</a></div></div>'
  +'<div class="ta-fg"><div><img src="/assets/logo.png" alt="TRUE ARTIS"><p>Hospital-grade plastic and cosmetic surgery across Gurgaon and Delhi, India. Senior MCh surgeons. Transparent care for international patients.</p><div class="ta-soc"><a href="'+IG+'" target="_blank" rel="noopener" aria-label="Instagram">'+ic.ig+'</a><a href="'+YT+'" target="_blank" rel="noopener" aria-label="YouTube">'+ic.yt+'</a><a href="'+WA+'" target="_blank" rel="noopener" aria-label="WhatsApp">'+ic.wa.replace('width="24" height="24"','width="20" height="20"')+'</a><a href="'+EM+'" aria-label="Email">'+ic.em+'</a></div></div>'
- +'<div><h4>Quick links</h4><ul><li><a href="index.html">Home</a></li><li><a href="index.html#doctors">Our doctors</a></li><li><a href="index.html#sv">Treatments</a></li><li><a href="index.html#journey">Plan your visit</a></li><li><a href="price-calculator.html">Price calculator</a></li><li><a href="index.html#space">Step inside True Artis</a></li><li><a href="index.html#testimonials">Testimonials</a></li><li><a href="faq.html">FAQs</a></li><li><a href="enquiry.html">Send an enquiry</a></li></ul></div>'
+ +'<div><h4>Quick links</h4><ul><li><a href="index.html">Home</a></li><li><a href="index.html#doctors">Our doctors</a></li><li><a href="index.html#sv">Treatments</a></li><li><a href="index.html#journey">Plan your visit</a></li><li><a href="price-calculator.html">Price calculator</a></li><li><a href="index.html#space">Our space</a></li><li><a href="index.html#testimonials">Testimonials</a></li><li><a href="faq.html">FAQs</a></li><li><a href="enquiry.html">Send an enquiry</a></li></ul></div>'
  +'<div><h4>Our services</h4><ul><li><a href="index.html#sv">Face &amp; neck</a></li><li><a href="index.html#sv">Breast surgeries</a></li><li><a href="index.html#sv">Body contouring</a></li><li><a href="index.html#sv">Non-surgical</a></li><li><a href="index.html#sv">Hair restoration</a></li></ul></div>'
  +'<div class="ta-ct"><h4>Contact us</h4><div><b>WhatsApp / phone</b><a href="'+WA+'" target="_blank" rel="noopener">+91 92204 72227</a></div><div><b>Email</b><a href="'+EM+'">hello@trueartis.com</a></div><div><b>Gurgaon</b>Near 372, Artemis Hospital Rd, Wazirabad, Sector 52, Gurugram, Haryana 122003</div><div><b>Delhi</b>15 A, Ring Rd, Vikram Vihar, Lajpat Nagar 4, New Delhi, Delhi 110024</div></div></div>'
  +'<div class="ta-legal">© True Artis · International patient services · Cosmetic &amp; plastic surgery in Delhi, Gurgaon, India</div>';
@@ -242,4 +246,23 @@ function chrome(){
  if(!/enquiry\.html$/.test(location.pathname)){var eq=document.createElement('a');eq.className='ta-enq';eq.href='enquiry.html';eq.textContent='Send an enquiry';document.body.appendChild(eq)}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',chrome);else chrome();
+})();
+
+/* ---- Back button returns to the exact spot the visitor left (all pages) ---- */
+(function(){
+ try{history.scrollRestoration='manual'}catch(e){}
+ var K='ta_y:'+location.pathname+location.search;
+ function save(){try{sessionStorage.setItem(K,String(Math.round(window.scrollY)))}catch(e){}}
+ addEventListener('pagehide',save);
+ document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a[href]'))save()},true);
+ var nv=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+ if(!nv||nv.type!=='back_forward')return;
+ var y=0;try{y=parseInt(sessionStorage.getItem(K)||'0',10)||0}catch(e){}
+ if(!y)return;
+ var stop=false,de=document.documentElement,n=0;
+ ['wheel','touchstart','keydown','mousedown'].forEach(function(t){addEventListener(t,function(){stop=true},{passive:true,once:true})});
+ function go(){if(stop)return;de.style.scrollBehavior='auto';window.scrollTo(0,y);de.style.scrollBehavior='';
+  if(n++<14&&Math.abs(window.scrollY-y)>3)setTimeout(go,180)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+ addEventListener('load',function(){setTimeout(go,60)});
 })();

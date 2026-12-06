@@ -96,7 +96,8 @@ document.getElementById('phs').innerHTML=E.phoneField('Mobile / WhatsApp number 
 document.getElementById('phf').innerHTML=E.photoField();
 var langs=['English'].concat((C.langs||[]).filter(function(l){return l!=='Other'}),['Other']);
 F.l.innerHTML+=langs.map(function(l){return '<option>'+esc(l)+'</option>'}).join('');
-var seen={},tl='';(C.areas||[]).forEach(function(a){a.groups.forEach(function(g){if(!seen[g.n]){seen[g.n]=1;tl+='<option>'+esc(g.n)+'</option>'}})});F.t.innerHTML+=tl+'<option>Other / not listed</option>';
+var seen={},tl='';(C.areas||[]).forEach(function(a){a.groups.forEach(function(g){if(!seen[g.n]){seen[g.n]=1;tl+='<option>'+esc(g.n)+'</option>'}})});F.t.innerHTML+=tl+'<option>Other / not listed</option><option>Partnership / collaboration</option>';
+if(Q.get('partner')){F.t.value='Partnership / collaboration';F.m.placeholder='Tell us about your organisation and how you would like to work with True Artis.'}
 if(Q.get('t')){var t=Q.get('t').toLowerCase();[].forEach.call(F.t.options,function(o){if(o.text.toLowerCase().indexOf(t)>=0)F.t.value=o.value})}
 if(Q.get('country'))F.c.value=Q.get('country');if(Q.get('name'))F.n.value=Q.get('name');
 E.bind(F);

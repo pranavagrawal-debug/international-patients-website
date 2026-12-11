@@ -194,22 +194,22 @@ nav{font-family:var(--sans)!important}
 .wi{position:relative;background:linear-gradient(180deg,#fcf8ef,#f3e8d2);color:#2b2620;padding:60px 0 64px!important;border-bottom:0!important;overflow:hidden}
 .wi .sp-eye{color:var(--brown)}.wi .sp-eye i{background:var(--gold)}
 .wi .sp-head{max-width:720px;margin-bottom:0}.wi .sp-head h2{color:#2b2620;font-size:40px;margin:8px 0 8px}.wi .sp-head h2 em{font-style:normal;color:var(--brown)}.wi .sp-head p{color:#6b6256;font-size:15.5px;line-height:1.65}
-.wi-ban{position:relative;width:100%;margin:28px 0 0;height:360px;overflow:hidden;background:#2b2218;box-shadow:0 16px 40px rgba(80,55,20,.25)}
-.wi-ban:before{content:"";position:absolute;inset:-7%;background:url(/assets/why-india/bg.jpg) 50% 57%/cover no-repeat;animation:wiKen 28s ease-in-out infinite alternate;will-change:transform}
-@keyframes wiKen{from{transform:scale(1.02) translate3d(-2%,1%,0)}to{transform:scale(1.14) translate3d(2.5%,-2%,0)}}
+.wi-ban{position:relative;width:100%;margin:28px 0 0;height:380px;overflow:hidden;background:#2b2218;box-shadow:0 16px 40px rgba(80,55,20,.25)}
+.wi-ban:before{content:"";position:absolute;inset:0;background:url(/assets/why-india/bg.jpg) 50% 20%/110% auto no-repeat;animation:wiKen 15s ease-in-out infinite alternate}
+@keyframes wiKen{0%{background-position:30% 12%;background-size:112% auto}100%{background-position:75% 100%;background-size:128% auto}}
 .wi-ban .wi-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .wi-ban:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,16,10,0) 38%,rgba(21,16,10,.85) 100%)}
 .wi-ban div{position:absolute;z-index:1;left:30px;right:30px;bottom:22px;text-align:center}.wi-ban b{display:block;font:400 34px/1.25 var(--serif);color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6)}.wi-ban b em{font-style:normal;color:#f1dcb5}
-.wi-grid{max-width:1180px;margin:16px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
-.wi-c{position:relative;grid-column:span 3;border:1px solid #eadfca;border-radius:16px;padding:20px 20px 18px;background:#fff;box-shadow:0 6px 20px rgba(80,55,20,.07);transition:transform .3s,border-color .3s,box-shadow .3s;opacity:0;transform:translateY(18px);overflow:hidden}
+.wi-grid{max-width:1500px;margin:18px auto 0;padding:0 clamp(24px,4vw,64px);display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.wi-c{position:relative;grid-column:span 3;border:1px solid #eadfca;border-radius:16px;padding:clamp(20px,1.6vw,28px) clamp(20px,1.6vw,28px) clamp(18px,1.4vw,26px);background:#fff;box-shadow:0 6px 20px rgba(80,55,20,.07);transition:transform .3s,border-color .3s,box-shadow .3s;opacity:0;transform:translateY(18px);overflow:hidden}
 .wi-c.w4{grid-column:span 4}
 .wi.in .wi-c{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease,border-color .3s,box-shadow .3s}
 .wi-c:hover{border-color:var(--gold);box-shadow:0 14px 34px rgba(80,55,20,.16)}
 .wi-c:before{content:"";position:absolute;left:20px;top:0;width:38px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#e3c28a,#c59d5f)}
 .wi-ic{width:34px;height:34px;border-radius:10px;border:1.5px solid rgba(170,109,43,.4);display:flex;align-items:center;justify-content:center;margin-bottom:12px;background:#f8f1e2}
 .wi-ic svg{width:18px;height:18px;fill:none;stroke:var(--brown);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.wi-big{font:400 27px/1.15 var(--serif);color:#2b2620;margin:0 0 7px}
-.wi-sm{margin:0;font:400 13.5px/1.55 var(--sans);color:#6b6256}.wi-sm a{color:var(--brown);border-bottom:1px solid rgba(170,109,43,.5);text-decoration:none}
+.wi-big{font:400 clamp(27px,2vw,32px)/1.15 var(--serif);color:#2b2620;margin:0 0 7px}
+.wi-sm{margin:0;font:400 clamp(13.5px,.95vw,15.5px)/1.6 var(--sans);color:#6b6256}.wi-sm a{color:var(--brown);border-bottom:1px solid rgba(170,109,43,.5);text-decoration:none}
 .wi-hint{display:block;margin-top:10px;font:600 11px var(--sans);letter-spacing:.08em;color:var(--brown)}
 .wi-srch{position:absolute;inset:0;padding:18px 20px;background:linear-gradient(160deg,#fffaf0,#f4e9d2);opacity:0;pointer-events:none;transition:opacity .25s;display:flex;flex-direction:column;justify-content:center;gap:9px}
 .wi-visa:hover .wi-srch,.wi-visa:focus-within .wi-srch,.wi-visa.open .wi-srch{opacity:1;pointer-events:auto}
@@ -219,7 +219,7 @@ nav{font-family:var(--sans)!important}
 .wi-care:after{content:"";position:absolute;inset:0;background:url(/assets/why-india/care.jpg) center/cover;opacity:.14;pointer-events:none}
 .wi-guest{grid-column:1/-1;display:grid;grid-template-columns:minmax(240px,44%) 1fr;gap:0 30px;align-items:stretch;padding:0;background:#fbf3e2;border-color:#e6d6b4}
 .wi-guest:before{display:none}
-.wi-art{min-height:230px;background:url(/assets/why-india/poster.jpg) 0% 12%/auto 150% no-repeat;-webkit-mask-image:linear-gradient(90deg,#000 50%,transparent 68%);mask-image:linear-gradient(90deg,#000 50%,transparent 68%)}
+.wi-art{min-height:230px;background:url(/assets/why-india/poster.jpg) 0% 12%/auto 150% no-repeat;-webkit-mask-image:linear-gradient(90deg,#000 255px,transparent 325px);mask-image:linear-gradient(90deg,#000 255px,transparent 325px)}
 .wi-gt{padding:24px 28px 24px 0;display:flex;flex-direction:column;justify-content:center}
 .wi-hi{font:400 40px/1.12 var(--serif);color:var(--brown);margin:0 0 6px}.wi-gt .wi-sm{font-size:15px}.wi-gt .wi-sm b{color:#2b2620;font-weight:600}
 .wi-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.wi-chips span{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;border:1.5px solid var(--gold);background:#fff;font:600 12px var(--sans);color:var(--brown)}

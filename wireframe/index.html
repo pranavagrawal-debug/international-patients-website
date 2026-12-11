@@ -191,39 +191,43 @@ nav{font-family:var(--sans)!important}
 .pt-c{display:block;text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s,border-color .25s}.pt-c:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 14px 34px rgba(60,40,10,.14)}.pt-go{display:inline-block;margin-top:14px;font:600 13px var(--sans);color:var(--brown)}.pt-c h3{font:400 21px/1.25 var(--serif);margin:16px 0 8px;color:#2b2620}.pt-c p{margin:0;font:400 14px/1.6 var(--sans);color:#6b6256}
 @media(max-width:900px){.pt-grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.pt-grid{grid-template-columns:1fr}}
 /* WHY INDIA */
-.wi{position:relative;background:radial-gradient(1100px 480px at 80% -10%,rgba(197,157,95,.22),transparent 60%),linear-gradient(165deg,#15100a,#2b2218 55%,#3a2c1a);color:#f4ead7;padding:60px 0 64px!important;border-bottom:0!important;overflow:hidden}
-.wi-ban{position:relative;max-width:1132px;margin:28px auto 0;height:300px;border-radius:18px;overflow:hidden;border:1px solid rgba(227,194,138,.5);background:url(/assets/why-india/bg.jpg) 50% 57%/cover no-repeat #2b2218;box-shadow:0 18px 44px rgba(0,0,0,.4)}.wi-ban:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,16,10,0) 38%,rgba(21,16,10,.88) 100%)}.wi-ban div{position:absolute;z-index:1;left:30px;right:30px;bottom:22px;text-align:center}.wi-ban b{display:block;font:400 28px/1.25 var(--serif);color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6)}.wi-ban b em{font-style:normal;color:#f1dcb5}.wi-ban small{display:block;margin-top:8px;font:600 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#e3c28a}
-.wi>*{position:relative}
-.wi .sp-eye{color:#e3c28a}.wi .sp-eye i{background:#e3c28a}
-.wi .sp-head{max-width:720px;margin-bottom:0}.wi .sp-head h2{color:#fff;font-size:40px;margin:8px 0 8px}.wi .sp-head h2 em{font-style:normal;color:#e3c28a}.wi .sp-head p{color:#d9cbb2;font-size:15.5px;line-height:1.65}
+.wi{position:relative;background:linear-gradient(180deg,#fcf8ef,#f3e8d2);color:#2b2620;padding:60px 0 64px!important;border-bottom:0!important;overflow:hidden}
+.wi .sp-eye{color:var(--brown)}.wi .sp-eye i{background:var(--gold)}
+.wi .sp-head{max-width:720px;margin-bottom:0}.wi .sp-head h2{color:#2b2620;font-size:40px;margin:8px 0 8px}.wi .sp-head h2 em{font-style:normal;color:var(--brown)}.wi .sp-head p{color:#6b6256;font-size:15.5px;line-height:1.65}
+.wi-ban{position:relative;max-width:1132px;margin:28px auto 0;height:300px;border-radius:18px;overflow:hidden;background:#2b2218;box-shadow:0 16px 40px rgba(80,55,20,.25)}
+.wi-ban:before{content:"";position:absolute;inset:-7%;background:url(/assets/why-india/bg.jpg) 50% 57%/cover no-repeat;animation:wiKen 28s ease-in-out infinite alternate;will-change:transform}
+@keyframes wiKen{from{transform:scale(1.02) translate3d(-2%,1%,0)}to{transform:scale(1.14) translate3d(2.5%,-2%,0)}}
+.wi-ban .wi-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wi-ban:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,16,10,0) 38%,rgba(21,16,10,.85) 100%)}
+.wi-ban div{position:absolute;z-index:1;left:30px;right:30px;bottom:22px;text-align:center}.wi-ban b{display:block;font:400 28px/1.25 var(--serif);color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6)}.wi-ban b em{font-style:normal;color:#f1dcb5}
 .wi-grid{max-width:1180px;margin:16px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
-.wi-c{position:relative;grid-column:span 3;border:1px solid rgba(227,194,138,.3);border-radius:16px;padding:20px 20px 18px;background:linear-gradient(160deg,rgba(28,21,12,.8),rgba(28,21,12,.62));backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);transition:transform .3s,border-color .3s,box-shadow .3s;opacity:0;transform:translateY(18px);overflow:hidden}
+.wi-c{position:relative;grid-column:span 3;border:1px solid #eadfca;border-radius:16px;padding:20px 20px 18px;background:#fff;box-shadow:0 6px 20px rgba(80,55,20,.07);transition:transform .3s,border-color .3s,box-shadow .3s;opacity:0;transform:translateY(18px);overflow:hidden}
 .wi-c.w4{grid-column:span 4}
 .wi.in .wi-c{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease,border-color .3s,box-shadow .3s}
-.wi-c:hover{border-color:#e3c28a;box-shadow:0 14px 34px rgba(0,0,0,.35)}
-.wi-c:before{content:"";position:absolute;left:20px;top:0;width:38px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#f1dcb5,#c59d5f)}
-.wi-ic{width:34px;height:34px;border-radius:10px;border:1.5px solid rgba(227,194,138,.5);display:flex;align-items:center;justify-content:center;margin-bottom:12px;background:rgba(197,157,95,.1)}
-.wi-ic svg{width:18px;height:18px;fill:none;stroke:#e3c28a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.wi-big{font:400 27px/1.15 var(--serif);color:#f1dcb5;margin:0 0 7px}
-.wi-sm{margin:0;font:400 13.5px/1.55 var(--sans);color:#d9cbb2}.wi-sm a{color:#f1dcb5;border-bottom:1px solid rgba(241,220,181,.5);text-decoration:none}
-.wi-hint{display:block;margin-top:10px;font:600 11px var(--sans);letter-spacing:.08em;color:#e3c28a}
-.wi-srch{position:absolute;inset:0;padding:18px 20px;background:linear-gradient(160deg,#4a3822,#2b2218);opacity:0;pointer-events:none;transition:opacity .25s;display:flex;flex-direction:column;justify-content:center;gap:9px}
+.wi-c:hover{border-color:var(--gold);box-shadow:0 14px 34px rgba(80,55,20,.16)}
+.wi-c:before{content:"";position:absolute;left:20px;top:0;width:38px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#e3c28a,#c59d5f)}
+.wi-ic{width:34px;height:34px;border-radius:10px;border:1.5px solid rgba(170,109,43,.4);display:flex;align-items:center;justify-content:center;margin-bottom:12px;background:#f8f1e2}
+.wi-ic svg{width:18px;height:18px;fill:none;stroke:var(--brown);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wi-big{font:400 27px/1.15 var(--serif);color:#2b2620;margin:0 0 7px}
+.wi-sm{margin:0;font:400 13.5px/1.55 var(--sans);color:#6b6256}.wi-sm a{color:var(--brown);border-bottom:1px solid rgba(170,109,43,.5);text-decoration:none}
+.wi-hint{display:block;margin-top:10px;font:600 11px var(--sans);letter-spacing:.08em;color:var(--brown)}
+.wi-srch{position:absolute;inset:0;padding:18px 20px;background:linear-gradient(160deg,#fffaf0,#f4e9d2);opacity:0;pointer-events:none;transition:opacity .25s;display:flex;flex-direction:column;justify-content:center;gap:9px}
 .wi-visa:hover .wi-srch,.wi-visa:focus-within .wi-srch,.wi-visa.open .wi-srch{opacity:1;pointer-events:auto}
-.wi-srch label{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#e3c28a}
-.wi-srch input{width:100%;box-sizing:border-box;padding:11px 14px;border-radius:999px;border:1.5px solid rgba(227,194,138,.7);background:rgba(21,16,10,.55);color:#fff;font:500 14px var(--sans);outline:none}.wi-srch input:focus{border-color:#f1dcb5}.wi-srch input::placeholder{color:#a99877}
-.wi-res{font:400 13px/1.5 var(--sans);color:#d9cbb2;min-height:20px}.wi-res a{display:inline-block;margin-top:4px;color:#f1dcb5;font-weight:600;text-decoration:none;border-bottom:1.5px solid #e3c28a}
-.wi-care:after{content:"";position:absolute;inset:0;background:url(/assets/why-india/care.jpg) center/cover;opacity:.18;mix-blend-mode:luminosity;pointer-events:none}
-.wi-guest{grid-column:1/-1;display:grid;grid-template-columns:minmax(240px,44%) 1fr;gap:0 30px;align-items:stretch;padding:0;background:#2b2218;border-color:rgba(227,194,138,.55)}
+.wi-srch label{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--brown)}
+.wi-srch input{width:100%;box-sizing:border-box;padding:11px 14px;border-radius:999px;border:1.5px solid var(--gold);background:#fff;color:#2b2620;font:500 14px var(--sans);outline:none}.wi-srch input:focus{border-color:var(--brown)}.wi-srch input::placeholder{color:#a99877}
+.wi-res{font:400 13px/1.5 var(--sans);color:#6b6256;min-height:20px}.wi-res b{color:#2b2620}.wi-res a{display:inline-block;margin-top:4px;color:var(--brown);font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--gold)}
+.wi-care:after{content:"";position:absolute;inset:0;background:url(/assets/why-india/care.jpg) center/cover;opacity:.14;pointer-events:none}
+.wi-guest{grid-column:1/-1;display:grid;grid-template-columns:minmax(240px,44%) 1fr;gap:0 30px;align-items:stretch;padding:0;background:#fbf3e2;border-color:#e6d6b4}
 .wi-guest:before{display:none}
 .wi-art{min-height:230px;background:url(/assets/why-india/poster.jpg) 0% 12%/auto 150% no-repeat;-webkit-mask-image:linear-gradient(90deg,#000 50%,transparent 68%);mask-image:linear-gradient(90deg,#000 50%,transparent 68%)}
 .wi-gt{padding:24px 28px 24px 0;display:flex;flex-direction:column;justify-content:center}
-.wi-hi{font:400 40px/1.12 var(--serif);color:#f1dcb5;margin:0 0 6px}.wi-gt .wi-sm{font-size:15px}.wi-gt .wi-sm b{color:#fff;font-weight:600}
-.wi-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.wi-chips span{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;border:1.5px solid rgba(227,194,138,.6);background:rgba(21,16,10,.4);font:600 12px var(--sans);color:#f1dcb5}
-.wi-chips span:before{content:"";width:6px;height:6px;border-radius:50%;background:#e3c28a}
+.wi-hi{font:400 40px/1.12 var(--serif);color:var(--brown);margin:0 0 6px}.wi-gt .wi-sm{font-size:15px}.wi-gt .wi-sm b{color:#2b2620;font-weight:600}
+.wi-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.wi-chips span{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;border:1.5px solid var(--gold);background:#fff;font:600 12px var(--sans);color:var(--brown)}
+.wi-chips span:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
 .wi-cta{text-align:center;margin-top:26px}
-@media(max-width:980px){.wi-c,.wi-c.w4{grid-column:span 6}.wi-guest{grid-template-columns:1fr}.wi-art{min-height:220px;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(180deg,#000 60%,transparent)}.wi-gt{padding:0 22px 24px}}
-@media(max-width:600px){.wi-ban{height:260px;margin:22px 14px 0}.wi-ban b{font-size:20px}.wi-c,.wi-c.w4{grid-column:1/-1}.wi .sp-head h2{font-size:32px}.wi-hi{font-size:34px}}
-@media(prefers-reduced-motion:reduce){.wi-c{opacity:1;transform:none}}
+@media(max-width:980px){.wi-c,.wi-c.w4{grid-column:span 6}.wi-guest{grid-template-columns:1fr}.wi-art{width:min(100%,380px);min-height:230px;background-size:auto 135%;background-position:0 8%;-webkit-mask-image:linear-gradient(90deg,#000 52%,transparent 78%);mask-image:linear-gradient(90deg,#000 52%,transparent 78%)}.wi-gt{padding:0 22px 24px}.wi-ban{margin-left:24px;margin-right:24px}}
+@media(max-width:600px){.wi-ban{height:240px;margin:22px 14px 0}.wi-ban b{font-size:20px}.wi-c,.wi-c.w4{grid-column:1/-1}.wi .sp-head h2{font-size:32px}.wi-hi{font-size:34px}}
+@media(prefers-reduced-motion:reduce){.wi-c{opacity:1;transform:none}.wi-ban:before{animation:none}}
 
 </style>
 <div style="width:100%;max-width:1280px;margin:0 auto;background:#fff">
@@ -251,7 +255,7 @@ nav{font-family:var(--sans)!important}
 </div>
 
 <div class="sec sp wi" id="why-india"><div class="sp-head"><div class="sp-eye"><i></i>WHY INDIA<i></i></div><h2>Plastic surgery <em>began</em> in India.</h2><p>Around 600 BCE, the surgeon Sushruta described how to rebuild a nose. London learned of it in 1794 and called it the &ldquo;Indian method&rdquo;. Surgeons still use it today.</p></div>
-<div class="wi-ban" role="img" aria-label="India Gate at sunset, with the mountains, desert, backwaters and forests of India"><div><b>Come for the surgery.<br><em>Find a whole experience of care.</em></b></div></div>
+<div class="wi-ban" role="img" aria-label="India Gate at sunset, with the mountains, desert, backwaters and forests of India"><video class="wi-vid" autoplay muted loop playsinline preload="metadata" src="/assets/why-india/banner.mp4" onerror="this.remove()"></video><div><b>Come for the surgery.<br><em>Find a whole experience of care.</em></b></div></div>
 <div class="wi-grid">
 <div class="wi-c"><div class="wi-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><div class="wi-big">5,07,244</div><p class="wi-sm">medical tourists came to India for treatment in 2025, across all specialities</p></div>
 <div class="wi-c"><div class="wi-ic"><svg viewBox="0 0 24 24"><path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/></svg></div><div class="wi-big">Officially recognised</div><p class="wi-sm">Cosmetic surgery is named by the Government of India as a reason patients travel here for treatment</p></div>

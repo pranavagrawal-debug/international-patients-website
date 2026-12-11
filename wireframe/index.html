@@ -191,38 +191,39 @@ nav{font-family:var(--sans)!important}
 .pt-c{display:block;text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s,border-color .25s}.pt-c:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 14px 34px rgba(60,40,10,.14)}.pt-go{display:inline-block;margin-top:14px;font:600 13px var(--sans);color:var(--brown)}.pt-c h3{font:400 21px/1.25 var(--serif);margin:16px 0 8px;color:#2b2620}.pt-c p{margin:0;font:400 14px/1.6 var(--sans);color:#6b6256}
 @media(max-width:900px){.pt-grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.pt-grid{grid-template-columns:1fr}}
 /* WHY INDIA */
-.wi{background:radial-gradient(1200px 520px at 80% -10%,rgba(197,157,95,.22),transparent 60%),linear-gradient(165deg,#15100a,#2b2218 55%,#3a2c1a);color:#f4ead7;padding:84px 0 92px!important;border-bottom:0!important;overflow:hidden}
+.wi{position:relative;background:radial-gradient(1100px 480px at 80% -10%,rgba(197,157,95,.22),transparent 60%),linear-gradient(165deg,#15100a,#2b2218 55%,#3a2c1a);color:#f4ead7;padding:60px 0 64px!important;border-bottom:0!important;overflow:hidden}
+.wi:before{content:"";position:absolute;inset:0;background:url(/assets/why-india/bg.jpg) center/cover no-repeat;opacity:.2;mix-blend-mode:luminosity;pointer-events:none}
+.wi>*{position:relative}
 .wi .sp-eye{color:#e3c28a}.wi .sp-eye i{background:#e3c28a}
-.wi .sp-head{max-width:760px}.wi .sp-head h2{color:#fff;font-size:50px}.wi .sp-head h2 em{font-style:normal;color:#e3c28a}.wi .sp-head p{color:#d9cbb2;font-size:17px;line-height:1.7}
-.wi-grid{max-width:1180px;margin:46px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.wi-c{position:relative;border:1px solid rgba(227,194,138,.3);border-radius:20px;padding:30px 28px 28px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));backdrop-filter:blur(2px);transition:transform .3s,border-color .3s,box-shadow .3s;opacity:0;transform:translateY(22px)}
-.wi.in .wi-c{opacity:1;transform:none;transition:opacity .7s ease,transform .7s ease,border-color .3s,box-shadow .3s}
-.wi.in .wi-c:nth-child(2){transition-delay:.08s}.wi.in .wi-c:nth-child(3){transition-delay:.16s}.wi.in .wi-c:nth-child(4){transition-delay:.24s}.wi.in .wi-c:nth-child(5){transition-delay:.32s}.wi.in .wi-c:nth-child(6){transition-delay:.4s}
-.wi-c:hover{border-color:#e3c28a;box-shadow:0 18px 44px rgba(0,0,0,.35)}
-.wi-c:before{content:"";position:absolute;left:28px;top:0;width:46px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#f1dcb5,#c59d5f)}
-.wi-ic{width:46px;height:46px;border-radius:14px;border:1.5px solid rgba(227,194,138,.55);display:flex;align-items:center;justify-content:center;margin-bottom:22px;background:rgba(197,157,95,.1)}
-.wi-ic svg{width:24px;height:24px;fill:none;stroke:#e3c28a;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.wi-big{font:400 40px/1.12 var(--serif);color:#f1dcb5;margin:0 0 12px;letter-spacing:.005em}.wi-big.sm{font-size:30px}
-.wi-sm{margin:0;font:400 15px/1.65 var(--sans);color:#d9cbb2}
-.wi-fl{margin-top:20px;padding-top:18px;border-top:1px solid rgba(227,194,138,.22)}
-.wi-fl small{display:block;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#e3c28a;margin-bottom:12px}
-.wi-fl div{display:flex;flex-wrap:wrap;gap:8px}.wi-fl img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid rgba(241,220,181,.85);box-shadow:0 3px 10px rgba(0,0,0,.35);background:#3a2c1a}
-.wi-fl span{display:inline-flex;align-items:center;height:34px;padding:0 12px;border-radius:999px;border:1.5px dashed rgba(227,194,138,.6);font:600 11px var(--sans);color:#f1dcb5}
-.wi-guest{grid-column:1/-1;display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:10px 48px;align-items:center;padding:0;overflow:hidden;background:linear-gradient(120deg,rgba(197,157,95,.26),rgba(197,157,95,.07) 55%,rgba(255,255,255,.03));border-color:rgba(227,194,138,.55)}
+.wi .sp-head{max-width:720px;margin-bottom:0}.wi .sp-head h2{color:#fff;font-size:40px;margin:8px 0 8px}.wi .sp-head h2 em{font-style:normal;color:#e3c28a}.wi .sp-head p{color:#d9cbb2;font-size:15.5px;line-height:1.65}
+.wi-grid{max-width:1180px;margin:30px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.wi-c{position:relative;grid-column:span 3;border:1px solid rgba(227,194,138,.3);border-radius:16px;padding:20px 20px 18px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));transition:transform .3s,border-color .3s,box-shadow .3s;opacity:0;transform:translateY(18px);overflow:hidden}
+.wi-c.w4{grid-column:span 4}
+.wi.in .wi-c{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease,border-color .3s,box-shadow .3s}
+.wi-c:hover{border-color:#e3c28a;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.wi-c:before{content:"";position:absolute;left:20px;top:0;width:38px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#f1dcb5,#c59d5f)}
+.wi-ic{width:34px;height:34px;border-radius:10px;border:1.5px solid rgba(227,194,138,.5);display:flex;align-items:center;justify-content:center;margin-bottom:12px;background:rgba(197,157,95,.1)}
+.wi-ic svg{width:18px;height:18px;fill:none;stroke:#e3c28a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wi-big{font:400 27px/1.15 var(--serif);color:#f1dcb5;margin:0 0 7px}
+.wi-sm{margin:0;font:400 13.5px/1.55 var(--sans);color:#d9cbb2}.wi-sm a{color:#f1dcb5;border-bottom:1px solid rgba(241,220,181,.5);text-decoration:none}
+.wi-hint{display:block;margin-top:10px;font:600 11px var(--sans);letter-spacing:.08em;color:#e3c28a}
+.wi-srch{position:absolute;inset:0;padding:18px 20px;background:linear-gradient(160deg,#4a3822,#2b2218);opacity:0;pointer-events:none;transition:opacity .25s;display:flex;flex-direction:column;justify-content:center;gap:9px}
+.wi-visa:hover .wi-srch,.wi-visa:focus-within .wi-srch,.wi-visa.open .wi-srch{opacity:1;pointer-events:auto}
+.wi-srch label{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#e3c28a}
+.wi-srch input{width:100%;box-sizing:border-box;padding:11px 14px;border-radius:999px;border:1.5px solid rgba(227,194,138,.7);background:rgba(21,16,10,.55);color:#fff;font:500 14px var(--sans);outline:none}.wi-srch input:focus{border-color:#f1dcb5}.wi-srch input::placeholder{color:#a99877}
+.wi-res{font:400 13px/1.5 var(--sans);color:#d9cbb2;min-height:20px}.wi-res a{display:inline-block;margin-top:4px;color:#f1dcb5;font-weight:600;text-decoration:none;border-bottom:1.5px solid #e3c28a}
+.wi-care:after{content:"";position:absolute;inset:0;background:url(/assets/why-india/care.jpg) center/cover;opacity:.18;mix-blend-mode:luminosity;pointer-events:none}
+.wi-guest{grid-column:1/-1;display:grid;grid-template-columns:minmax(240px,44%) 1fr;gap:0 30px;align-items:stretch;padding:0;background:#2b2218;border-color:rgba(227,194,138,.55)}
 .wi-guest:before{display:none}
-.wi-art{position:relative;aspect-ratio:1/1.02;max-height:440px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 46%,rgba(241,220,181,.3),rgba(21,16,10,0) 68%)}
-.wi-art svg{width:100%;height:100%;display:block}.wi-art .ring{transform-origin:200px 228px;animation:wiSpin 90s linear infinite}.wi-art .ring.rev{animation-direction:reverse;animation-duration:140s}
-@keyframes wiSpin{to{transform:rotate(360deg)}}
-.wi-art .wi-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.wi-nm{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:400 15px var(--serif);letter-spacing:.34em;color:#e3c28a;text-transform:uppercase}
-.wi-gt{padding:34px 40px 34px 0}
-.wi-hi{font:400 52px/1.12 var(--serif);color:#f1dcb5;margin:0 0 6px}.wi-gt .wi-sm{font-size:16.5px}.wi-gt .wi-sm b{color:#fff;font-weight:600}
-.wi-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.wi-chips span{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1.5px solid rgba(227,194,138,.6);background:rgba(21,16,10,.4);font:600 13px var(--sans);color:#f1dcb5}
-.wi-chips span:before{content:"";width:7px;height:7px;border-radius:50%;background:#e3c28a}
-.wi-cta{text-align:center;margin-top:40px}.wi-cta .btn.f{padding:15px 30px}
-@media(max-width:980px){.wi-grid{grid-template-columns:1fr 1fr}.wi-guest{grid-template-columns:1fr}.wi-gt{padding:0 28px 32px}.wi-art{max-height:340px}}
-@media(max-width:600px){.wi-grid{grid-template-columns:1fr}.wi .sp-head h2{font-size:36px}.wi-big{font-size:34px}.wi-hi{font-size:40px}}
-@media(prefers-reduced-motion:reduce){.wi-art .ring{animation:none}.wi-c{opacity:1;transform:none}}
+.wi-art{min-height:230px;background:url(/assets/why-india/poster.jpg) 0% 12%/auto 150% no-repeat;-webkit-mask-image:linear-gradient(90deg,#000 50%,transparent 68%);mask-image:linear-gradient(90deg,#000 50%,transparent 68%)}
+.wi-gt{padding:24px 28px 24px 0;display:flex;flex-direction:column;justify-content:center}
+.wi-hi{font:400 40px/1.12 var(--serif);color:#f1dcb5;margin:0 0 6px}.wi-gt .wi-sm{font-size:15px}.wi-gt .wi-sm b{color:#fff;font-weight:600}
+.wi-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.wi-chips span{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;border:1.5px solid rgba(227,194,138,.6);background:rgba(21,16,10,.4);font:600 12px var(--sans);color:#f1dcb5}
+.wi-chips span:before{content:"";width:6px;height:6px;border-radius:50%;background:#e3c28a}
+.wi-cta{text-align:center;margin-top:26px}
+@media(max-width:980px){.wi-c,.wi-c.w4{grid-column:span 6}.wi-guest{grid-template-columns:1fr}.wi-art{min-height:220px;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(180deg,#000 60%,transparent)}.wi-gt{padding:0 22px 24px}}
+@media(max-width:600px){.wi-c,.wi-c.w4{grid-column:1/-1}.wi .sp-head h2{font-size:32px}.wi-hi{font-size:34px}}
+@media(prefers-reduced-motion:reduce){.wi-c{opacity:1;transform:none}}
 
 </style>
 <div style="width:100%;max-width:1280px;margin:0 auto;background:#fff">
@@ -251,41 +252,29 @@ nav{font-family:var(--sans)!important}
 
 <div class="sec sp wi" id="why-india"><div class="sp-head"><div class="sp-eye"><i></i>WHY INDIA<i></i></div><h2>Plastic surgery <em>began</em> in India.</h2><p>Around 600 BCE, the surgeon Sushruta described how to rebuild a nose. London learned of it in 1794 and called it the &ldquo;Indian method&rdquo;. Surgeons still use it today.</p></div>
 <div class="wi-grid">
-<div class="wi-c"><div class="wi-ic"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/><circle cx="12" cy="12" r="9"/></svg></div><div class="wi-big">5,07,244</div><p class="wi-sm">patients from abroad came to India for treatment in 2025</p></div>
-<div class="wi-c"><div class="wi-ic"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/><path d="M18.500 16l.7 1.800 1.800.7-1.800.7-.7 1.800-.7-1.800-1.800-.7 1.800-.7z"/></svg></div><div class="wi-big">Cosmetic surgery</div><p class="wi-sm">named by the Government of India as a reason patients travel here</p></div>
-<div class="wi-c"><div class="wi-ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/></svg></div><div class="wi-big">172 countries</div><p class="wi-sm">can apply for an e-Medical Visa</p><div class="wi-fl"><small>Patients write to us from</small><div><img src="https://flagcdn.com/w80/ae.png" srcset="https://flagcdn.com/w160/ae.png 2x" width="34" height="34" loading="lazy" alt="United Arab Emirates" title="United Arab Emirates" onerror="this.style.display='none'"><img src="https://flagcdn.com/w80/gb.png" srcset="https://flagcdn.com/w160/gb.png 2x" width="34" height="34" loading="lazy" alt="United Kingdom" title="United Kingdom" onerror="this.style.display='none'"><img src="https://flagcdn.com/w80/us.png" srcset="https://flagcdn.com/w160/us.png 2x" width="34" height="34" loading="lazy" alt="United States" title="United States" onerror="this.style.display='none'"><img src="https://flagcdn.com/w80/ca.png" srcset="https://flagcdn.com/w160/ca.png 2x" width="34" height="34" loading="lazy" alt="Canada" title="Canada" onerror="this.style.display='none'"><img src="https://flagcdn.com/w80/ng.png" srcset="https://flagcdn.com/w160/ng.png 2x" width="34" height="34" loading="lazy" alt="Nigeria" title="Nigeria" onerror="this.style.display='none'"><img src="https://flagcdn.com/w80/ke.png" srcset="https://flagcdn.com/w160/ke.png 2x" width="34" height="34" loading="lazy" alt="Kenya" title="Kenya" onerror="this.style.display='none'"><img src="https://flagcdn.com/w80/et.png" srcset="https://flagcdn.com/w160/et.png 2x" width="34" height="34" loading="lazy" alt="Ethiopia" title="Ethiopia" onerror="this.style.display='none'"><img src="https://flagcdn.com/w80/tz.png" srcset="https://flagcdn.com/w160/tz.png 2x" width="34" height="34" loading="lazy" alt="Tanzania" title="Tanzania" onerror="this.style.display='none'"><img src="https://flagcdn.com/w80/ug.png" srcset="https://flagcdn.com/w160/ug.png 2x" width="34" height="34" loading="lazy" alt="Uganda" title="Uganda" onerror="this.style.display='none'"><img src="https://flagcdn.com/w80/iq.png" srcset="https://flagcdn.com/w160/iq.png 2x" width="34" height="34" loading="lazy" alt="Iraq" title="Iraq" onerror="this.style.display='none'"><img src="https://flagcdn.com/w80/om.png" srcset="https://flagcdn.com/w160/om.png 2x" width="34" height="34" loading="lazy" alt="Oman" title="Oman" onerror="this.style.display='none'"><img src="https://flagcdn.com/w80/bd.png" srcset="https://flagcdn.com/w160/bd.png 2x" width="34" height="34" loading="lazy" alt="Bangladesh" title="Bangladesh" onerror="this.style.display='none'"><img src="https://flagcdn.com/w80/np.png" srcset="https://flagcdn.com/w160/np.png 2x" width="34" height="34" loading="lazy" alt="Nepal" title="Nepal" onerror="this.style.display='none'"><img src="https://flagcdn.com/w80/lk.png" srcset="https://flagcdn.com/w160/lk.png 2x" width="34" height="34" loading="lazy" alt="Sri Lanka" title="Sri Lanka" onerror="this.style.display='none'"><img src="https://flagcdn.com/w80/mv.png" srcset="https://flagcdn.com/w160/mv.png 2x" width="34" height="34" loading="lazy" alt="Maldives" title="Maldives" onerror="this.style.display='none'"><img src="https://flagcdn.com/w80/mm.png" srcset="https://flagcdn.com/w160/mm.png 2x" width="34" height="34" loading="lazy" alt="Myanmar" title="Myanmar" onerror="this.style.display='none'"><img src="https://flagcdn.com/w80/bt.png" srcset="https://flagcdn.com/w160/bt.png 2x" width="34" height="34" loading="lazy" alt="Bhutan" title="Bhutan" onerror="this.style.display='none'"><img src="https://flagcdn.com/w80/af.png" srcset="https://flagcdn.com/w160/af.png 2x" width="34" height="34" loading="lazy" alt="Afghanistan" title="Afghanistan" onerror="this.style.display='none'"><span>+ many more</span></div></div></div>
-<div class="wi-c"><div class="wi-ic"><svg viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6M12 9v3M10.500 10.500h3"/></svg></div><div class="wi-big sm">Trained in India&rsquo;s top hospitals</div><p class="wi-sm">The same hospital system that treats heart disease, transplants and cancer also trains our plastic surgeons.</p></div>
-<div class="wi-c"><div class="wi-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.600-7 8-7s8 3 8 7"/><path d="M10 8l1.500 1.500L14.500 6.500"/></svg></div><div class="wi-big">World-class surgeons</div><p class="wi-sm">senior MCh-trained, 10 to 30+ years of experience</p></div>
-<div class="wi-c"><div class="wi-ic"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.200-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg></div><div class="wi-big">World-class care</div><p class="wi-sm">hospital-grade theatres and a clear plan before you travel</p></div>
-<div class="wi-c wi-guest"><div class="wi-art"><img class="wi-photo" src="/assets/why-india/namaste.jpg" alt="Namaste" loading="lazy" onerror="this.remove()"><svg viewBox="0 0 400 408" role="img" aria-label="Hands joined in namaste, with a lotus and a golden mandala" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<linearGradient id="wiG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbeccb"/><stop offset=".55" stop-color="#e3c28a"/><stop offset="1" stop-color="#aa6d2b"/></linearGradient>
-<linearGradient id="wiH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf1d6"/><stop offset=".6" stop-color="#e3c28a"/><stop offset="1" stop-color="#b8863f"/></linearGradient>
-<radialGradient id="wiP" cx="50%" cy="100%" r="100%"><stop offset="0" stop-color="#e3c28a" stop-opacity=".05"/><stop offset="1" stop-color="#f1dcb5" stop-opacity=".5"/></radialGradient>
-</defs>
-<g class="ring" fill="none" stroke="url(#wiG)"><circle cx="200" cy="228" r="176" stroke-width="1" stroke-dasharray="1 7" stroke-linecap="round"/><circle cx="200" cy="228" r="164" stroke-width=".8" opacity=".6"/></g>
-<g class="ring rev" fill="none" stroke="url(#wiG)" opacity=".75"><circle cx="200" cy="228" r="146" stroke-width="1.2" stroke-dasharray="14 6 2 6"/></g>
-<g fill="url(#wiP)" stroke="url(#wiG)" stroke-width="1.1" stroke-linejoin="round">
-<path id="wiPt" d="M200 232C176 190 178 132 200 84C222 132 224 190 200 232Z"/>
-<use href="#wiPt" transform="rotate(40 200 232)"/><use href="#wiPt" transform="rotate(-40 200 232)"/>
-<use href="#wiPt" transform="rotate(80 200 232)"/><use href="#wiPt" transform="rotate(-80 200 232)"/>
-<use href="#wiPt" transform="rotate(120 200 232)" opacity=".7"/><use href="#wiPt" transform="rotate(-120 200 232)" opacity=".7"/>
-</g>
-<g fill="none" stroke="url(#wiH)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M200 104C190 112 176 150 168 196C161 232 160 262 166 296C170 322 176 340 182 354L200 354Z" fill="rgba(21,16,10,.6)"/>
-<path d="M200 104C210 112 224 150 232 196C239 232 240 262 234 296C230 322 224 340 218 354L200 354Z" fill="rgba(21,16,10,.6)"/>
-<path d="M200 104V354" stroke-width="2.4"/>
-<path d="M194 124C186 150 180 182 178 214M188 140C179 166 173 196 171 230M182 160C174 184 168 214 166 246" stroke-width="1.3" opacity=".85"/>
-<path d="M206 124C214 150 220 182 222 214M212 140C221 166 227 196 229 230M218 160C226 184 232 214 234 246" stroke-width="1.3" opacity=".85"/>
-<path d="M200 262C189 280 186 308 192 336" stroke-width="1.5" opacity=".9"/><path d="M200 262C211 280 214 308 208 336" stroke-width="1.5" opacity=".9"/>
-<path d="M180 354C190 363 210 363 220 354" stroke-width="2.2"/><path d="M182 365C191 373 209 373 218 365" stroke-width="1.6" opacity=".8"/>
-</g>
-<g fill="#fbeccb"><circle cx="200" cy="100" r="2.6"/><circle cx="200" cy="64" r="1.8" opacity=".8"/><circle cx="148" cy="106" r="1.4" opacity=".6"/><circle cx="252" cy="106" r="1.4" opacity=".6"/><circle cx="120" cy="150" r="1.2" opacity=".5"/><circle cx="280" cy="150" r="1.2" opacity=".5"/></g>
-</svg><div class="wi-nm">Namaste</div></div>
-<div class="wi-gt"><div class="wi-hi">अतिथि देवो भव</div><p class="wi-sm"><b>Atithi Devo Bhava</b>, &ldquo;the guest is God&rdquo;. In India, a guest is family. From your first message until you are safely home, one team looks after you.</p><div class="wi-chips"><span>Visa letter</span><span>Airport pick-up</span><span>A translator</span><span>One coordinator until you are home</span></div></div></div>
+<div class="wi-c"><div class="wi-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><div class="wi-big">5,07,244</div><p class="wi-sm">medical tourists came to India for treatment in 2025, across all specialities</p></div>
+<div class="wi-c"><div class="wi-ic"><svg viewBox="0 0 24 24"><path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/></svg></div><div class="wi-big">Cosmetic surgery</div><p class="wi-sm">named by the Government of India as a reason patients travel here</p></div>
+<div class="wi-c wi-visa" tabindex="0"><div class="wi-ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/></svg></div><div class="wi-big">172 countries</div><p class="wi-sm">can apply for an e-Medical Visa</p><span class="wi-hint">Hover or tap to check your country</span>
+<div class="wi-srch"><label for="wiCo">Search your country</label><input id="wiCo" list="wiCl" placeholder="Start typing, e.g. Nigeria" autocomplete="off"><datalist id="wiCl"></datalist><div class="wi-res" id="wiRes"></div></div></div>
+<div class="wi-c"><div class="wi-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.600-7 8-7s8 3 8 7"/><path d="M10 8l1.500 1.500L14.500 6.500"/></svg></div><div class="wi-big">World-class surgeons</div><p class="wi-sm">Senior MCh-trained, 10 to 30+ years of experience, trained in India&rsquo;s top hospitals.</p></div>
+<div class="wi-c w4"><div class="wi-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="wi-big">Appointments in days</div><p class="wi-sm">Elective surgery can mean months on a waiting list in many countries. Here you can usually speak to a surgeon within days of your enquiry.</p></div>
+<div class="wi-c w4"><div class="wi-ic"><svg viewBox="0 0 24 24"><path d="M4 7h16v10H4z"/><circle cx="12" cy="12" r="2.500"/><path d="M7 10v4M17 10v4"/></svg></div><div class="wi-big">Far lower cost</div><p class="wi-sm">The same standard of care typically costs a fraction of US, UK or Gulf prices. <a href="price-calculator.html">See your estimate in your own currency</a>.</p></div>
+<div class="wi-c w4 wi-care"><div class="wi-ic"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.200-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg></div><div class="wi-big">World-class care</div><p class="wi-sm">Hospital-grade theatres and a clear plan before you travel.</p></div>
+<div class="wi-c wi-guest"><div class="wi-art" role="img" aria-label="Namaste, welcome to India"></div>
+<div class="wi-gt"><div class="wi-hi">अतिथि देवो भव</div><p class="wi-sm"><b>Atithi Devo Bhava</b>, &ldquo;the guest is God&rdquo;. From your first message until you are safely home, one team looks after you.</p><div class="wi-chips"><span>Visa letter</span><span>Airport pick-up</span><span>A translator</span><span>One coordinator until you are home</span></div></div></div>
 </div>
 <div class="wi-cta"><a class="btn f" href="enquiry.html">Request a private consultation</a></div>
-<script>(function(){var s=document.getElementById('why-india');if(!s)return;if(!('IntersectionObserver' in window)){s.classList.add('in');return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.add('in');o.disconnect()}},{threshold:.12});o.observe(s)})();</script>
+<script>(function(){var s=document.getElementById('why-india');if(!s)return;
+if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.add('in');o.disconnect()}},{threshold:.1});o.observe(s)}else s.classList.add('in');
+var names=[],dn;try{dn=new Intl.DisplayNames(['en'],{type:'region'})}catch(x){}
+if(dn){for(var a=65;a<91;a++)for(var b=65;b<91;b++){var c=String.fromCharCode(a,b),n;try{n=dn.of(c)}catch(x){continue}if(n&&n!==c&&n!=='Unknown Region'&&c!=='IN'&&c!=='AQ')names.push(n)}names.sort();document.getElementById('wiCl').innerHTML=names.map(function(n){return '<option value="'+n.replace(/"/g,'')+'">'}).join('')}
+var inp=document.getElementById('wiCo'),res=document.getElementById('wiRes'),card=s.querySelector('.wi-visa');
+function show(){var v=inp.value.trim();if(!v){res.textContent='';return}var ok=names.some(function(n){return n.toLowerCase()===v.toLowerCase()});
+if(ok||!names.length){res.innerHTML='Patients from <b>'+v.replace(/[<>&"]/g,'')+'</b> are welcome. We will confirm your visa route.<br><a href="enquiry.html?country='+encodeURIComponent(v)+'">Check my visa route &rarr;</a>'}else res.textContent='Keep typing and pick your country from the list.'}
+inp.addEventListener('input',show);inp.addEventListener('change',show);
+card.addEventListener('click',function(e){if(!card.contains(e.target)||e.target===card||card.contains(e.target))card.classList.add('open')});
+document.addEventListener('click',function(e){if(!card.contains(e.target))card.classList.remove('open')});
+})();</script>
 </div>
 <div class="sec dr-sec" id="doctors" style="padding-top:56px;padding-bottom:44px">
 <div class="tag">2 · Know your doctors (scroll sideways, click a doctor to open their page)</div>

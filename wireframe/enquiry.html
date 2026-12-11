@@ -63,6 +63,12 @@
    <label class="fld"><span>Treatment of interest</span><select name="t"><option value="">Not sure yet</option></select></label>
   </div>
   <label class="fld"><span>Describe your requirements</span><textarea name="m" placeholder="What would you like to change? Any earlier surgery, health conditions or medicines? Preferred travel dates?"></textarea></label>
+  <div id="partnerBox" hidden>
+   <div class="g2">
+    <label class="fld"><span>What kind of partner are you? *</span><select name="pt"><option value="">Select</option><option value="platform">Medical tourism platform or facilitator</option><option value="influencer">Influencer or content creator</option><option value="doctor">Referring doctor</option><option value="hospital">Hospital or clinic</option><option value="agent">Travel agent or tour operator</option><option value="insurer">Insurer or corporate</option><option value="community">Embassy, NGO or community group</option><option value="other">Something else</option></select></label>
+    <label class="fld"><span>Organisation, website or social handle</span><input name="org" maxlength="200" placeholder="e.g. www.example.com or @yourhandle"></label>
+   </div>
+  </div>
   <div id="phf"></div>
   <div class="g2">
    <label class="fld"><span>Where did you hear about True Artis? <i>(optional)</i></span><select name="h"><option value="">Select</option><option>Instagram</option><option>YouTube</option><option>Facebook</option><option>Google search</option><option>Friend or family</option><option>A doctor or hospital referral</option><option>Previous patient</option><option>News or magazine</option><option>Other</option></select></label>
@@ -97,7 +103,7 @@ document.getElementById('phf').innerHTML=E.photoField();
 var langs=['English'].concat((C.langs||[]).filter(function(l){return l!=='Other'}),['Other']);
 F.l.innerHTML+=langs.map(function(l){return '<option>'+esc(l)+'</option>'}).join('');
 var seen={},tl='';(C.areas||[]).forEach(function(a){a.groups.forEach(function(g){if(!seen[g.n]){seen[g.n]=1;tl+='<option>'+esc(g.n)+'</option>'}})});F.t.innerHTML+=tl+'<option>Other / not listed</option><option>Partnership / collaboration</option>';
-if(Q.get('partner')){F.t.value='Partnership / collaboration';F.m.placeholder='Tell us about your organisation and how you would like to work with True Artis.'}
+if(Q.get('partner')){F.t.value='Partnership / collaboration';F.m.placeholder='Tell us about your organisation or audience and how you would like to work with True Artis.';document.getElementById('partnerBox').hidden=false;document.getElementById('phf').hidden=true;F.g.closest('.fld').hidden=true;F.g.value='n/a';if(Q.get('ptype'))F.pt.value=Q.get('ptype')}
 if(Q.get('t')){var t=Q.get('t').toLowerCase();[].forEach.call(F.t.options,function(o){if(o.text.toLowerCase().indexOf(t)>=0)F.t.value=o.value})}
 if(Q.get('country'))F.c.value=Q.get('country');if(Q.get('name'))F.n.value=Q.get('name');
 E.bind(F);
@@ -109,11 +115,11 @@ function setMap(k){var m=MAPS[k];document.getElementById('map').src='https://www
 document.querySelector('.tabs').onclick=function(e){var b=e.target.closest('button');if(b)setMap(b.getAttribute('data-m'))};setMap('g');
 /* submit */
 F.onsubmit=function(e){e.preventDefault();var st=document.getElementById('st'),btn=F.querySelector('button[type=submit]'),ph=F._eq.phone(),miss=[];
- if(!F.n.value.trim())miss.push('your name');if(!F.e.value.trim()||!/^\S+@\S+\.\S+$/.test(F.e.value.trim()))miss.push('a valid email');if(!F.c.value.trim())miss.push('your country');if(!ph)miss.push('your phone number');if(!F.g.value)miss.push('gender');if(!F.l.value)miss.push('preferred language');if(!F.ok.checked)miss.push('your consent to be contacted');
+ if(!F.n.value.trim())miss.push('your name');if(!F.e.value.trim()||!/^\S+@\S+\.\S+$/.test(F.e.value.trim()))miss.push('a valid email');if(!F.c.value.trim())miss.push('your country');if(!ph)miss.push('your phone number');if(!F.g.value)miss.push('gender');if(Q.get('partner')&&!F.pt.value)miss.push('what kind of partner you are');if(!F.l.value)miss.push('preferred language');if(!F.ok.checked)miss.push('your consent to be contacted');
  if(miss.length){st.innerHTML='<span style="color:#b3261e">Please add '+miss.join(', ')+'.</span>';return}
  var heard=F.h.value+(F.ho.value.trim()?' – '+F.ho.value.trim():'');
- var lead={name:F.n.value.trim(),phone:ph,email:F.e.value.trim(),country:F.c.value.trim(),gender:F.g.value,language:F.l.value,treatment:F.t.value,heard_from:heard.trim(),message:F.m.value.trim(),source:'enquiry-page'};
- var txt=['Hello True Artis, I would like to send an enquiry.','Name: '+lead.name,'Gender: '+lead.gender,'Country: '+lead.country,'WhatsApp: '+ph,'Email: '+lead.email,'Language: '+lead.language,lead.treatment?'Treatment: '+lead.treatment:'',lead.message?'My requirements: '+lead.message:''].filter(Boolean).join('\n');
+ var isP=!!Q.get('partner'),ptx=isP?('Partner type: '+F.pt.options[F.pt.selectedIndex].text+(F.org.value.trim()?'\nOrganisation / website / handle: '+F.org.value.trim():'')):'';var lead={name:F.n.value.trim(),phone:ph,email:F.e.value.trim(),country:F.c.value.trim(),gender:F.g.value,language:F.l.value,treatment:F.t.value,heard_from:heard.trim(),message:(ptx?ptx+(F.m.value.trim()?'\n':''):'')+F.m.value.trim(),source:isP?'partner-enquiry':'enquiry-page'};
+ var txt=['Hello True Artis, I would like to send an enquiry.','Name: '+lead.name,isP?'':'Gender: '+lead.gender,'Country: '+lead.country,'WhatsApp: '+ph,'Email: '+lead.email,'Language: '+lead.language,lead.treatment?'Treatment: '+lead.treatment:'',lead.message?(isP?'Partnership enquiry:\n':'My requirements: ')+lead.message:''].filter(Boolean).join('\n');
  btn.disabled=true;st.textContent=F._eq.files.length?'Uploading your photos…':'Sending…';
  E.send(F,lead).then(function(r){btn.disabled=false;var wa='https://api.whatsapp.com/send/?phone=919220472227&text='+encodeURIComponent(txt+(!r.ok&&F._eq.files.length?'\nI will attach my photos here.':''));
   if(r.ok){F.innerHTML='<div class="ok"><h2 style="margin:0 0 8px">Thank you, '+esc(lead.name.split(' ')[0])+'.</h2>We have your enquiry'+(r.photos?' and '+r.photos+' photo'+(r.photos>1?'s':''):'')+'. Our international patient team will reply on WhatsApp or email, usually within a few hours.<br><br><a class="btn" style="width:auto;display:inline-block" href="index.html">Back to home</a></div>';window.scrollTo({top:0,behavior:'smooth'})}

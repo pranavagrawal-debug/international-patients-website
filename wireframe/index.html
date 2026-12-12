@@ -195,8 +195,8 @@ nav{font-family:var(--sans)!important}
 .wi .sp-eye{color:var(--brown)}.wi .sp-eye i{background:var(--gold)}
 .wi .sp-head{max-width:720px;margin-bottom:0}.wi .sp-head h2{color:#2b2620;font-size:40px;margin:8px 0 8px}.wi .sp-head h2 em{font-style:normal;color:var(--brown)}.wi .sp-head p{color:#6b6256;font-size:15.5px;line-height:1.65}
 /* carousel: media always on the left */
-.wi-car{position:relative;width:100%;margin:28px 0 0;background:#fffaf0;box-shadow:0 16px 40px rgba(80,55,20,.18);outline:none}
-.wi-sl{display:none;grid-template-columns:1.7fr 1fr;min-height:480px}
+.wi-car{position:relative;width:calc(100% - 32px);max-width:1280px;margin:28px auto 0;background:#fffaf0;box-shadow:0 16px 40px rgba(80,55,20,.18);outline:none}
+.wi-sl{display:none;grid-template-columns:1.4fr 1fr;min-height:480px}
 .wi-sl.on{display:grid;animation:wiFade .55s ease}
 @keyframes wiFade{from{opacity:0}to{opacity:1}}
 .wi-md{position:relative;overflow:hidden;min-height:300px;display:flex;align-items:center;justify-content:center;padding:clamp(16px,1.6vw,28px);background:radial-gradient(circle at 30% 20%,#f8eed8,#e8d6b2 72%)}
@@ -230,7 +230,7 @@ nav{font-family:var(--sans)!important}
 .wi-dots{display:flex;gap:8px;align-items:center}.wi-dots button{width:9px;height:9px;border-radius:99px;border:0;padding:0;background:#d9c9a8;cursor:pointer;transition:all .3s}.wi-dots button.on{width:26px;background:var(--brown)}
 .wi-cnt{font:600 12px var(--sans);letter-spacing:.12em;color:#6b6256;min-width:38px;text-align:center}
 /* cards */
-.wi-grid{max-width:1500px;margin:18px auto 0;padding:0 clamp(24px,4vw,64px);display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.wi-grid{width:calc(100% - 32px);max-width:1280px;margin:18px auto 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 .wi-c{position:relative;border:1px solid #eadfca;border-radius:16px;padding:clamp(18px,1.4vw,26px);background:#fff;box-shadow:0 6px 20px rgba(80,55,20,.07);transition:transform .3s,border-color .3s,box-shadow .3s;opacity:0;transform:translateY(18px);overflow:hidden}
 .wi.in .wi-c{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease,border-color .3s,box-shadow .3s}
 .wi-c:hover{border-color:var(--gold);box-shadow:0 14px 34px rgba(80,55,20,.16)}

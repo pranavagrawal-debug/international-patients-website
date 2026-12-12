@@ -199,9 +199,15 @@ nav{font-family:var(--sans)!important}
 .wi-sl{display:none;grid-template-columns:1.12fr 1fr;min-height:480px}
 .wi-sl.on{display:grid;animation:wiFade .55s ease}
 @keyframes wiFade{from{opacity:0}to{opacity:1}}
-.wi-md{position:relative;overflow:hidden;background:#2b2218;min-height:300px}
-.wi-md>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.wi-cap{position:absolute;left:18px;bottom:16px;padding:7px 14px;border-radius:999px;background:rgba(21,16,10,.62);backdrop-filter:blur(4px);color:#f1dcb5;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.wi-md{position:relative;overflow:hidden;min-height:300px;display:flex;align-items:center;justify-content:center;padding:clamp(22px,3vw,48px);background:radial-gradient(circle at 30% 20%,#f8eed8,#e8d6b2 72%)}
+.wi-pc{position:relative;width:min(100%,640px);aspect-ratio:3/2.2;background:#fffdf8;padding:14px 14px 52px;border-radius:6px;box-shadow:0 2px 3px rgba(60,40,10,.25),0 24px 50px rgba(60,40,10,.35);transform:rotate(-1.6deg)}
+.wi-ph{position:relative;width:100%;height:100%;overflow:hidden;background:#2b2218;border-radius:2px}
+.wi-ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.wi-stamp{position:absolute;top:10px;right:10px;width:42px;height:52px;background:linear-gradient(#ff9933 33%,#fff 33% 66%,#138808 66%);border:3px solid #fff;outline:1.5px dashed rgba(60,40,10,.35);box-shadow:0 2px 6px rgba(0,0,0,.35);transform:rotate(3deg);z-index:2}
+.wi-stamp:after{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border:1.5px solid #000080;border-radius:50%}
+.wi-pcap2{position:absolute;left:18px;right:18px;bottom:0;height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;font:italic 400 clamp(15px,1.3vw,19px) var(--serif);color:#5a4a36}
+.wi-pcap2 b{font-weight:400;color:var(--brown)}
+.wi-pdots{display:flex;gap:4px}.wi-pdots i{width:14px;height:3px;border-radius:3px;background:#d9c9a8;transition:background .2s}.wi-pdots i.on{background:var(--brown)}
 .wi-tx{padding:clamp(26px,3.6vw,60px) clamp(26px,4vw,64px) 96px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,#fffaf0,#f7ecd6)}
 .wi-ey{font:600 11.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--brown);margin:0 0 12px}
 .wi-h{font:400 clamp(28px,2.6vw,40px)/1.15 var(--serif);color:#2b2620;margin:0 0 12px}
@@ -214,12 +220,7 @@ nav{font-family:var(--sans)!important}
 .wi-res{font:400 13px/1.5 var(--sans);color:#6b6256;min-height:18px}.wi-res b{color:#2b2620}.wi-res a{margin-left:6px;color:var(--brown);font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--gold)}
 .wi-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.wi-chips span{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;border:1.5px solid var(--gold);background:#fff;font:600 12px var(--sans);color:var(--brown)}
 .wi-chips span:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
-/* places: one picture at a time, quick crossfade */
-.wi-stage>img{opacity:0;transition:opacity .45s ease}.wi-stage>img.on{opacity:1}
-.wi-stage:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,16,10,0) 55%,rgba(21,16,10,.62));pointer-events:none}
-.wi-pcap{position:absolute;z-index:2;left:20px;bottom:40px;padding:9px 16px;border-radius:12px;background:rgba(21,16,10,.55);backdrop-filter:blur(5px);color:#fff;font:600 12px var(--sans)}
-.wi-pcap b{display:block;font:400 22px/1.15 var(--serif);color:#f1dcb5;margin-bottom:2px}
-.wi-pdots{position:absolute;z-index:2;left:20px;bottom:20px;display:flex;gap:5px}.wi-pdots i{width:22px;height:3px;border-radius:3px;background:rgba(255,255,255,.4);transition:background .3s}.wi-pdots i.on{background:#f1dcb5}
+.wi-stage>img{opacity:0;transition:opacity .25s ease}.wi-stage>img.on{opacity:1}
 /* controls */
 .wi-ctl{position:absolute;right:clamp(20px,3vw,48px);bottom:24px;display:flex;align-items:center;gap:14px;z-index:3}
 .wi-ctl button.ar{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);background:#fff;color:var(--brown);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s,box-shadow .2s}
@@ -240,7 +241,7 @@ nav{font-family:var(--sans)!important}
 .wi-cta{text-align:center;margin-top:26px}
 @media(max-width:1180px){.wi-grid{grid-template-columns:repeat(2,1fr)}.wi-c:last-child{grid-column:1/-1}}
 @media(max-width:980px){.wi-sl{grid-template-columns:1fr}.wi-md{min-height:280px}.wi-tx{padding-bottom:90px}.wi-ctl{left:0;right:0;justify-content:center;bottom:20px}}
-@media(max-width:600px){.wi .sp-head h2{font-size:32px}.wi-grid{grid-template-columns:1fr}.wi-pcap b{font-size:18px}}
+@media(max-width:600px){.wi .sp-head h2{font-size:32px}.wi-grid{grid-template-columns:1fr}.wi-pc{transform:none}}
 @media(prefers-reduced-motion:reduce){.wi-c{opacity:1;transform:none}.wi-sl.on{animation:none}.wi-stage>img{transition:none}}
 
 </style>
@@ -271,7 +272,7 @@ nav{font-family:var(--sans)!important}
 <div class="sec sp wi" id="why-india"><div class="sp-head"><div class="sp-eye"><i></i>WHY INDIA<i></i></div><h2>Plastic surgery <em>began</em> in India.</h2><p>Around 600 BCE, the surgeon Sushruta described how to rebuild a nose. London learned of it in 1794 and called it the &ldquo;Indian method&rdquo;. Surgeons still use it today.</p></div>
 <div class="wi-car" id="wiCar" tabindex="0" aria-roledescription="carousel" aria-label="Why India">
 <div class="wi-sl on" aria-label="1 of 4">
- <div class="wi-md"><img src="/assets/why-india/slide-medical.jpg" alt="A model aeroplane, a stethoscope and a map of India on marble" decoding="async"><span class="wi-cap">Medical tourism</span></div>
+ <div class="wi-md"><div class="wi-pc"><div class="wi-ph"><img src="/assets/why-india/slide-medical.jpg" alt="A model aeroplane, a stethoscope and a map of India on marble" decoding="async"><i class="wi-stamp"></i></div><p class="wi-pcap2"><span>Medical tourism in India</span></p></div></div>
  <div class="wi-tx"><div class="wi-ey">Medical tourism in India</div><div class="wi-st">
   <div><div class="wi-n">5,07,244</div><p class="wi-p">medical tourists came to India for treatment in 2025, across all specialities</p></div>
   <div><div class="wi-n">172 countries</div><p class="wi-p">can apply for an e-Medical Visa</p><div class="wi-srch"><input id="wiCo" list="wiCl" placeholder="Check your country, e.g. Nigeria" autocomplete="off" aria-label="Search your country"><datalist id="wiCl"></datalist><div class="wi-res" id="wiRes"></div></div></div>
@@ -279,15 +280,15 @@ nav{font-family:var(--sans)!important}
  </div></div>
 </div>
 <div class="wi-sl" aria-label="2 of 4">
- <div class="wi-md"><img src="/assets/why-india/slide-team.jpg" alt="The True Artis team smiling with thumbs up outside the clinic" style="object-position:50% 30%" decoding="async"><span class="wi-cap">The True Artis care team</span></div>
+ <div class="wi-md"><div class="wi-pc"><div class="wi-ph"><img src="/assets/why-india/slide-team.jpg" alt="The True Artis team smiling with thumbs up outside the clinic" style="object-position:50% 30%" decoding="async"><i class="wi-stamp"></i></div><p class="wi-pcap2"><span>The True Artis care team</span></p></div></div>
  <div class="wi-tx"><div class="wi-ey">India&rsquo;s culture of care</div><div class="wi-hi">अतिथि देवो भव</div><p class="wi-p"><b>Atithi Devo Bhava</b>, &ldquo;the guest is God&rdquo;. In India, looking after a guest is a way of life. From your first hello to the day you fly home, you are cared for with warmth, patience and attention to every detail.</p><div class="wi-chips"><span>Warm welcome</span><span>Personal attention</span><span>Care like family</span></div></div>
 </div>
 <div class="wi-sl" aria-label="3 of 4">
- <div class="wi-md wi-stage" id="wiStage"><img data-src="/assets/why-india/places/jaipur.jpg" data-tag="Royal India" data-place="Jaipur &middot; Hawa Mahal" alt="Hawa Mahal in Jaipur" decoding="async"><img data-src="/assets/why-india/places/varanasi.jpg" data-tag="Spiritual India" data-place="Varanasi" alt="Sunrise over the ghats of Varanasi" decoding="async"><img data-src="/assets/why-india/places/agra.jpg" data-tag="Heritage" data-place="Agra &middot; Taj Mahal" alt="The Taj Mahal in Agra" decoding="async"><img data-src="/assets/why-india/places/kerala.jpg" data-tag="Backwaters" data-place="Kerala" alt="A houseboat on the Kerala backwaters" decoding="async"><img data-src="/assets/why-india/places/coimbatore.jpg" data-tag="Spiritual India" data-place="Coimbatore &middot; Adiyogi" alt="The Adiyogi statue in Coimbatore" decoding="async"><img data-src="/assets/why-india/places/himalaya.jpg" data-tag="Himalayan India" data-place="The Himalayas" alt="Snow peaks of the Himalayas" decoding="async"><img data-src="/assets/why-india/places/munnar.jpg" data-tag="Green India" data-place="Munnar" alt="Tea hills in Munnar" decoding="async"><img data-src="/assets/why-india/places/goa.jpg" data-tag="Coastal India" data-place="Goa" alt="A beach in Goa" decoding="async"><img data-src="/assets/why-india/places/rajasthan.jpg" data-tag="Desert India" data-place="Rajasthan" alt="Sand dunes in Rajasthan" decoding="async"><img data-src="/assets/why-india/places/beach.jpg" data-tag="Island beaches" data-place="Island coast" alt="A white sand beach in India" decoding="async"><div class="wi-pcap"><b id="plTag">Royal India</b><span id="plPlace">Jaipur</span></div><div class="wi-pdots" id="plDots"></div></div>
- <div class="wi-tx"><div class="wi-ey">Spiritual &middot; Royal &middot; Natural</div><h3 class="wi-h">Recover somewhere unforgettable</h3><p class="wi-p">From the Himalayas to the backwaters, India has a place for every pace of recovery. Once your surgeon says it is safe, your coordinator can suggest where to go.</p><div class="wi-chips"><span>Spiritual India</span><span>Royal India</span><span>Heritage</span><span>Beaches &amp; backwaters</span><span>Hills</span></div></div>
+ <div class="wi-md"><div class="wi-pc"><div class="wi-ph wi-stage" id="wiStage"><img data-src="/assets/why-india/places/jaipur.jpg" data-tag="Royal India" data-place="Jaipur &middot; Hawa Mahal" alt="Hawa Mahal in Jaipur" decoding="async"><img data-src="/assets/why-india/places/varanasi.jpg" data-tag="Spiritual India" data-place="Varanasi" alt="Sunrise over the ghats of Varanasi" decoding="async"><img data-src="/assets/why-india/places/agra.jpg" data-tag="Heritage" data-place="Agra &middot; Taj Mahal" alt="The Taj Mahal in Agra" decoding="async"><img data-src="/assets/why-india/places/kerala.jpg" data-tag="Backwaters" data-place="Kerala" alt="A houseboat on the Kerala backwaters" decoding="async"><img data-src="/assets/why-india/places/coimbatore.jpg" data-tag="Spiritual India" data-place="Coimbatore &middot; Adiyogi" alt="The Adiyogi statue in Coimbatore" decoding="async"><img data-src="/assets/why-india/places/himalaya.jpg" data-tag="Himalayan India" data-place="The Himalayas" alt="Snow peaks of the Himalayas" decoding="async"><img data-src="/assets/why-india/places/munnar.jpg" data-tag="Green India" data-place="Munnar" alt="Tea hills in Munnar" decoding="async"><img data-src="/assets/why-india/places/goa.jpg" data-tag="Coastal India" data-place="Goa" alt="A beach in Goa" decoding="async"><img data-src="/assets/why-india/places/rajasthan.jpg" data-tag="Desert India" data-place="Rajasthan" alt="Sand dunes in Rajasthan" decoding="async"><img data-src="/assets/why-india/places/beach.jpg" data-tag="Island beaches" data-place="Island coast" alt="A white sand beach in India" decoding="async"><i class="wi-stamp"></i></div><p class="wi-pcap2"><span><b id="plTag">Royal India</b> &middot; <span id="plPlace">Jaipur</span></span><span class="wi-pdots" id="plDots"></span></p></div></div>
+ <div class="wi-tx"><div class="wi-ey">India has it all</div><h3 class="wi-h">Sea, mountains, sand and spirit</h3><p class="wi-p">Beaches and backwaters, snow peaks, golden deserts, green tea hills: almost every kind of natural landscape is found in one country. And it is a deeply spiritual land too.</p><div class="wi-chips"><span>Sea</span><span>Mountains</span><span>Deserts</span><span>Backwaters</span><span>Green hills</span><span>Spiritual India</span></div><p class="wi-p" style="margin-top:14px;font-size:13px">Travel after treatment only when your surgeon says it is safe.</p></div>
 </div>
 <div class="wi-sl" aria-label="4 of 4">
- <div class="wi-md"><img src="/assets/why-india/slide-cities.jpg" alt="An international airport and hotels in an Indian metro city at dusk" decoding="async"><span class="wi-cap">India&rsquo;s metro cities</span></div>
+ <div class="wi-md"><div class="wi-pc"><div class="wi-ph"><img src="/assets/why-india/slide-cities.jpg" alt="An international airport and hotels in an Indian metro city at dusk" decoding="async"><i class="wi-stamp"></i></div><p class="wi-pcap2"><span>India&rsquo;s metro cities</span></p></div></div>
  <div class="wi-tx"><div class="wi-ey">Well connected</div><h3 class="wi-h">Easy to reach, easy to stay</h3><p class="wi-p">India&rsquo;s major metro cities have modern international airports, direct flights from many countries and good hotels, so getting here is simple.</p><div class="wi-chips"><span>Delhi</span><span>Mumbai</span><span>Chennai</span><span>Bengaluru</span><span>Hyderabad</span><span>Kolkata</span></div></div>
 </div>
 <div class="wi-ctl"><button class="ar" id="wiPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="wi-dots" id="wiDots"></div><span class="wi-cnt" id="wiCnt">1 / 4</span><button class="ar" id="wiNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
@@ -302,27 +303,26 @@ nav{font-family:var(--sans)!important}
 <div class="wi-cta"><a class="btn f" href="enquiry.html">Request a private consultation</a></div>
 <script>(function(){
 /* timings in milliseconds: how long each slide stays, and how fast the place pictures change */
-var SLIDE_MS=[6500,6500,11500,6500],PLACE_MS=1000;
+var PLACE_MS=600,SLIDE_MS=[2800,2800,10*PLACE_MS+800,2800];
 var s=document.getElementById('why-india');if(!s)return;
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.add('in');o.disconnect()}},{threshold:.1});o.observe(s)}else s.classList.add('in');
 var car=document.getElementById('wiCar'),sl=car.querySelectorAll('.wi-sl'),dots=document.getElementById('wiDots'),cnt=document.getElementById('wiCnt'),i=0,names=['Medical tourism','Care','Places','Cities'];
-var pim=document.querySelectorAll('#wiStage>img'),pd=document.getElementById('plDots'),pt=document.getElementById('plTag'),pp=document.getElementById('plPlace'),pi=0,pTimer=null,timer=null,paused=false,inView=false,loaded=false;
+var pim=document.querySelectorAll('#wiStage>img'),pd=document.getElementById('plDots'),pt=document.getElementById('plTag'),pp=document.getElementById('plPlace'),pi=0,pTimer=null,timer=null,held=false,inView=false,loaded=false;
 function loadPlaces(){if(loaded)return;loaded=true;for(var k=0;k<pim.length;k++){pim[k].src=pim[k].getAttribute('data-src')}}
 for(var k=0;k<pim.length;k++){var d=document.createElement('i');pd.appendChild(d)}
 function showPlace(n){pi=n;for(var k=0;k<pim.length;k++){pim[k].classList.toggle('on',k===n);pd.children[k].classList.toggle('on',k===n)}pt.textContent=pim[n].getAttribute('data-tag');pp.innerHTML=pim[n].getAttribute('data-place')}
 function stopPlaces(){clearInterval(pTimer);pTimer=null}
-function startPlaces(){stopPlaces();loadPlaces();showPlace(0);if(reduce)return;pTimer=setInterval(function(){if(paused||!inView||document.hidden)return;showPlace((pi+1)%pim.length)},PLACE_MS)}
-function sched(){clearTimeout(timer);if(reduce||paused||!inView)return;timer=setTimeout(function(){if(document.hidden){sched();return}go(i+1)},SLIDE_MS[i])}
-for(var k=0;k<sl.length;k++){(function(k){var b=document.createElement('button');b.setAttribute('aria-label','Show slide '+(k+1)+': '+names[k]);b.addEventListener('click',function(){go(k)});dots.appendChild(b)})(k)}
+function startPlaces(){stopPlaces();loadPlaces();showPlace(0);if(reduce)return;pTimer=setInterval(function(){if(!inView||document.hidden)return;showPlace((pi+1)%pim.length)},PLACE_MS)}
+function sched(){clearTimeout(timer);if(reduce||held||!inView)return;timer=setTimeout(function(){if(document.hidden){sched();return}go(i+1)},SLIDE_MS[i])}
+for(var k=0;k<sl.length;k++){(function(k){var b=document.createElement('button');b.setAttribute('aria-label','Show slide '+(k+1)+': '+names[k]);b.addEventListener('click',function(){hold();go(k)});dots.appendChild(b)})(k)}
 function go(n){i=(n+sl.length)%sl.length;for(var k=0;k<sl.length;k++){sl[k].classList.toggle('on',k===i);dots.children[k].classList.toggle('on',k===i)}cnt.textContent=(i+1)+' / '+sl.length;if(i===2)startPlaces();else stopPlaces();sched()}
-document.getElementById('wiPrev').addEventListener('click',function(){go(i-1)});
-document.getElementById('wiNext').addEventListener('click',function(){go(i+1)});
-car.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(i-1);else if(e.key==='ArrowRight')go(i+1)});
-car.addEventListener('mouseenter',function(){paused=true;clearTimeout(timer)});
-car.addEventListener('mouseleave',function(){paused=false;sched()});
-var x0=null,tp=null;car.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;paused=true;clearTimeout(timer);clearTimeout(tp)},{passive:true});
-car.addEventListener('touchend',function(e){if(x0!==null){var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(d<0?i+1:i-1);x0=null}tp=setTimeout(function(){paused=false;sched()},8000)});
+document.getElementById('wiPrev').addEventListener('click',function(){hold();go(i-1)});
+document.getElementById('wiNext').addEventListener('click',function(){hold();go(i+1)});
+car.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){hold();go(i-1)}else if(e.key==='ArrowRight'){hold();go(i+1)}});
+var tp=null;function hold(){held=true;clearTimeout(timer);clearTimeout(tp);tp=setTimeout(function(){held=false;sched()},12000)}
+var x0=null;car.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;hold()},{passive:true});
+car.addEventListener('touchend',function(e){if(x0!==null){var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(d<0?i+1:i-1);x0=null}});
 go(0);
 if('IntersectionObserver' in window){new IntersectionObserver(function(e){inView=e[0].isIntersecting;if(inView){loadPlaces();sched()}else clearTimeout(timer)},{threshold:.25,rootMargin:'0px 0px 300px 0px'}).observe(car)}else{inView=true;loadPlaces();sched()}
 var list=[],dn;try{dn=new Intl.DisplayNames(['en'],{type:'region'})}catch(x){}

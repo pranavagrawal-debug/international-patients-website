@@ -203,8 +203,7 @@ nav{font-family:var(--sans)!important}
 .wi-pc{position:relative;width:min(100%,640px);aspect-ratio:3/2.2;background:#fffdf8;padding:14px 14px 52px;border-radius:6px;box-shadow:0 2px 3px rgba(60,40,10,.25),0 24px 50px rgba(60,40,10,.35);transform:rotate(-1.6deg)}
 .wi-ph{position:relative;width:100%;height:100%;overflow:hidden;background:#2b2218;border-radius:2px}
 .wi-ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.wi-stamp{position:absolute;top:10px;right:10px;width:42px;height:52px;background:linear-gradient(#ff9933 33%,#fff 33% 66%,#138808 66%);border:3px solid #fff;outline:1.5px dashed rgba(60,40,10,.35);box-shadow:0 2px 6px rgba(0,0,0,.35);transform:rotate(3deg);z-index:2}
-.wi-stamp:after{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border:1.5px solid #000080;border-radius:50%}
+.wi-stamp{position:absolute;top:10px;right:10px;width:60px;height:40px;background:url(/assets/why-india/flag.png) center/cover;border:3px solid #fff;outline:1.5px dashed rgba(60,40,10,.35);box-shadow:0 3px 8px rgba(0,0,0,.25);transform:rotate(3deg);z-index:2}
 .wi-pcap2{position:absolute;left:18px;right:18px;bottom:0;height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;font:italic 400 clamp(15px,1.3vw,19px) var(--serif);color:#5a4a36}
 .wi-pcap2 b{font-weight:400;color:var(--brown)}
 .wi-pdots{display:flex;gap:4px}.wi-pdots i{width:14px;height:3px;border-radius:3px;background:#d9c9a8;transition:background .2s}.wi-pdots i.on{background:var(--brown)}
@@ -220,7 +219,9 @@ nav{font-family:var(--sans)!important}
 .wi-res{font:400 13px/1.5 var(--sans);color:#6b6256;min-height:18px}.wi-res b{color:#2b2620}.wi-res a{margin-left:6px;color:var(--brown);font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--gold)}
 .wi-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.wi-chips span{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;border:1.5px solid var(--gold);background:#fff;font:600 12px var(--sans);color:var(--brown)}
 .wi-chips span:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
-.wi-stage>img{opacity:0;transition:opacity .25s ease}.wi-stage>img.on{opacity:1}
+.wi-ph.wi-collage{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,1fr);gap:4px;background:none}
+.wi-collage>img{position:static;width:100%;height:100%;min-height:0;object-fit:cover}
+@media(max-width:600px){.wi-ph.wi-collage{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(5,1fr)}.wi-pc:has(.wi-collage){aspect-ratio:3/4.4}}
 /* controls */
 .wi-ctl{position:absolute;right:clamp(20px,3vw,48px);bottom:24px;display:flex;align-items:center;gap:14px;z-index:3}
 .wi-ctl button.ar{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);background:#fff;color:var(--brown);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s,box-shadow .2s}
@@ -274,17 +275,18 @@ nav{font-family:var(--sans)!important}
 <div class="wi-sl on" aria-label="1 of 4">
  <div class="wi-md"><div class="wi-pc"><div class="wi-ph"><img src="/assets/why-india/slide-medical.jpg" alt="A model aeroplane, a stethoscope and a map of India on marble" decoding="async"><i class="wi-stamp"></i></div><p class="wi-pcap2"><span>Medical tourism in India</span></p></div></div>
  <div class="wi-tx"><div class="wi-ey">Medical tourism in India</div><div class="wi-st">
-  <div><div class="wi-n">5,07,244</div><p class="wi-p">medical tourists came to India for treatment in 2025, across all specialities</p></div>
+  <div><div class="wi-n">507,244</div><p class="wi-p">medical tourists came to India for treatment in 2025, across all specialities</p></div>
   <div><div class="wi-n">172 countries</div><p class="wi-p">can apply for an e-Medical Visa</p><div class="wi-srch"><input id="wiCo" list="wiCl" placeholder="Check your country, e.g. Nigeria" autocomplete="off" aria-label="Search your country"><datalist id="wiCl"></datalist><div class="wi-res" id="wiRes"></div></div></div>
-  <div><div class="wi-n">Cosmetic surgery</div><p class="wi-p">named by the Government of India as a reason patients travel here for treatment</p></div>
+  <div><div class="wi-n">1.38 million+</div><p class="wi-p">registered allopathic (modern medicine) doctors, across all specialities</p></div>
+  <div><div class="wi-n">20,138</div><p class="wi-p">organ transplants in 2025. India ranks third in the world overall and first for living-donor transplants</p></div>
  </div></div>
 </div>
 <div class="wi-sl" aria-label="2 of 4">
- <div class="wi-md"><div class="wi-pc"><div class="wi-ph"><img src="/assets/why-india/slide-team.jpg" alt="The True Artis team smiling with thumbs up outside the clinic" style="object-position:50% 30%" decoding="async"><i class="wi-stamp"></i></div><p class="wi-pcap2"><span>The True Artis care team</span></p></div></div>
+ <div class="wi-md"><div class="wi-pc"><div class="wi-ph"><img src="/assets/why-india/bg.jpg" alt="The Indian flag over India Gate, mountains, desert, backwaters and beaches" decoding="async"><i class="wi-stamp"></i></div><p class="wi-pcap2"><span>Welcome to India</span></p></div></div>
  <div class="wi-tx"><div class="wi-ey">India&rsquo;s culture of care</div><div class="wi-hi">अतिथि देवो भव</div><p class="wi-p"><b>Atithi Devo Bhava</b>, &ldquo;the guest is God&rdquo;. In India, looking after a guest is a way of life. From your first hello to the day you fly home, you are cared for with warmth, patience and attention to every detail.</p><div class="wi-chips"><span>Warm welcome</span><span>Personal attention</span><span>Care like family</span></div></div>
 </div>
 <div class="wi-sl" aria-label="3 of 4">
- <div class="wi-md"><div class="wi-pc"><div class="wi-ph wi-stage" id="wiStage"><img data-src="/assets/why-india/places/jaipur.jpg" data-tag="Royal India" data-place="Jaipur &middot; Hawa Mahal" alt="Hawa Mahal in Jaipur" decoding="async"><img data-src="/assets/why-india/places/varanasi.jpg" data-tag="Spiritual India" data-place="Varanasi" alt="Sunrise over the ghats of Varanasi" decoding="async"><img data-src="/assets/why-india/places/agra.jpg" data-tag="Heritage" data-place="Agra &middot; Taj Mahal" alt="The Taj Mahal in Agra" decoding="async"><img data-src="/assets/why-india/places/kerala.jpg" data-tag="Backwaters" data-place="Kerala" alt="A houseboat on the Kerala backwaters" decoding="async"><img data-src="/assets/why-india/places/coimbatore.jpg" data-tag="Spiritual India" data-place="Coimbatore &middot; Adiyogi" alt="The Adiyogi statue in Coimbatore" decoding="async"><img data-src="/assets/why-india/places/himalaya.jpg" data-tag="Himalayan India" data-place="The Himalayas" alt="Snow peaks of the Himalayas" decoding="async"><img data-src="/assets/why-india/places/munnar.jpg" data-tag="Green India" data-place="Munnar" alt="Tea hills in Munnar" decoding="async"><img data-src="/assets/why-india/places/goa.jpg" data-tag="Coastal India" data-place="Goa" alt="A beach in Goa" decoding="async"><img data-src="/assets/why-india/places/rajasthan.jpg" data-tag="Desert India" data-place="Rajasthan" alt="Sand dunes in Rajasthan" decoding="async"><img data-src="/assets/why-india/places/beach.jpg" data-tag="Island beaches" data-place="Island coast" alt="A white sand beach in India" decoding="async"><i class="wi-stamp"></i></div><p class="wi-pcap2"><span><b id="plTag">Royal India</b> &middot; <span id="plPlace">Jaipur</span></span><span class="wi-pdots" id="plDots"></span></p></div></div>
+ <div class="wi-md"><div class="wi-pc"><div class="wi-ph wi-collage"><img loading="lazy" src="/assets/why-india/places/jaipur.jpg" alt="Hawa Mahal in Jaipur" decoding="async"><img loading="lazy" src="/assets/why-india/places/varanasi.jpg" alt="Sunrise over the ghats of Varanasi" decoding="async"><img loading="lazy" src="/assets/why-india/places/agra.jpg" alt="The Taj Mahal in Agra" decoding="async"><img loading="lazy" src="/assets/why-india/places/kerala.jpg" alt="A houseboat on the Kerala backwaters" decoding="async"><img loading="lazy" src="/assets/why-india/places/coimbatore.jpg" alt="The Adiyogi statue in Coimbatore" decoding="async"><img loading="lazy" src="/assets/why-india/places/himalaya.jpg" alt="Snow peaks of the Himalayas" decoding="async"><img loading="lazy" src="/assets/why-india/places/munnar.jpg" alt="Tea hills in Munnar" decoding="async"><img loading="lazy" src="/assets/why-india/places/goa.jpg" alt="A beach in Goa" decoding="async"><img loading="lazy" src="/assets/why-india/places/rajasthan.jpg" alt="Sand dunes in Rajasthan" decoding="async"><img loading="lazy" src="/assets/why-india/places/beach.jpg" alt="A white sand beach in India" decoding="async"><i class="wi-stamp"></i></div><p class="wi-pcap2"><span><b>Greetings from India</b></span></p></div></div>
  <div class="wi-tx"><div class="wi-ey">India has it all</div><h3 class="wi-h">Sea, mountains, sand and spirit</h3><p class="wi-p">Beaches and backwaters, snow peaks, golden deserts, green tea hills: almost every kind of natural landscape is found in one country. And it is a deeply spiritual land too.</p><div class="wi-chips"><span>Sea</span><span>Mountains</span><span>Deserts</span><span>Backwaters</span><span>Green hills</span><span>Spiritual India</span></div><p class="wi-p" style="margin-top:14px;font-size:13px">Travel after treatment only when your surgeon says it is safe.</p></div>
 </div>
 <div class="wi-sl" aria-label="4 of 4">
@@ -294,29 +296,24 @@ nav{font-family:var(--sans)!important}
 <div class="wi-ctl"><button class="ar" id="wiPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="wi-dots" id="wiDots"></div><span class="wi-cnt" id="wiCnt">1 / 4</span><button class="ar" id="wiNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </div>
 <div class="wi-grid">
-<div class="wi-c"><div class="wi-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.600-7 8-7s8 3 8 7"/><path d="M10 8l1.500 1.500L14.500 6.500"/></svg></div><div class="wi-big">World-class surgeons</div><p class="wi-sm">Senior MCh-trained, 10 to 30+ years of experience, trained in India&rsquo;s top hospitals.</p></div>
-<div class="wi-c"><div class="wi-ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.600 7.100L4 20l1-4.200A8 8 0 1 1 21 12z"/></svg></div><div class="wi-big">English-speaking team</div><p class="wi-sm">Surgeons, nurses and coordinators speak English, so you are never lost in translation.</p></div>
+<div class="wi-c"><div class="wi-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.600-7 8-7s8 3 8 7"/><path d="M10 8l1.500 1.500L14.500 6.500"/></svg></div><div class="wi-big">Complex surgery</div><p class="wi-sm">Surgeons at AIIMS New Delhi have separated twins joined at the head, with teams spanning neurosurgery, plastic surgery and more.</p></div>
+<div class="wi-c"><div class="wi-ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.600 7.100L4 20l1-4.200A8 8 0 1 1 21 12z"/></svg></div><div class="wi-big">English widely used</div><p class="wi-sm">India&rsquo;s medical training is in English, so you can usually discuss your treatment directly with your doctor.</p></div>
 <div class="wi-c"><div class="wi-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="wi-big">Appointments in days</div><p class="wi-sm">Elective surgery can mean months on a waiting list in many countries. Here you can usually speak to a surgeon within days of your enquiry.</p></div>
 <div class="wi-c"><div class="wi-ic"><svg viewBox="0 0 24 24"><path d="M4 7h16v10H4z"/><circle cx="12" cy="12" r="2.500"/><path d="M7 10v4M17 10v4"/></svg></div><div class="wi-big">Far lower cost</div><p class="wi-sm">The same standard of care typically costs a fraction of US, UK or Gulf prices. <a href="price-calculator.html">See your estimate in your own currency</a>.</p></div>
 <div class="wi-c"><div class="wi-ic"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.200-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg></div><div class="wi-big">World-class care</div><p class="wi-sm">Hospital-grade theatres and a clear plan before you travel.</p></div>
 </div>
 <div class="wi-cta"><a class="btn f" href="enquiry.html">Request a private consultation</a></div>
 <script>(function(){
-/* timings in milliseconds: how long each slide stays, and how fast the place pictures change */
-var PLACE_MS=600,SLIDE_MS=[2800,2800,10*PLACE_MS+800,2800];
+/* timings in milliseconds: how long each slide stays */
+var SLIDE_MS=[4000,2800,5000,2800];
 var s=document.getElementById('why-india');if(!s)return;
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.add('in');o.disconnect()}},{threshold:.1});o.observe(s)}else s.classList.add('in');
 var car=document.getElementById('wiCar'),sl=car.querySelectorAll('.wi-sl'),dots=document.getElementById('wiDots'),cnt=document.getElementById('wiCnt'),i=0,names=['Medical tourism','Care','Places','Cities'];
-var pim=document.querySelectorAll('#wiStage>img'),pd=document.getElementById('plDots'),pt=document.getElementById('plTag'),pp=document.getElementById('plPlace'),pi=0,pTimer=null,timer=null,held=false,inView=false,loaded=false;
-function loadPlaces(){if(loaded)return;loaded=true;for(var k=0;k<pim.length;k++){pim[k].src=pim[k].getAttribute('data-src')}}
-for(var k=0;k<pim.length;k++){var d=document.createElement('i');pd.appendChild(d)}
-function showPlace(n){pi=n;for(var k=0;k<pim.length;k++){pim[k].classList.toggle('on',k===n);pd.children[k].classList.toggle('on',k===n)}pt.textContent=pim[n].getAttribute('data-tag');pp.innerHTML=pim[n].getAttribute('data-place')}
-function stopPlaces(){clearInterval(pTimer);pTimer=null}
-function startPlaces(){stopPlaces();loadPlaces();showPlace(0);if(reduce)return;pTimer=setInterval(function(){if(!inView||document.hidden)return;showPlace((pi+1)%pim.length)},PLACE_MS)}
+var timer=null,held=false,inView=false;
 function sched(){clearTimeout(timer);if(reduce||held||!inView)return;timer=setTimeout(function(){if(document.hidden){sched();return}go(i+1)},SLIDE_MS[i])}
 for(var k=0;k<sl.length;k++){(function(k){var b=document.createElement('button');b.setAttribute('aria-label','Show slide '+(k+1)+': '+names[k]);b.addEventListener('click',function(){hold();go(k)});dots.appendChild(b)})(k)}
-function go(n){i=(n+sl.length)%sl.length;for(var k=0;k<sl.length;k++){sl[k].classList.toggle('on',k===i);dots.children[k].classList.toggle('on',k===i)}cnt.textContent=(i+1)+' / '+sl.length;if(i===2)startPlaces();else stopPlaces();sched()}
+function go(n){i=(n+sl.length)%sl.length;for(var k=0;k<sl.length;k++){sl[k].classList.toggle('on',k===i);dots.children[k].classList.toggle('on',k===i)}cnt.textContent=(i+1)+' / '+sl.length;sched()}
 document.getElementById('wiPrev').addEventListener('click',function(){hold();go(i-1)});
 document.getElementById('wiNext').addEventListener('click',function(){hold();go(i+1)});
 car.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){hold();go(i-1)}else if(e.key==='ArrowRight'){hold();go(i+1)}});
@@ -324,7 +321,7 @@ var tp=null;function hold(){held=true;clearTimeout(timer);clearTimeout(tp);tp=se
 var x0=null;car.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;hold()},{passive:true});
 car.addEventListener('touchend',function(e){if(x0!==null){var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(d<0?i+1:i-1);x0=null}});
 go(0);
-if('IntersectionObserver' in window){new IntersectionObserver(function(e){inView=e[0].isIntersecting;if(inView){loadPlaces();sched()}else clearTimeout(timer)},{threshold:.25,rootMargin:'0px 0px 300px 0px'}).observe(car)}else{inView=true;loadPlaces();sched()}
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){inView=e[0].isIntersecting;if(inView){sched()}else clearTimeout(timer)},{threshold:.25,rootMargin:'0px 0px 300px 0px'}).observe(car)}else{inView=true;sched()}
 var list=[],dn;try{dn=new Intl.DisplayNames(['en'],{type:'region'})}catch(x){}
 if(dn){for(var a=65;a<91;a++)for(var b=65;b<91;b++){var c=String.fromCharCode(a,b),n;try{n=dn.of(c)}catch(x){continue}if(n&&n!==c&&n!=='Unknown Region'&&c!=='IN'&&c!=='AQ')list.push(n)}list.sort();document.getElementById('wiCl').innerHTML=list.map(function(n){return '<option value="'+n.replace(/"/g,'')+'">'}).join('')}
 var inp=document.getElementById('wiCo'),res=document.getElementById('wiRes');

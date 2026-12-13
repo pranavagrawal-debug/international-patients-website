@@ -49,7 +49,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:10px 0;borde
 .st{fill:#e9dcc6;stroke:#fff;stroke-width:1}
 .pin{cursor:pointer}.pin .hit{fill:#fff;fill-opacity:.01}.pin .dot{fill:#c59d5f;stroke:#fff;stroke-width:2}.pin .ring{fill:#c59d5f;fill-opacity:.35;transform-box:fill-box;transform-origin:center;animation:pr 1.8s infinite}
 @keyframes pr{0%{transform:scale(.6);fill-opacity:.55}100%{transform:scale(2.8);fill-opacity:0}}
-.pin:hover .dot,.pin.act .dot{fill:#aa6d2b}.pin.on .dot{fill:#2f7d4f}.pin.act .ring{animation:none;fill-opacity:.25;transform:scale(2.2)}
+.pin:hover .dot,.pin.act .dot{fill:#aa6d2b}.pin.on .dot{fill:#2f7d4f}.pin.home .dot{fill:#2b2620;stroke:#fff;stroke-width:2.5}.pin.home .ring{fill:#2b2620;fill-opacity:.25}.plab.home{font-weight:700;fill:#2b2620;paint-order:stroke;stroke:#fff;stroke-width:3.5px;font-size:17px}.pstart{display:inline-block;margin:0 0 8px;padding:4px 11px;border-radius:99px;background:#2b2620;color:#fff;font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase}.pin.act .ring{animation:none;fill-opacity:.25;transform:scale(2.2)}
 .plab{font:600 13px var(--sans);fill:#1d1d1b;paint-order:stroke;stroke:#fbf9f4;stroke-width:4px;pointer-events:none}
 .gal{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:120px 120px;gap:6px}.gal div{background:linear-gradient(135deg,#e9dcc6,#c59d5f);background-size:cover;background-position:center;overflow:hidden}.gal div:first-child{grid-row:span 2}.gal img{width:100%;height:100%;object-fit:cover;display:block}
 .gal.one{grid-template-columns:1fr;grid-template-rows:240px}.gal.one div:first-child{grid-row:auto}
@@ -173,12 +173,14 @@ function(){ // 5 stay
   return h+foot(!S.tr||!!S.lang)},
 function(){ // 6 explore
   var M=window.INDIA_MAP,X=window.PLACEX||{};
+  if(!S.place)S.place='delhi';
   var h=head('Explore India with us','Optional. Tap a pulsing gold dot on the map (or pick from the list) to see the place, then add it to your trip. We arrange everything after your surgeon clears you to travel. Prices are per person.');
   var svg='<svg viewBox="'+M.viewBox+'" aria-label="Map of India with trip locations">'+M.states.map(function(x){return '<path class="st" d="'+x.d+'"/>'}).join('')
    +C.trips.map(function(t){var p=(X[t.id]||{}).pin;if(!p)return '';var lab=S.place===t.id;
-     return '<g class="pin'+(S.trips[t.id]?' on':'')+(lab?' act':'')+'" data-a="pin" data-v="'+t.id+'"><circle class="hit" cx="'+p[0]+'" cy="'+p[1]+'" r="12"/><circle class="ring" cx="'+p[0]+'" cy="'+p[1]+'" r="7"/><circle class="dot" cx="'+p[0]+'" cy="'+p[1]+'" r="5.5"/><title>'+esc(t.n)+'</title></g>'}).join('')
-   +C.trips.filter(function(t){return S.place===t.id&&(X[t.id]||{}).pin}).map(function(t){var p=X[t.id].pin,left=p[0]>380;return '<text class="plab" x="'+(left?p[0]-11:p[0]+11)+'" y="'+(p[1]+4)+'" text-anchor="'+(left?'end':'start')+'">'+esc(t.n)+'</text>'}).join('')+'</svg>';
-  h+='<div class="mapwrap"><div class="imap">'+(S.place?'':'<div class="mhint"><i class="mhd"></i>Tap a pulsing dot to explore</div>')+svg+'</div><div id="pcard" class="pcard"></div></div>';
+     return '<g class="pin'+(S.trips[t.id]?' on':'')+(lab?' act':'')+(t.id==='delhi'?' home':'')+'" data-a="pin" data-v="'+t.id+'"><circle class="hit" cx="'+p[0]+'" cy="'+p[1]+'" r="12"/><circle class="ring" cx="'+p[0]+'" cy="'+p[1]+'" r="7"/><circle class="dot" cx="'+p[0]+'" cy="'+p[1]+'" r="5.5"/><title>'+esc(t.n)+'</title></g>'}).join('')
+   +'<text class="plab home" x="'+(X.delhi.pin[0]+12)+'" y="'+(X.delhi.pin[1]-9)+'">Delhi · you start here</text>'
+   +C.trips.filter(function(t){return S.place===t.id&&t.id!=='delhi'&&(X[t.id]||{}).pin}).map(function(t){var p=X[t.id].pin,left=p[0]>380;return '<text class="plab" x="'+(left?p[0]-11:p[0]+11)+'" y="'+(p[1]+4)+'" text-anchor="'+(left?'end':'start')+'">'+esc(t.n)+'</text>'}).join('')+'</svg>';
+  h+='<div class="mapwrap"><div class="imap">'+('<div class="mhint"><i class="mhd"></i>Tap a pulsing dot to explore</div>')+svg+'</div><div id="pcard" class="pcard"></div></div>';
   h+='<h3 class="g">Or choose from the list</h3><div class="chips"><span class="chip none'+(C.trips.some(function(t){return S.trips[t.id]})?'':' on')+'" data-a="tripnone">None, skip this step</span>'+C.trips.map(function(t){return '<span class="chip'+(S.trips[t.id]?' on':'')+'" data-a="pin" data-v="'+t.id+'">'+esc(t.n)+'</span>'}).join('')+'</div>';
   var sel=C.trips.filter(function(t){return S.trips[t.id]});
   h+='<h3 class="g">Your trip</h3><div class="chips">'+(sel.length?sel.map(function(t){return '<span class="chip on" data-a="trip" data-v="'+t.id+'">'+esc(t.n)+' ✕</span>'}).join(''):'<span style="color:#888;font-size:14px">Nothing added yet. You can also skip this step.</span>')+'</div>';
@@ -198,7 +200,7 @@ function placeCard(id){
   var t=C.trips.filter(function(x){return x.id===id})[0],el=document.getElementById('pcard');if(!el)return;
   if(!t){el.innerHTML='<div class="gal one"><div style="display:flex;align-items:center;justify-content:center;font:400 54px var(--serif);color:#fff">India</div></div><div class="pbody"><h3>Choose a place</h3><p>Tap a glowing pin on the map to see photos and details.</p></div>';return}
   var on=S.trips[t.id];
-  el.innerHTML='<div class="gal" id="gal"></div><div class="pbody"><h3>'+esc(t.n)+'</h3><p>'+esc(t.s)+'<br>'+t.days+' day'+(t.days>1?'s':'')+' · from '+money(t.p)+' per person</p><button class="btn f" data-a="trip" data-v="'+t.id+'">'+(on?'✓ Added. Tap to remove':'+ Add to my trip')+'</button><div style="font-size:11px;color:#999;margin-top:10px">Photos: Wikipedia / Wikimedia Commons</div></div>';
+  el.innerHTML='<div class="gal" id="gal"></div><div class="pbody">'+(t.id==='delhi'?'<span class="pstart">Your starting point</span>':'')+'<h3>'+esc(t.n)+'</h3><p>'+esc(t.s)+'<br>'+t.days+' day'+(t.days>1?'s':'')+' · from '+money(t.p)+' per person</p><button class="btn f" data-a="trip" data-v="'+t.id+'">'+(on?'✓ Added. Tap to remove':'+ Add to my trip')+'</button><div style="font-size:11px;color:#999;margin-top:10px">Photos: Wikipedia / Wikimedia Commons</div></div>';
   showGal(t);loadPh(t);
 }
 function showGal(t){var g=document.getElementById('gal');if(!g||S.place!==t.id)return;
@@ -207,8 +209,14 @@ function showGal(t){var g=document.getElementById('gal');if(!g||S.place!==t.id)r
   g.innerHTML=(u.length?u:[null]).map(function(x,i){return '<div>'+(x?'<img alt="" src="'+esc(x)+'" data-fb="'+(t.ph?'/assets/places/'+esc(t.ph)+'.jpg':'')+'">':'<span style="display:flex;height:100%;align-items:center;justify-content:center;font:400 54px var(--serif);color:#fff">'+esc(t.n.charAt(0))+'</span>')+'</div>'}).join('');
   [].forEach.call(g.querySelectorAll('img'),function(im){im.onerror=function(){var f=im.getAttribute('data-fb');if(f&&im.getAttribute('src')!==f){im.setAttribute('src',f)}else{im.style.display='none'}}})}
 function loadPh(t){var X=(window.PLACEX||{})[t.id];if(!X||PH[t.id]!==undefined)return;PH[t.id]=[];
-  Promise.all((X.wiki||[]).map(function(w){return fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+w).then(function(r){return r.ok?r.json():null}).then(function(j){return j&&j.thumbnail?j.thumbnail.source.replace(/\/\d+px-/,'/960px-'):null}).catch(function(){return null})}))
-   .then(function(u){PH[t.id]=u.filter(Boolean);showGal(t)})}
+  var BAD=/map|locator|flag|logo|emblem|seal|coat|collage|montage|diagram|poster|infobox|symbol|route|plan|chart|stamp|sign|banner|panorama/i;
+  Promise.all((X.wiki||[]).map(function(w){return fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+w).then(function(r){return r.ok?r.json():null}).then(function(j){
+      if(!j||!j.thumbnail||!j.originalimage)return null;var o=j.originalimage,src=decodeURIComponent(o.source||'');
+      if(!/\.jpe?g$/i.test(src)||BAD.test(src.split('/').pop()))return null;
+      return {u:j.thumbnail.source.replace(/\/\d+px-/,'/960px-'),w:o.width||0,h:o.height||1}}).catch(function(){return null})}))
+   .then(function(a){a=a.filter(Boolean);
+     var good=a.filter(function(x){return x.w>=1000&&x.w/x.h>=1.2}),ok=good.length?good:a.filter(function(x){return x.w>=800&&x.w/x.h>=0.9});
+     var seen={};PH[t.id]=ok.map(function(x){return x.u}).filter(function(u){if(seen[u])return false;seen[u]=1;return true});showGal(t)})}
 function side(){
   var c=calc(),p=c&&c.p,ts=C.trips.filter(function(t){return S.trips[t.id]}).map(function(t){return t.n}).join(', ');
   var d=D.filter(function(x){return x.slug===S.doc})[0];

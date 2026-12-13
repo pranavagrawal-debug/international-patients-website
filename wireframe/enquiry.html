@@ -39,10 +39,10 @@
 <div class="top"><a href="index.html" class="brand"><img src="/assets/logo.png" alt="TRUE ARTIS"><small>International Patients</small></a><nav></nav><a href="enquiry.html" class="btn">Send an enquiry</a></div>
 
 <section class="hero">
- <div><div class="eyebrow">Send an enquiry</div>
-  <h1>The first step towards <em>your transformation</em> with True Artis</h1>
-  <p>Tell us a little about yourself and what you have in mind. Our international patient team replies personally, in your language, usually within a few hours. No obligation, only clarity.</p>
-  <div class="ticks"><span>Free first assessment</span><span>Reply in your language</span><span>Your photos stay private</span></div></div>
+ <div><div class="eyebrow" id="hEye">Send an enquiry</div>
+  <h1 id="hH">The first step towards <em>your transformation</em> with True Artis</h1>
+  <p id="hP">Tell us a little about yourself and what you have in mind. Our international patient team replies personally, in your language, usually within a few hours. No obligation, only clarity.</p>
+  <div class="ticks" id="hT"><span>Free first assessment</span><span>Reply in your language</span><span>Your photos stay private</span></div></div>
  <!-- HERO PHOTO: replace the address below with your own licensed photo (e.g. /assets/enquiry-hero.jpg) -->
  <div class="hpic"><img id="hpic" alt="A happy, smiling patient" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=900&q=80" onerror="this.style.display='none'"></div>
 </section>
@@ -103,7 +103,7 @@ document.getElementById('phf').innerHTML=E.photoField();
 var langs=['English'].concat((C.langs||[]).filter(function(l){return l!=='Other'}),['Other']);
 F.l.innerHTML+=langs.map(function(l){return '<option>'+esc(l)+'</option>'}).join('');
 var seen={},tl='';(C.areas||[]).forEach(function(a){a.groups.forEach(function(g){if(!seen[g.n]){seen[g.n]=1;tl+='<option>'+esc(g.n)+'</option>'}})});F.t.innerHTML+=tl+'<option>Other / not listed</option><option>Partnership / collaboration</option>';
-if(Q.get('partner')){F.t.value='Partnership / collaboration';F.m.placeholder='Tell us about your organisation or audience and how you would like to work with True Artis.';document.getElementById('partnerBox').hidden=false;document.getElementById('phf').hidden=true;F.g.closest('.fld').hidden=true;F.g.value='n/a';if(Q.get('ptype'))F.pt.value=Q.get('ptype')}
+if(Q.get('partner')){document.getElementById('hEye').textContent='Partner with us';document.getElementById('hH').innerHTML='Together, we can achieve <em>more</em>';document.getElementById('hP').textContent='Tell us about you and how you would like to work with TRUE ARTIS. Our partnerships team replies personally, usually within a few hours.';document.getElementById('hT').innerHTML='<span>A partnership built on trust</span><span>Personalised care in India</span><span>Reply within hours</span>';var hp=document.getElementById('hpic');hp.style.display='';hp.onerror=null;hp.src='/assets/partner/partnership-hero.jpg';hp.alt='A handshake in front of a globe with India highlighted';hp.style.objectPosition='66% 50%';F.t.value='Partnership / collaboration';F.m.placeholder='Tell us about your organisation or audience and how you would like to work with True Artis.';document.getElementById('partnerBox').hidden=false;document.getElementById('phf').hidden=true;F.g.closest('.fld').hidden=true;F.g.value='n/a';if(Q.get('ptype'))F.pt.value=Q.get('ptype')}
 if(Q.get('t')){var t=Q.get('t').toLowerCase();[].forEach.call(F.t.options,function(o){if(o.text.toLowerCase().indexOf(t)>=0)F.t.value=o.value})}
 if(Q.get('country'))F.c.value=Q.get('country');if(Q.get('name'))F.n.value=Q.get('name');
 E.bind(F);

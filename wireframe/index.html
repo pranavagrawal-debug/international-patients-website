@@ -267,7 +267,7 @@ nav{font-family:var(--sans)!important}
 <div style="width:100%;max-width:1280px;margin:0 auto;background:#fff">
 <div style="display:flex;align-items:center;justify-content:space-between;padding:0 64px;height:72px;border-bottom:1px solid #888">
 <a href="index.html" class="brand"><img src="/assets/logo.png" alt="TRUE ARTIS"><small>International Patients</small></a>
-<nav style="display:flex;gap:28px;font:500 14px system-ui"><a href="#why-india">Why India</a><a href="treatments.html">Treatments</a><a href="doctors.html">Doctors</a><a href="price-calculator.html">Price calculator</a><a href="plan-your-visit.html">Plan your visit</a><a href="faq.html">FAQ</a><a href="enquiry.html">Contact</a></nav>
+<nav style="display:flex;gap:28px;font:500 14px system-ui"><a href="#why-india">Why India</a><a href="index.html#sv">Treatments</a><a href="doctors.html">Doctors</a><a href="price-calculator.html">Price calculator</a><a href="plan-your-visit.html">Plan your visit</a><a href="faq.html">FAQ</a><a href="enquiry.html">Contact</a></nav>
 <a href="enquiry.html" class="btn f">WhatsApp / Send an enquiry</a>
 </div>
 
@@ -275,11 +275,11 @@ nav{font-family:var(--sans)!important}
 <div class="hero-slides" id="heroSlides"></div><div class="hero-shade"></div>
 <button class="hs-arrow hs-prev" id="hsPrev" aria-label="Previous photo">&#8592;</button><button class="hs-arrow hs-next" id="hsNext" aria-label="Next photo">&#8594;</button><div class="hs-dots" id="hsDots"></div>
 <div class="hero-copy">
-<div class="eyebrow"><span>International patient services</span><span>· Delhi &amp; Gurgaon</span></div>
+<div class="eyebrow"><span>International patient services</span><span>· India, Delhi &amp; Gurgaon</span></div>
 <h1><span>Cosmetic surgery in India.</span> <em>Expert care, every step of the way.</em></h1>
 <div class="lead">Senior MCh surgeons, hospital-grade operating theatres and a quick turnaround, with warm, attentive care throughout. One team looks after you from first enquiry and visa, through your stay and surgery, to recovery back home.</div>
 <div style="display:flex;gap:22px;align-items:center;margin-top:6px;flex-wrap:wrap"><a href="enquiry.html" class="btn f">Request a private consultation</a><a href="#journey" class="hlink">See your journey →</a></div>
-<div style="display:flex;gap:36px;margin-top:14px;flex-wrap:wrap"><div class="hst"><b>10,000+</b><span>Happy clients across India and worldwide</span></div><div class="hst"><b>25+</b><span>Years of experience</span></div></div>
+<div style="display:flex;gap:36px;margin-top:14px;flex-wrap:wrap"><div class="hst"><b>10,000+</b><span>Happy clients across India and worldwide</span></div><div class="hst"><b>25+</b><span>Years of surgical expertise in our team</span></div><div class="hst"><b><span style="color:#f5b301;font-size:22px;letter-spacing:2px">★★★★★</span> 5.0</b><span>Rated on Google by our patients</span></div></div>
 </div>
 <div style="position:absolute;z-index:2;left:64px;right:auto;bottom:36px;display:flex;background:#fff;border:1px solid #aaa;color:#222;max-width:1000px">
 <div style="background:#333;color:#fff;padding:18px 22px;min-width:170px;display:flex;flex-direction:column;gap:6px;font:700 14px system-ui">Plan your treatment<span style="font:400 11px system-ui;color:#ddd">Step 1 of 3</span></div>
@@ -624,7 +624,7 @@ var IC={'💬':'<path d="M21 12a8 8 0 0 1-11.600 7.100L4 20l1-4.600A8 8 0 1 1 21
   var CATS=[['Face & Neck','face-neck',['eyes','nose','face']],['Breast Surgeries','breast',['breast']],['Body Contouring','body',['body','buttocks']],['Non-Surgical','non-surgical',['skin']],['Hair','hair',['hair']]];
   function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   CATS.forEach(function(c){var seen={},l=[];C.areas.forEach(function(a){if(c[2].indexOf(a.id)<0)return;a.groups.forEach(function(g){if(!seen[g.n]){seen[g.n]=1;l.push(g.n)}})});c.push(l)});
-  row.innerHTML=CATS.map(function(c,i){return '<a class="sv-card" href="treatments.html" data-i="'+i+'"><div class="sv-ph" data-s="'+c[1]+'">'+c[0].charAt(0)+'</div><div class="sv-t"><span>'+c[0]+'</span><small>'+c[3].length+' types of procedure</small></div></a>'}).join('');
+  row.innerHTML=CATS.map(function(c,i){return '<a class="sv-card" href="#svPan" data-i="'+i+'"><div class="sv-ph" data-s="'+c[1]+'">'+c[0].charAt(0)+'</div><div class="sv-t"><span>'+c[0]+'</span><small>'+c[3].length+' types of procedure</small></div></a>'}).join('');
   /* EDIT HERE: thumbnails. These are the clinic's own pictures from trueartis.com. To use your own, upload to public/assets/services/ and put the path here. */
   var THUMB={'face-neck':'https://trueartis.com/assets/images/FACE-%26-Neck.webp','breast':'/assets/breast.jpg','body':'https://trueartis.com/assets/images/body-contouring-true-artis.png','non-surgical':'https://trueartis.com/assets/images/non-surgical-skin-true-artis.png','hair':'https://trueartis.com/assets/images/Hair-Restoration.webp'};
   [].forEach.call(row.querySelectorAll('.sv-ph'),function(p){var u=THUMB[p.getAttribute('data-s')],im=new Image();im.onload=function(){p.textContent='';p.style.backgroundImage="url('"+u+"')"};im.src=u});
@@ -633,10 +633,10 @@ var IC={'💬':'<path d="M21 12a8 8 0 0 1-11.600 7.100L4 20l1-4.600A8 8 0 1 1 21
     [].forEach.call(row.children,function(el,k){el.classList.toggle('on',k===i)});
     var el=row.children[i],r=el.getBoundingClientRect(),pr=pan.getBoundingClientRect();pan.style.setProperty('--cx',Math.max(6,Math.min(94,((r.left+r.width/2)-pr.left)/pr.width*100))+'%');
     var shown=c[3].slice(0,12);
-    pan.innerHTML='<h3><span>'+c[0]+'</span></h3><ul class="sv-list">'+shown.map(function(n){return '<li><a href="treatment-detail.html?p='+slugOf(n)+'">'+esc(n)+'</a></li>'}).join('')+'</ul>'+(c[3].length>12?'<p style="margin:0 0 10px;color:#888;font-size:13px">+ '+(c[3].length-12)+' more</p>':'')+'<a class="sv-all" href="treatments.html"><span>View all</span> →</a>';
+    pan.innerHTML='<h3><span>'+c[0]+'</span></h3><ul class="sv-list">'+shown.map(function(n){return '<li><a href="treatment-detail.html?p='+slugOf(n)+'">'+esc(n)+'</a></li>'}).join('')+'</ul>'+(c[3].length>12?'<p style="margin:0 0 10px;color:#888;font-size:13px">+ '+(c[3].length-12)+' more</p>':'')+'';
   }
   [].forEach.call(row.children,function(el,i){el.addEventListener('mouseenter',function(){show(i)});el.addEventListener('focus',function(){show(i)});
-    el.addEventListener('click',function(e){if(window.matchMedia('(hover:none)').matches&&!el.classList.contains('on')){e.preventDefault();show(i)}})});
+    el.addEventListener('click',function(e){e.preventDefault();show(i);pan.scrollIntoView({behavior:'smooth',block:'nearest'})})});
   show(0);window.addEventListener('resize',function(){var o=row.querySelector('.on');if(o)show(+o.getAttribute('data-i'))});
 })();
 </script>

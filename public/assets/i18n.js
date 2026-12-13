@@ -95,7 +95,7 @@ function apply(){
 function build(){
   var nav=document.querySelector('nav');if(!nav||document.getElementById('langBox'))return;
   var d=document.createElement('div');d.id='langBox';d.className='langbox';
-  d.innerHTML='<button type="button" id="langBtn" aria-haspopup="true">🌐 <span id="langCode">'+LANGS[idx()][2]+'</span> ▾</button><div id="langList" hidden>'+LANGS.map(function(l){return '<a href="#" data-l="'+l[0]+'"><b>'+l[1]+'</b><i>'+l[2]+'</i></a>'}).join('')+'</div>';
+  d.innerHTML='<button type="button" id="langBtn" aria-haspopup="true"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-4px"><circle cx="12" cy="12" r="10.5" fill="#2f7fd1"/><path d="M5 7c2-2 4-2.5 6-1.5 1 .6.5 2-.8 2.6-1.600.7-1 2.500-2.500 3.200C6.500 11.800 5.500 11 4 11.500 3.800 9.800 4.200 8.300 5 7zM13.500 13c1.800-.8 3.500-.2 4.500 1 1 1.300.2 2.800-.8 4-1.200 1.400-2.600 2-3.700 1.500-1.200-.6-.5-2.200-1.200-3.200-.6-1 .2-2.600 1.200-3.300zM15 3.800c2 .6 3.600 1.800 4.600 3.600-1.200.6-2.800.8-3.600-.2-.8-1-1.600-2-1-3.400z" fill="#43a85b"/><circle cx="12" cy="12" r="10.5" fill="none" stroke="#1b5aa0" stroke-width="1.2"/></svg> <span id="langCode">'+LANGS[idx()][2]+'</span> ▾</button><div id="langList" hidden>'+LANGS.map(function(l){return '<a href="#" data-l="'+l[0]+'"><b>'+l[1]+'</b><i>'+l[2]+'</i></a>'}).join('')+'</div>';
   nav.insertAdjacentElement('afterend',d);
   var st=document.createElement('style');
   st.textContent='.langbox{position:relative;font:600 13px system-ui,sans-serif}.langbox button{border:1.5px solid #c59d5f;background:#fff;border-radius:999px;padding:9px 14px;cursor:pointer;font:inherit;color:#1d1d1b}'+

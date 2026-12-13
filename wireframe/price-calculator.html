@@ -75,7 +75,8 @@ var STEPS=['Your details','Operation','Options','About you','Surgeon','Stay & se
 var ITEM={},GRP={},AREA={},Y={};(C.yellow||[]).forEach(function(i){Y[i]=1});
 C.areas=C.areas.map(function(a){return Object.assign({},a,{groups:a.groups.map(function(g){return Object.assign({},g,{items:g.items.filter(function(i){return !C.yellow||Y[i.i]})})}).filter(function(g){return g.items.length})})});
 C.areas.forEach(function(a){AREA[a.id]=a;a.groups.forEach(function(g,gi){g.id=a.id+gi;g.area=a.id;g.items.forEach(function(i){ITEM[i.i]=i;GRP[i.i]=g})})});
-var S={step:0,area:AREA[Q.get('area')]?Q.get('area'):'eyes',proc:null,add:{},ch:{},rev:false,h:'',h2:'',w:'',w2:'',hu:'cm',wu:'kg',age:'',sex:'',cond:{},doc:'',room:'standard',occ:'single',extra:0,tr:false,lang:'',trips:{},date:'',flex:false,sent:false,place:'',allDocs:false};
+var CARS={none:'No, I will arrange my own',airport:'Airport pickup and drop only',stay:'Airport, hotel and clinic transfers',full:'A car with driver for my whole stay, including sightseeing'};
+var S={step:0,area:AREA[Q.get('area')]?Q.get('area'):'eyes',proc:null,add:{},ch:{},rev:false,h:'',h2:'',w:'',w2:'',hu:'cm',wu:'kg',age:'',sex:'',cond:{},doc:'',room:'standard',occ:'single',extra:0,tr:false,lang:'',car:'none',trips:{},date:'',flex:false,sent:false,place:'',allDocs:false};
 if(Q.get('q')){var qq=Q.get('q').toLowerCase(),hit=null;C.areas.forEach(function(a){a.groups.forEach(function(g){if(!hit&&g.n.toLowerCase().indexOf(qq)>=0){var pp=g.items.filter(function(i){return i.t==='P'})[0];if(pp){hit=pp;S.area=a.id}}})});if(hit)S.proc=hit.i}
 S.dial='';S.pnum='';S.leadKey='';S.country=Q.get('country')||'';S.qname=Q.get('name')||'';S.qphone='';S.qemail='';try{var L0=JSON.parse(sessionStorage.getItem('ta_lead')||'{}');S.qname=S.qname||L0.n||'';S.country=S.country||L0.c||'';S.qphone=L0.p||'';S.qemail=L0.e||''}catch(x){}
 var $=function(s){return document.querySelector(s)};
@@ -170,6 +171,7 @@ function(){ // 5 stay
   h+='<div class="note">Recommended stay: <b>'+c.days+' night'+(c.days===1?'':'s')+'</b>, set automatically for safe recovery. Extra nights: <span class="chip" data-a="ex" data-v="-1">−</span> <b>'+S.extra+'</b> <span class="chip" data-a="ex" data-v="1">+</span></div>';
   h+='<h3 class="g">Translator</h3><div class="chips"><span class="chip'+(!S.tr?' on':'')+'" data-a="tr" data-v="0">No, I speak English</span><span class="chip'+(S.tr?' on':'')+'" data-a="tr" data-v="1">Yes, I need a translator</span></div>';
   if(S.tr)h+='<div style="max-width:320px;margin-top:12px"><label class="l">Which language? *</label><select id="lang"><option value="">Choose a language</option>'+C.langs.map(function(l){return '<option'+(S.lang===l?' selected':'')+'>'+l+'</option>'}).join('')+'</select></div>';
+  h+='<h3 class="g">Do you need a car?</h3><div class="chips">'+Object.keys(CARS).map(function(k){return '<span class="chip'+(S.car===k?' on':'')+'" data-a="car" data-v="'+k+'">'+CARS[k]+'</span>'}).join('')+'</div><div class="note">A private car with driver can take you from the airport to your hotel, to the clinic and around the city. The price depends on the option and days, and is confirmed in your quote.</div>';
   return h+foot(!S.tr||!!S.lang)},
 function(){ // 6 explore
   var M=window.INDIA_MAP,X=window.PLACEX||{};
@@ -204,23 +206,25 @@ function placeCard(id){
   showGal(t);loadPh(t);
 }
 function showGal(t){var g=document.getElementById('gal');if(!g||S.place!==t.id)return;
-  var u=(PH[t.id]||[]).slice(0,3);if(!u.length&&t.ph)u=['/assets/places/'+t.ph+'.jpg'];
+  var u=(PH[t.id]||[]).slice(0,3);
   g.className='gal'+(u.length<3?' one':'');if(u.length<3)u=u.slice(0,1);
-  g.innerHTML=(u.length?u:[null]).map(function(x,i){return '<div>'+(x?'<img alt="" src="'+esc(x)+'" data-fb="'+(t.ph?'/assets/places/'+esc(t.ph)+'.jpg':'')+'">':'<span style="display:flex;height:100%;align-items:center;justify-content:center;font:400 54px var(--serif);color:#fff">'+esc(t.n.charAt(0))+'</span>')+'</div>'}).join('');
+  g.innerHTML=(u.length?u:[null]).map(function(x,i){return '<div>'+(x?'<img alt="" src="'+esc(x)+'" data-fb="">':'<span style="display:flex;height:100%;align-items:center;justify-content:center;font:400 54px var(--serif);color:#fff">'+esc(t.n.charAt(0))+'</span>')+'</div>'}).join('');
   [].forEach.call(g.querySelectorAll('img'),function(im){im.onerror=function(){var f=im.getAttribute('data-fb');if(f&&im.getAttribute('src')!==f){im.setAttribute('src',f)}else{im.style.display='none'}}})}
 function loadPh(t){var X=(window.PLACEX||{})[t.id];if(!X||PH[t.id]!==undefined)return;PH[t.id]=[];
-  var BAD=/map|locator|flag|logo|emblem|seal|coat|collage|montage|diagram|poster|infobox|symbol|route|plan|chart|stamp|sign|banner|panorama/i;
-  Promise.all((X.wiki||[]).map(function(w){return fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+w).then(function(r){return r.ok?r.json():null}).then(function(j){
-      if(!j||!j.thumbnail||!j.originalimage)return null;var o=j.originalimage,src=decodeURIComponent(o.source||'');
-      if(!/\.jpe?g$/i.test(src)||BAD.test(src.split('/').pop()))return null;
-      return {u:j.thumbnail.source.replace(/\/\d+px-/,'/960px-'),w:o.width||0,h:o.height||1}}).catch(function(){return null})}))
-   .then(function(a){a=a.filter(Boolean);
-     var good=a.filter(function(x){return x.w>=1000&&x.w/x.h>=1.2}),ok=good.length?good:a.filter(function(x){return x.w>=800&&x.w/x.h>=0.9});
-     var seen={};PH[t.id]=ok.map(function(x){return x.u}).filter(function(u){if(seen[u])return false;seen[u]=1;return true});showGal(t)})}
+  /* never show maps, flags, logos, diagrams or collages; prefer large, wide, sharp photos */
+  var BAD=/map|locator|flag|logo|emblem|seal|coat_of|collage|montage|diagram|poster|infobox|symbol|chart|stamp|signboard/i;
+  function pick(w){return fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+w).then(function(r){return r.ok?r.json():null}).then(function(j){
+      if(!j||!j.thumbnail)return null;var o=j.originalimage||{source:j.thumbnail.source,width:j.thumbnail.width,height:j.thumbnail.height},src=decodeURIComponent(o.source||''),nm=src.split('/').pop();
+      if(/\.(svg|gif|webm|ogv)$/i.test(src)||BAD.test(nm))return null;
+      var W=o.width||0,H=o.height||1,u=W>=1280?j.thumbnail.source.replace(/\/\d+px-/,'/1280px-'):W>=960?j.thumbnail.source.replace(/\/\d+px-/,'/960px-'):o.source;
+      var r=W/H,sc=Math.min(W,3000)/3000+(r>=1.3&&r<=2.3?.6:r>=1.1?.3:0)+(/\.jpe?g$/i.test(src)?.2:0);
+      return {u:u,w:W,sc:sc}}).catch(function(){return null})}
+  Promise.all((X.wiki||[]).map(pick)).then(function(a){a=a.filter(Boolean).sort(function(x,y){return y.sc-x.sc});
+     var seen={};PH[t.id]=a.filter(function(x){return x.w>=700}).concat(a.filter(function(x){return x.w<700})).map(function(x){return x.u}).filter(function(u){if(seen[u])return false;seen[u]=1;return true}).slice(0,3);showGal(t)})}
 function side(){
   var c=calc(),p=c&&c.p,ts=C.trips.filter(function(t){return S.trips[t.id]}).map(function(t){return t.n}).join(', ');
   var d=D.filter(function(x){return x.slug===S.doc})[0];
-  var rows=[['Operation',p?esc(p.n):'–'],['Add-ons',c?c.n||'–':'–'],['Complexity',S.step>3||S.rev?(S.rev?'Revision':'Primary'):'–'],['Suitability',bmi()||flagged()?(flagged()?'Needs review':'Looks suitable'):'–'],['Surgeon',S.doc==='help'?'We will match you':d?esc(d.name):'–'],['Room',C.rooms[S.room].n],['Occupancy',C.occ[S.occ].n],['Nights',c?c.nights+(S.extra?'':' (auto)'):'–'],['Translator',S.tr?esc(S.lang||'Yes'):'No'],['Explore',ts?esc(ts):'–']];
+  var rows=[['Operation',p?esc(p.n):'–'],['Add-ons',c?c.n||'–':'–'],['Complexity',S.step>3||S.rev?(S.rev?'Revision':'Primary'):'–'],['Suitability',bmi()||flagged()?(flagged()?'Needs review':'Looks suitable'):'–'],['Surgeon',S.doc==='help'?'We will match you':d?esc(d.name):'–'],['Room',C.rooms[S.room].n],['Occupancy',C.occ[S.occ].n],['Nights',c?c.nights+(S.extra?'':' (auto)'):'–'],['Translator',S.tr?esc(S.lang||'Yes'):'No'],['Car',{none:'No',airport:'Airport only',stay:'Airport, hotel, clinic',full:'Whole stay'}[S.car]],['Explore',ts?esc(ts):'–']];
   $('#side').innerHTML='<h4>Estimated price</h4>'+curBox()+'<div class="price">'+(c?rng(c.tmn,c.tmx):'–')+'</div><small>Indicative range, updates as you choose</small><div style="margin-top:12px">'+rows.map(function(r){return '<div class="r"><span>'+r[0]+'</span><span>'+r[1]+'</span></div>'}).join('')+'</div><p style="font-size:12px;color:#bbb;margin:14px 0 0">Estimate only. Your exact, all-inclusive quote is confirmed after a free assessment.</p>';
 }
 function suit(){var el=$('#suit');if(!el)return;if(!bmi()&&!flagged()){el.innerHTML='';return}
@@ -243,6 +247,7 @@ document.addEventListener('click',function(e){
   else if(a==='occ')S.occ=v;
   else if(a==='ex')S.extra=Math.max(0,Math.min(14,S.extra+(+v)));
   else if(a==='tr')S.tr=v==='1';
+  else if(a==='car')S.car=v;
   else if(a==='trip'){S.trips[v]=!S.trips[v];rerender();return}
   else if(a==='addnone'){GRP[S.proc].items.forEach(function(i){delete S.add[i.i]})}
   else if(a==='chnone')S.ch[t.getAttribute('data-g')]=null;
@@ -271,7 +276,7 @@ function send(){
   var c=calc(),pr=c.p,d=D.filter(function(x){return x.slug===S.doc})[0];
   var bodyLine=needsBMI()?'Height / weight: '+Math.round(hcm())+' cm / '+Math.round(wkg())+' kg (BMI '+(bmi()?bmi().toFixed(1):'–')+')':'';
   var m=['Price calculator request – TRUE ARTIS','Name: '+S.qname,'Phone: '+S.qphone,'Email: '+S.qemail,'Country: '+S.country,'Age / gender: '+S.age+' / '+S.sex,bodyLine,'Operation: '+pr.n+(S.rev?' (revision)':''),
-   'Surgeon: '+(S.doc==='help'?'Help me choose':d?d.name:'Not chosen'),'Stay: '+C.rooms[S.room].n+', '+C.occ[S.occ].n+', '+c.nights+' nights','Translator: '+(S.tr?(S.lang||'yes'):'no'),
+   'Surgeon: '+(S.doc==='help'?'Help me choose':d?d.name:'Not chosen'),'Stay: '+C.rooms[S.room].n+', '+C.occ[S.occ].n+', '+c.nights+' nights','Translator: '+(S.tr?(S.lang||'yes'):'no'),'Car: '+CARS[S.car],
    'Explore India: '+(C.trips.filter(function(t){return S.trips[t.id]}).map(function(t){return t.n}).join(', ')||'none'),'Date: '+(S.date||'not chosen')+(S.flex?' (flexible)':''),'Estimate: '+rng(c.tmn,c.tmx)+(CUR!=='USD'?' (about USD '+Math.round(c.tmn).toLocaleString('en-US')+' – '+Math.round(c.tmx).toLocaleString('en-US')+')':'')].filter(Boolean).join('\n');
   lead('calculator-estimate',m);
   S.sent=true;window.open('https://wa.me/'+C.wa+'?text='+encodeURIComponent(m),'_blank');rerender();

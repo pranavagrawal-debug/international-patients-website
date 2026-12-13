@@ -231,7 +231,7 @@ function loadPh(t){var X=(window.PLACEX||{})[t.id];if(!X||PH[t.id]!==undefined)r
   Promise.all((X.wiki||[]).map(pick)).then(function(a){a=a.filter(Boolean).sort(function(x,y){return y.sc-x.sc});
      var seen={};PH[t.id]=a.filter(function(x){return x.w>=700}).concat(a.filter(function(x){return x.w<700})).map(function(x){return x.u}).filter(function(u){if(seen[u])return false;seen[u]=1;return true});
      /* own photos first in line, with room for up to two Wikipedia ones beside them */
-     PH[t.id]=own.length?PH[t.id].slice(0,2).concat(own):PH[t.id].slice(0,3);showGal(t)})}
+     PH[t.id]=own.length?PH[t.id].slice(0,Math.max(0,3-own.length)).concat(own):PH[t.id].slice(0,3);showGal(t)})}
 function side(){
   var c=calc(),p=c&&c.p,ts=C.trips.filter(function(t){return S.trips[t.id]}).map(function(t){return t.n}).join(', ');
   var d=D.filter(function(x){return x.slug===S.doc})[0];

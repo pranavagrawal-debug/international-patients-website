@@ -13,7 +13,7 @@
 .shell{max-width:1240px;margin:28px auto;padding:0 24px;display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
 .zin .shell{animation:zin .75s cubic-bezier(.2,.8,.2,1)}@keyframes zin{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
 .card{background:#fff;border-radius:22px;padding:30px;box-shadow:0 4px 20px rgba(0,0,0,.06)}
-.bar{display:flex;gap:6px;margin-bottom:22px}.bar i{flex:1;height:5px;border-radius:3px;background:#ece7dd}.bar i.on{background:var(--gold)}
+.bar{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-bottom:22px}.bar span{font:500 11px/1.3 var(--sans);color:#8a8378}.bar i{display:block;height:5px;border-radius:3px;background:#ece7dd;margin-bottom:6px}.bar span.on i{background:var(--gold)}.bar span.on{color:var(--brown)}.bar span.cur{font-weight:700}@media(max-width:700px){.bar{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:10px}}
 .eyebrow{font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--brown)}
 h1{font:400 38px/1.15 var(--serif);margin:6px 0 6px}.sub{color:#666;margin:0 0 22px;font-size:15px}
 h3.g{font:400 20px var(--serif);margin:24px 0 10px}
@@ -53,6 +53,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:10px 0;borde
 .plab{font:600 13px var(--sans);fill:#1d1d1b;paint-order:stroke;stroke:#fbf9f4;stroke-width:4px;pointer-events:none}
 .gal{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:120px 120px;gap:6px}.gal div{background:linear-gradient(135deg,#e9dcc6,#c59d5f);background-size:cover;background-position:center;overflow:hidden}.gal div:first-child{grid-row:span 2}.gal img{width:100%;height:100%;object-fit:cover;display:block}
 .gal.one{grid-template-columns:1fr;grid-template-rows:240px}.gal.one div:first-child{grid-row:auto}
+.gal.g2{grid-template-columns:1fr;grid-template-rows:170px 170px}.gal.g4{grid-template-columns:1fr 1fr;grid-template-rows:150px 150px}.gal.g2 div:first-child,.gal.g4 div:first-child{grid-row:auto}.gal div{min-width:0;min-height:0}
 .nav.navtop{margin:0 0 20px}.opt.none{background:#faf9f6;border-style:dashed}.opt.none.on{background:#fbf4e6}.chip.none{border-style:dashed}
 .req{font-size:12px;color:var(--red);margin-top:8px;min-height:16px}
 .pcard{background:#fff;border-radius:18px;box-shadow:0 8px 28px rgba(0,0,0,.14);overflow:hidden;position:sticky;top:16px}
@@ -106,7 +107,7 @@ function bmi(){var h=hcm()/100,w=wkg();return h>0&&w>0?w/(h*h):0}
 function flagged(){var b=bmi();return Object.keys(S.cond).some(function(k){return S.cond[k]})||(b&&(b>=35||b<17))}
 var CONDS=['Heart or circulation condition','Uncontrolled diabetes','Blood-thinning medication','Bleeding disorder','Pregnant or breastfeeding','Smoker'];
 function opt(on,act,data,t,s){return '<div class="opt'+(on?' on':'')+'" data-a="'+act+'" '+data+'><b>'+t+'</b>'+(s?'<small>'+s+'</small>':'')+'</div>'}
-function head(t,s){return '<div class="bar">'+STEPS.map(function(_,i){return '<i class="'+(i<=S.step?'on':'')+'"></i>'}).join('')+'</div><div class="eyebrow">Step '+(S.step+1)+' of '+STEPS.length+'</div><h1>'+t+'</h1><p class="sub">'+s+'</p>'}
+function head(t,s){return '<div class="bar">'+STEPS.map(function(n,i){return '<span class="'+(i<=S.step?'on':'')+(i===S.step?' cur':'')+'"><i></i>'+esc(n)+'</span>'}).join('')+'</div><div class="eyebrow">Step '+(S.step+1)+' of '+STEPS.length+'</div><h1>'+t+'</h1><p class="sub">'+s+'</p>'}
 function needsBMI(){var p=ITEM[S.proc];if(!p)return false;var a=GRP[S.proc].area;return a==='body'||a==='buttocks'||/lipo|tummy|abdomin|body lift|buttock|brazilian|bbl|thigh|arm lift|brachio|mommy|breast reduction|mastopexy|breast lift|gynaec/i.test(p.n)}
 function validBody(){if(!needsBMI())return true;var h=hcm(),w=wkg();return h>=100&&h<=250&&w>=25&&w<=300}
 function bodyMsg(){return 'Height and weight are required to continue.'}
@@ -201,16 +202,16 @@ var PH={};
 function placeCard(id){
   var t=C.trips.filter(function(x){return x.id===id})[0],el=document.getElementById('pcard');if(!el)return;
   if(!t){el.innerHTML='<div class="gal one"><div style="display:flex;align-items:center;justify-content:center;font:400 54px var(--serif);color:#fff">India</div></div><div class="pbody"><h3>Choose a place</h3><p>Tap a glowing pin on the map to see photos and details.</p></div>';return}
-  var on=S.trips[t.id];
-  el.innerHTML='<div class="gal" id="gal"></div><div class="pbody">'+(t.id==='delhi'?'<span class="pstart">Your starting point</span>':'')+'<h3>'+esc(t.n)+'</h3><p>'+esc(t.s)+'<br>'+t.days+' day'+(t.days>1?'s':'')+' · from '+money(t.p)+' per person</p><button class="btn f" data-a="trip" data-v="'+t.id+'">'+(on?'✓ Added. Tap to remove':'+ Add to my trip')+'</button><div style="font-size:11px;color:#999;margin-top:10px">Photos: Wikipedia / Wikimedia Commons</div></div>';
+  var on=S.trips[t.id],X_;
+  el.innerHTML='<div class="gal" id="gal"></div><div class="pbody">'+(t.id==='delhi'?'<span class="pstart">Your starting point</span>':'')+'<h3>'+esc(t.n)+'</h3><p>'+esc(t.s)+'<br>'+t.days+' day'+(t.days>1?'s':'')+' · from '+money(t.p)+' per person</p><button class="btn f" data-a="trip" data-v="'+t.id+'">'+(on?'✓ Added. Tap to remove':'+ Add to my trip')+'</button>'+(((X_=(window.PLACEX||{})[t.id]||{}).wiki||[]).length?'<div style="font-size:11px;color:#999;margin-top:10px">'+(X_.photos?'Some photos':'Photos')+': Wikipedia / Wikimedia Commons</div>':'')+'</div>';
   showGal(t);loadPh(t);
 }
 function showGal(t){var g=document.getElementById('gal');if(!g||S.place!==t.id)return;
-  var u=(PH[t.id]||[]).slice(0,3);
-  g.className='gal'+(u.length<3?' one':'');if(u.length<3)u=u.slice(0,1);
+  var u=(PH[t.id]||[]).slice(0,4);
+  g.className='gal'+({0:' one',1:' one',2:' g2',3:'',4:' g4'})[u.length];
   g.innerHTML=(u.length?u:[null]).map(function(x,i){return '<div>'+(x?'<img alt="" src="'+esc(x)+'" data-fb="">':'<span style="display:flex;height:100%;align-items:center;justify-content:center;font:400 54px var(--serif);color:#fff">'+esc(t.n.charAt(0))+'</span>')+'</div>'}).join('');
   [].forEach.call(g.querySelectorAll('img'),function(im){im.onerror=function(){var f=im.getAttribute('data-fb');if(f&&im.getAttribute('src')!==f){im.setAttribute('src',f)}else{im.style.display='none'}}})}
-function loadPh(t){var X=(window.PLACEX||{})[t.id];if(!X||PH[t.id]!==undefined)return;PH[t.id]=[];
+function loadPh(t){var X=(window.PLACEX||{})[t.id];if(!X||PH[t.id]!==undefined)return;var own=X.photos||[];PH[t.id]=own.slice();if(own.length&&!(X.wiki||[]).length){showGal(t);return}
   /* never show maps, flags, logos, diagrams or collages; prefer large, wide, sharp photos */
   var BAD=/map|locator|flag|logo|emblem|seal|coat_of|collage|montage|diagram|poster|infobox|symbol|chart|stamp|signboard/i;
   function pick(w){return fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+w).then(function(r){return r.ok?r.json():null}).then(function(j){
@@ -220,7 +221,9 @@ function loadPh(t){var X=(window.PLACEX||{})[t.id];if(!X||PH[t.id]!==undefined)r
       var r=W/H,sc=Math.min(W,3000)/3000+(r>=1.3&&r<=2.3?.6:r>=1.1?.3:0)+(/\.jpe?g$/i.test(src)?.2:0);
       return {u:u,w:W,sc:sc}}).catch(function(){return null})}
   Promise.all((X.wiki||[]).map(pick)).then(function(a){a=a.filter(Boolean).sort(function(x,y){return y.sc-x.sc});
-     var seen={};PH[t.id]=a.filter(function(x){return x.w>=700}).concat(a.filter(function(x){return x.w<700})).map(function(x){return x.u}).filter(function(u){if(seen[u])return false;seen[u]=1;return true}).slice(0,3);showGal(t)})}
+     var seen={};PH[t.id]=a.filter(function(x){return x.w>=700}).concat(a.filter(function(x){return x.w<700})).map(function(x){return x.u}).filter(function(u){if(seen[u])return false;seen[u]=1;return true});
+     /* own photos first in line, with room for up to two Wikipedia ones beside them */
+     PH[t.id]=own.length?PH[t.id].slice(0,2).concat(own):PH[t.id].slice(0,3);showGal(t)})}
 function side(){
   var c=calc(),p=c&&c.p,ts=C.trips.filter(function(t){return S.trips[t.id]}).map(function(t){return t.n}).join(', ');
   var d=D.filter(function(x){return x.slug===S.doc})[0];

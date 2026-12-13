@@ -95,6 +95,7 @@
 <script src="/assets/calculator-data.js"></script><script src="/assets/enquiry.js"></script>
 <script>
 (function(){
+if(new URLSearchParams(location.search).get('partner')){location.replace('partner.html'+(location.search.indexOf('ptype')>=0?'?ptype='+new URLSearchParams(location.search).get('ptype'):''))}
 var C=window.CALC||{},E=window.TAEnquiry,F=document.getElementById('ef'),Q=new URLSearchParams(location.search);
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 document.getElementById('ctl').innerHTML=E.DIAL.map(function(c){return '<option value="'+esc(c.name)+'">'}).join('');

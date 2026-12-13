@@ -78,7 +78,19 @@ function yt_from_feed(): array
     return $out;
 }
 
-$cache = sys_get_temp_dir() . '/ta-youtube.json';
+/**
+ * The website shows educational videos only. A title must name a treatment or health topic,
+ * and must not look like a celebration or team-fun video. Titles only: descriptions repeat clinic boilerplate.
+ */
+function yt_is_educational(array $v): bool
+{
+    $t = (string) ($v['title'] ?? '');
+    $fun = '/secret\s*santa|santa|christmas|diwali|holi\b|new year|birthday|celebrat|party|festiv|dance|fun\b|game|challenge|prank|trend|office|team|behind the scenes|\bbts\b|vlog|outing|anniversary|women.?s day|doctor.?s day/iu';
+    $edu = '/surger|surgeon explain|rhinoplast|nose|lipo|gyn[ae]+comastia|breast|hair|transplant|tummy|abdomino|face\s*lift|eyelid|blepharo|botox|filler|laser|skin|scar|acne|pigment|recovery|procedure|implant|lip\b|chin|jaw|fat\b|weight|treatment|myth|explain|googled|faq|before (and|&) after|consult|anaesthe|anesthe|safe/iu';
+    return !preg_match($fun, $t) && preg_match($edu, $t) === 1;
+}
+
+$cache = sys_get_temp_dir() . '/ta-youtube-edu.json';
 if (is_file($cache) && filemtime($cache) > time() - 21600) {
     readfile($cache);
     exit;
@@ -91,6 +103,8 @@ if ($videos === []) {
     $videos = yt_from_feed();
     $source = 'feed';
 }
+
+$videos = array_values(array_filter($videos, 'yt_is_educational'));
 
 $json = json_encode(['source' => $source, 'channel' => 'https://www.youtube.com/@trueartis.official', 'videos' => $videos],
     JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);

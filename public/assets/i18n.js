@@ -226,7 +226,7 @@ body>div[style*="max-width:1280px"]{max-width:none!important}
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 function chrome(){
  var n=document.querySelector('nav');
- if(n){var here=location.pathname.split('/').pop()||'index.html',tr=[['Doctors','index.html#doctors'],['Treatments','index.html#sv'],['Plan your visit','index.html#journey'],['Price calculator','price-calculator.html'],['Our space','index.html#space'],['Testimonials','index.html#testimonials'],['Partner with us','index.html#partner']];
+ if(n){var here=location.pathname.split('/').pop()||'index.html',tr=[['Doctors','index.html#doctors'],['Treatments','index.html#sv'],['Plan your visit','index.html#journey'],['Price calculator','price-calculator.html'],['Our space','index.html#space'],['Testimonials','index.html#testimonials'],['Partner with us','partner.html']];
   n.innerHTML=tr.map(function(t){var p=t[1].split('#')[0];return '<a href="'+t[1]+'"'+((p===here&&t[1].indexOf('#')<0)?' class="cur"':'')+'>'+t[0]+'</a>'}).join('');
   var hb=n.parentElement.querySelector('a.btn');if(hb){hb.href='enquiry.html';hb.removeAttribute('target');hb.textContent='Send an enquiry'}}
  /* remove placeholder footers */

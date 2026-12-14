@@ -65,7 +65,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:10px 0;borde
 <div class="top"><a href="index.html" class="brand"><img src="/assets/logo.png" alt="TRUE ARTIS"><small>International Patients</small></a>
 <nav><a href="index.html#sv">Treatments</a><a href="doctors.html">Doctors</a><a href="price-calculator.html"><b>Price calculator</b></a><a href="plan-your-visit.html">Plan your visit</a><a href="faq.html">FAQ</a><a href="enquiry.html">Contact</a></nav>
 <a href="enquiry.html" class="btn f">WhatsApp / Send an enquiry</a></div>
-<div class="sample" id="sample" hidden>Sample prices for design only. Real True Artis prices will replace these before launch.</div>
+<div class="sample" id="sample" hidden>Indicative prices for planning. Your exact quote comes from your surgeon after reviewing your case.</div>
 <div class="shell"><div class="card" id="main"></div><aside class="side" id="side"></aside></div>
 <script src="/assets/enquiry.js"></script><script src="/assets/calculator-data.js"></script><script src="/assets/doctors.js"></script><script src="/assets/india-map.js"></script><script src="/assets/place-data.js"></script>
 <script>
@@ -139,7 +139,7 @@ function(){ // 1 operation
   h+='<div class="chips">'+C.areas.filter(function(x){return x.groups.length}).map(function(x){return '<span class="chip'+(x.id===S.area?' on':'')+'" data-a="area" data-v="'+x.id+'">'+esc(x.name)+'</span>'}).join('')+'</div>';
   if(!a.groups.length)h+='<div class="note"><b>Online estimate coming soon for '+esc(a.name)+'.</b> Please send us an enquiry and our team will share a personal quote.<br><br><a class="btn f" href="enquiry.html">Send an enquiry</a></div>';
   a.groups.forEach(function(g){var ps=g.items.filter(function(i){return i.t==='P'});if(!ps.length)return;
-    h+='<h3 class="g">'+esc(g.n)+'</h3><div class="grid">'+ps.map(function(i){return opt(S.proc===i.i,'proc','data-v="'+i.i+'"',esc(i.n),'from '+money(i.a)+(i.d?' · '+i.d+'-day stay':' · no stay needed'))}).join('')+'</div>'});
+    h+='<h3 class="g">'+esc(g.n)+'</h3><div class="grid">'+ps.map(function(i){return opt(S.proc===i.i,'proc','data-v="'+i.i+'"',esc(i.n),(i.a===i.b?money(i.a):'from '+money(i.a))+(i.d?' · '+i.d+'-day stay':' · no stay needed'))}).join('')+'</div>'});
   return h+foot(!!S.proc)},
 function(){ // 2 options
   var p=ITEM[S.proc],g=GRP[S.proc],h=head('Options & add-ons','Customise <b>'+esc(p.n)+'</b>. Everything here is optional.'),any=false;

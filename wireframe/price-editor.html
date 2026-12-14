@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Price editor — True Artis</title>
+<style>
+:root{
+  --ink:#2b2218; --muted:#6c6253; --line:#e6dcc8; --paper:#fffdf7; --panel:#fff;
+  --gold:#c59d5f; --gold-dk:#a67f45; --soft:#faf5ea; --ok:#2e7d52; --warn:#b4541f;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:400 15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:96px}
+
+/* ---------- header ---------- */
+.top{background:#fff;border-bottom:1px solid var(--line);padding:18px 20px}
+.top .in{max-width:1180px;margin:0 auto;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.top h1{font:400 30px/1.1 var(--serif);margin:0}
+.top .sub{color:var(--muted);font-size:14px}
+.top a.back{margin-left:auto;font-size:14px;color:var(--gold-dk);text-decoration:none;border-bottom:1px solid #e3d4b5}
+.top a.back:hover{color:var(--ink)}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* ---------- how-to ---------- */
+details.how{margin:18px 0 0;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+details.how summary{cursor:pointer;font-weight:600;font-size:14.5px}
+details.how ol{margin:12px 0 4px;padding-left:20px}
+details.how li{margin:7px 0;font-size:14px;color:#4a4134}
+details.how code{background:#fff;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:13px}
+
+/* ---------- toolbar ---------- */
+.bar{position:sticky;top:0;z-index:40;background:rgba(255,253,247,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:12px 0;margin-top:16px}
+.bar .in{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=search],select,input[type=number],input[type=text]{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+input[type=search]{min-width:230px;flex:1 1 230px}
+input:focus,select:focus{outline:2px solid #e8d6ae;outline-offset:1px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer;user-select:none}
+.chip input{margin:0}
+.count{font-size:13.5px;color:var(--muted);margin-left:auto}
+
+/* ---------- bulk ---------- */
+.bulk{border:1px dashed #ddd0b4;border-radius:12px;padding:12px 14px;margin:16px 0 0;background:#fffbf2}
+.bulk h3{margin:0 0 8px;font:600 13px/1 system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bulk .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px}
+.bulk input[type=number]{width:100px}
+.btn{font:inherit;font-size:14px;border:1px solid var(--gold);background:var(--gold);color:#fff;border-radius:8px;padding:8px 14px;cursor:pointer}
+.btn:hover{background:var(--gold-dk);border-color:var(--gold-dk)}
+.btn.ghost{background:#fff;color:var(--gold-dk)}
+.btn.ghost:hover{background:var(--soft);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* ---------- table ---------- */
+h2.area{font:400 26px/1.2 var(--serif);margin:34px 0 2px;padding-bottom:7px;border-bottom:2px solid var(--line)}
+h3.grp{font:600 12.5px/1 system-ui;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+thead th{font:600 12px/1 system-ui;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px;background:var(--soft);border-bottom:1px solid var(--line);white-space:nowrap}
+tbody td{padding:8px 10px;border-bottom:1px solid #f1e9d9;vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr.dirty{background:#fdf8e8}
+tbody tr.hidden-row td.name{opacity:.42;text-decoration:line-through}
+td.name{font-size:14.5px;width:46%}
+td.num{width:108px}
+td.num input{width:100%;text-align:right}
+td.vis{width:70px;text-align:center}
+.tag{display:inline-block;font:600 10.5px/1 system-ui;letter-spacing:.07em;text-transform:uppercase;padding:4px 7px;border-radius:5px;white-space:nowrap}
+.tag.P{background:#eef4ee;color:#2e5c43;border:1px solid #cfe3d6}
+.tag.A{background:#f4efe4;color:#86652c;border:1px solid #e6d8b8}
+.tag.X{background:#eceff4;color:#4a5668;border:1px solid #d3dae4}
+td.type{width:98px}
+.na{color:#b9ae99;font-size:13px}
+.sm{font-size:12.5px;color:var(--muted)}
+
+/* ---------- footer ---------- */
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(80,55,20,.08);padding:12px 0}
+.foot .in{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.foot .st{font-size:14px;color:var(--muted)}
+.foot .st b{color:var(--ink)}
+.foot .sp{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,14px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.22s;z-index:60}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.err{background:#fdeee7;border:1px solid #f0cdb8;color:var(--warn);padding:14px 16px;border-radius:10px;margin:20px 0}
+@media(max-width:700px){
+  td.name{width:auto}
+  td.type{display:none}
+  .top h1{font-size:25px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <h1>Price editor</h1>
+    <span class="sub">Edit every procedure and add-on, then publish.</span>
+    <a class="back" href="price-calculator.html">Open the calculator &rarr;</a>
+  </div>
+</header>
+
+<div class="wrap">
+
+<details class="how">
+  <summary>How to put your prices live (about 2 minutes, no coding)</summary>
+  <ol>
+    <li>Type your prices in the table below. Your work is kept in this browser automatically, so you can close the tab and come back.</li>
+    <li>When you are done, press <b>Copy file contents</b> at the bottom.</li>
+    <li>Open the data file on GitHub: <code>public/assets/calculator-data.js</code> &rarr; click the <b>pencil</b> icon to edit.</li>
+    <li>Select everything in the box (<code>Ctrl&nbsp;+&nbsp;A</code>) and paste over it (<code>Ctrl&nbsp;+&nbsp;V</code>).</li>
+    <li>Scroll down, press <b>Commit changes</b>. Vercel redeploys on its own &mdash; the live prices update in about a minute.</li>
+  </ol>
+  <p class="sm" style="margin:10px 0 0">Prefer files? <b>Download calculator-data.js</b> saves the same thing, and you can drag it into GitHub instead.</p>
+</details>
+
+<div id="boot"></div>
+
+<div class="bar" id="bar" hidden>
+  <div class="in">
+    <input type="search" id="q" placeholder="Search a procedure or add-on…" aria-label="Search">
+    <select id="fArea" aria-label="Filter by area"><option value="">All areas</option></select>
+    <select id="fType" aria-label="Filter by type">
+      <option value="">Procedures &amp; add-ons</option>
+      <option value="P">Procedures only</option>
+      <option value="A">Add-ons only</option>
+    </select>
+    <label class="chip"><input type="checkbox" id="fDirty"> Only edited</label>
+    <label class="chip"><input type="checkbox" id="fBlank"> Only unpriced</label>
+    <span class="count" id="count"></span>
+  </div>
+</div>
+
+<div class="bulk" id="bulk" hidden>
+  <h3>Bulk edit — applies to the <span id="bulkN">0</span> rows currently shown</h3>
+  <div class="row">
+    <label>Set <select id="bField"><option value="a">min price</option><option value="b">max price</option><option value="d">days in India</option></select></label>
+    <label>to <input type="number" id="bVal" step="1" min="0" placeholder="e.g. 1500"></label>
+    <button class="btn ghost" id="bSet">Apply</button>
+    <span style="width:14px"></span>
+    <label>or change prices by <input type="number" id="bPct" step="1" placeholder="e.g. -10"> %</label>
+    <button class="btn ghost" id="bPctGo">Apply</button>
+  </div>
+</div>
+
+<div id="tables"></div>
+</div>
+
+<div class="foot" id="foot" hidden>
+  <div class="in">
+    <span class="st"><b id="dirtyN">0</b> edited &middot; <span id="blankN">0</span> still unpriced</span>
+    <label class="chip" title="The calculator shows a 'sample prices' notice until you turn this off"><input type="checkbox" id="sampleFlag"> Prices are still samples</label>
+    <span class="sp">
+      <button class="btn ghost" id="reset">Discard my edits</button>
+      <button class="btn ghost" id="dl">Download calculator-data.js</button>
+      <button class="btn" id="copy">Copy file contents</button>
+    </span>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="/assets/calculator-data.js"></script>
+<script>
+(function(){
+"use strict";
+
+var boot=document.getElementById('boot');
+if(!window.CALC||!window.CALC.areas){
+  boot.innerHTML='<div class="err"><b>Could not load the price data.</b><br>The file <code>/assets/calculator-data.js</code> did not load. Open this page through the website address (not by double-clicking the file) and try again.</div>';
+  return;
+}
+
+/* ---------- comment headers, kept byte-for-byte so the saved file reads the same ---------- */
+var H1='/* Price calculator data. Procedures come from the True Artis laundry list (Excel).\n   PRICES ARE SAMPLE PLACEHOLDERS: edit the a (min) and b (max) numbers, then set sample:false to hide the notice. */';
+var H2='/* EXTRA procedures from the laundry list that were not in the table above (intimate, reconstruction, a few others). Prices are SAMPLE values based on length of stay, replace with real prices. The calculator page merges these in; the rest of the site is unaffected. */';
+var H3='/* Calculator list = everything in the laundry list EXCEPT the 14 rows whose text is red in the Excel (implant details, water-assisted liposuction, cleft lip/palate, lymphedema surgery, supermicrosurgical bypass, craniofacial). To hide an item, delete its id here. */';
+
+var CUR=CALC.cur||'$';
+var STORE='trueartis-price-draft-v1';
+
+/* ---------- flatten every priced row into one list the table can render ---------- */
+/* Each row keeps a pointer back to the object it came from, so writing a value
+   edits the real data and the export stays in the original shape. */
+var rows=[], areaNames={};
+
+CALC.areas.forEach(function(ar){
+  areaNames[ar.id]=ar.name;
+  ar.groups.forEach(function(g){
+    g.items.forEach(function(it){
+      rows.push({o:it,area:ar.id,areaName:ar.name,group:g.n,src:'main'});
+    });
+  });
+});
+
+/* extra block: flat items that name their area and group */
+var extra=CALC.extra||{areas:[],items:[]};
+(extra.areas||[]).forEach(function(a){ if(!areaNames[a.id]) areaNames[a.id]=a.name; });
+(extra.items||[]).forEach(function(it){
+  rows.push({o:it,area:it.area,areaName:areaNames[it.area]||it.area,group:it.g,src:'extra'});
+});
+
+/* visibility list */
+var yellow=Array.isArray(CALC.yellow)?CALC.yellow.slice():null;
+var yset=yellow?Object.create(null):null;
+if(yellow) yellow.forEach(function(id){yset[id]=1;});
+function visible(id){ return !yset || !!yset[id]; }
+
+var priced=rows.filter(function(r){return r.o.t==='P'||r.o.t==='A';});
+
+/* ---------- original values, so we can mark what changed and offer a discard ---------- */
+var orig={};
+priced.forEach(function(r){
+  orig[r.o.i]={a:r.o.a,b:r.o.b,d:r.o.d,v:visible(r.o.i)};
+});
+var origSample=!!CALC.sample;
+
+/* ---------- restore a saved draft ---------- */
+(function restore(){
+  var raw;
+  try{ raw=localStorage.getItem(STORE); }catch(e){ return; }
+  if(!raw) return;
+  var d; try{ d=JSON.parse(raw); }catch(e){ return; }
+  if(!d||!d.items) return;
+  priced.forEach(function(r){
+    var s=d.items[r.o.i]; if(!s) return;
+    if(s.a!=null) r.o.a=s.a;
+    if(s.b!=null) r.o.b=s.b;
+    if(s.d!=null) r.o.d=s.d;
+    if(yset&&s.v!=null){ if(s.v) yset[r.o.i]=1; else delete yset[r.o.i]; }
+  });
+  if(d.sample!=null) CALC.sample=!!d.sample;
+})();
+
+function save(){
+  var items={};
+  priced.forEach(function(r){
+    var o=orig[r.o.i], c={a:r.o.a,b:r.o.b,d:r.o.d,v:visible(r.o.i)};
+    if(c.a!==o.a||c.b!==o.b||c.d!==o.d||c.v!==o.v) items[r.o.i]=c;
+  });
+  try{ localStorage.setItem(STORE,JSON.stringify({items:items,sample:CALC.sample})); }catch(e){}
+}
+
+function isDirty(r){
+  var o=orig[r.o.i];
+  return r.o.a!==o.a||r.o.b!==o.b||r.o.d!==o.d||visible(r.o.i)!==o.v;
+}
+function isBlank(r){
+  return r.o.a==null||r.o.b==null||r.o.a===''||r.o.b===''||(+r.o.a===0&&+r.o.b===0);
+}
+
+/* ---------- build the table ---------- */
+var tables=document.getElementById('tables');
+var fArea=document.getElementById('fArea'), fType=document.getElementById('fType'),
+    q=document.getElementById('q'), fDirty=document.getElementById('fDirty'), fBlank=document.getElementById('fBlank');
+
+/* area dropdown, in the order the areas appear */
+var seen={};
+rows.forEach(function(r){
+  if(seen[r.area]) return; seen[r.area]=1;
+  var o=document.createElement('option'); o.value=r.area; o.textContent=r.areaName; fArea.appendChild(o);
+});
+
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function num(v){ return (v==null||v==='')?'':v; }
+
+function render(){
+  var text=q.value.trim().toLowerCase(), ar=fArea.value, ty=fType.value,
+      onlyD=fDirty.checked, onlyB=fBlank.checked;
+
+  var shown=priced.filter(function(r){
+    if(ar&&r.area!==ar) return false;
+    if(ty&&r.o.t!==ty) return false;
+    if(onlyD&&!isDirty(r)) return false;
+    if(onlyB&&!isBlank(r)) return false;
+    if(text&&(r.o.n+' '+r.group+' '+r.areaName).toLowerCase().indexOf(text)<0) return false;
+    return true;
+  });
+  window.__shown=shown;
+
+  /* group shown rows by area then group, keeping source order */
+  var html='', lastArea='', lastGroup='', open=false;
+  shown.forEach(function(r){
+    if(r.areaName!==lastArea){
+      if(open){ html+='</tbody></table>'; open=false; }
+      html+='<h2 class="area">'+esc(r.areaName)+'</h2>';
+      lastArea=r.areaName; lastGroup='';
+    }
+    if(r.group!==lastGroup){
+      if(open){ html+='</tbody></table>'; open=false; }
+      html+='<h3 class="grp">'+esc(r.group||'Other')+'</h3>';
+      html+='<table><thead><tr><th>Procedure / add-on</th><th>Type</th><th>Days</th><th>Min '+esc(CUR)+'</th><th>Max '+esc(CUR)+'</th><th>Show</th></tr></thead><tbody>';
+      open=true; lastGroup=r.group;
+    }
+    var id=r.o.i, vis=visible(id);
+    html+='<tr data-id="'+esc(id)+'" class="'+(isDirty(r)?'dirty ':'')+(vis?'':'hidden-row')+'">'+
+      '<td class="name">'+esc(r.o.n)+(r.src==='extra'?' <span class="sm">(extra list)</span>':'')+'</td>'+
+      '<td class="type"><span class="tag '+(r.o.t==='A'?'A':'P')+'">'+(r.o.t==='A'?'Add-on':'Procedure')+'</span></td>'+
+      '<td class="num"><input type="number" min="0" step="1" data-f="d" value="'+num(r.o.d)+'" aria-label="Days"></td>'+
+      '<td class="num"><input type="number" min="0" step="1" data-f="a" value="'+num(r.o.a)+'" aria-label="Minimum price"></td>'+
+      '<td class="num"><input type="number" min="0" step="1" data-f="b" value="'+num(r.o.b)+'" aria-label="Maximum price"></td>'+
+      '<td class="vis"><input type="checkbox" data-f="v" '+(vis?'checked':'')+' aria-label="Show on the calculator"></td>'+
+    '</tr>';
+  });
+  if(open) html+='</tbody></table>';
+  if(!shown.length) html='<p class="sm" style="margin:30px 0">Nothing matches those filters.</p>';
+
+  tables.innerHTML=html;
+  document.getElementById('count').textContent=shown.length+' of '+priced.length+' shown';
+  document.getElementById('bulkN').textContent=shown.length;
+  stats();
+}
+
+function stats(){
+  var d=0,b=0;
+  priced.forEach(function(r){ if(isDirty(r))d++; if(isBlank(r))b++; });
+  document.getElementById('dirtyN').textContent=d;
+  document.getElementById('blankN').textContent=b;
+}
+
+/* one listener for the whole table */
+tables.addEventListener('input',function(e){
+  var el=e.target, f=el.getAttribute&&el.getAttribute('data-f'); if(!f) return;
+  var tr=el.closest('tr'); if(!tr) return;
+  var id=tr.getAttribute('data-id');
+  var r=priced.filter(function(x){return x.o.i===id;})[0]; if(!r) return;
+
+  if(f==='v'){
+    if(yset){ if(el.checked) yset[id]=1; else delete yset[id]; }
+    tr.classList.toggle('hidden-row',!el.checked);
+  }else{
+    var v=el.value==='' ? null : Number(el.value);
+    if(v!=null&&(isNaN(v)||v<0)) return;
+    r.o[f]=v;
+  }
+  tr.classList.toggle('dirty',isDirty(r));
+  stats(); save();
+});
+
+[q,fArea,fType,fDirty,fBlank].forEach(function(el){
+  el.addEventListener('input',render); el.addEventListener('change',render);
+});
+
+/* ---------- bulk ---------- */
+document.getElementById('bSet').addEventListener('click',function(){
+  var f=document.getElementById('bField').value, raw=document.getElementById('bVal').value;
+  if(raw==='') return toast('Type a number first.');
+  var v=Number(raw); if(isNaN(v)||v<0) return toast('That is not a valid number.');
+  var n=(window.__shown||[]).length;
+  if(!n) return toast('No rows are shown.');
+  if(!confirm('Set '+(f==='d'?'days':f==='a'?'min price':'max price')+' to '+v+' on all '+n+' rows shown?')) return;
+  window.__shown.forEach(function(r){ r.o[f]=v; });
+  save(); render(); toast('Updated '+n+' rows.');
+});
+
+document.getElementById('bPctGo').addEventListener('click',function(){
+  var raw=document.getElementById('bPct').value;
+  if(raw==='') return toast('Type a percentage first.');
+  var p=Number(raw); if(isNaN(p)) return toast('That is not a valid percentage.');
+  var n=(window.__shown||[]).length;
+  if(!n) return toast('No rows are shown.');
+  if(!confirm('Change min and max prices by '+p+'% on all '+n+' rows shown?')) return;
+  window.__shown.forEach(function(r){
+    if(r.o.a!=null) r.o.a=Math.max(0,Math.round(r.o.a*(1+p/100)));
+    if(r.o.b!=null) r.o.b=Math.max(0,Math.round(r.o.b*(1+p/100)));
+  });
+  save(); render(); toast('Updated '+n+' rows.');
+});
+
+/* ---------- sample flag ---------- */
+var sampleFlag=document.getElementById('sampleFlag');
+sampleFlag.checked=!!CALC.sample;
+sampleFlag.addEventListener('change',function(){ CALC.sample=sampleFlag.checked; save(); });
+
+/* ---------- build the file ---------- */
+function round(v){ return (typeof v==='number'&&isFinite(v)) ? Math.round(v*100)/100 : v; }
+
+function buildFile(){
+  /* main block, rebuilt in the original key order */
+  var main={};
+  Object.keys(CALC).forEach(function(k){
+    if(k==='extra'||k==='yellow') return;      /* written separately, after */
+    main[k]=CALC[k];
+  });
+  /* normalise the numbers we touched */
+  CALC.areas.forEach(function(ar){ ar.groups.forEach(function(g){ g.items.forEach(function(it){
+    if('a' in it) it.a=round(it.a); if('b' in it) it.b=round(it.b);
+  });});});
+  (extra.items||[]).forEach(function(it){ if('a' in it) it.a=round(it.a); if('b' in it) it.b=round(it.b); });
+
+  var out=H1+'\n'+'window.CALC='+JSON.stringify(main)+';\n';
+  out+=H2+'\n'+'window.CALC.extra='+JSON.stringify(extra)+';\n';
+  if(yset){
+    var list=[];
+    rows.forEach(function(r){ if(yset[r.o.i]) list.push(r.o.i); });
+    /* keep any ids that were in the list but are not rows we render */
+    (yellow||[]).forEach(function(id){ if(yset[id]&&list.indexOf(id)<0) list.push(id); });
+    out+=H3+'\n'+'window.CALC.yellow='+JSON.stringify(list)+';\n';
+  }
+  return out;
+}
+
+document.getElementById('copy').addEventListener('click',function(){
+  var txt=buildFile();
+  function fallback(){
+    var ta=document.createElement('textarea');
+    ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    toast(ok?'Copied. Now paste it over calculator-data.js on GitHub.':'Could not copy — use Download instead.');
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){
+      toast('Copied. Now paste it over calculator-data.js on GitHub.');
+    },fallback);
+  }else fallback();
+});
+
+document.getElementById('dl').addEventListener('click',function(){
+  var blob=new Blob([buildFile()],{type:'text/javascript'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download='calculator-data.js';
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },400);
+  toast('Saved. Upload it to public/assets/ on GitHub.');
+});
+
+document.getElementById('reset').addEventListener('click',function(){
+  if(!confirm('Throw away every edit you have made here and go back to the prices that are live?')) return;
+  try{ localStorage.removeItem(STORE); }catch(e){}
+  location.reload();
+});
+
+/* warn before leaving with unsaved-to-GitHub edits */
+addEventListener('beforeunload',function(e){
+  var d=0; priced.forEach(function(r){ if(isDirty(r))d++; });
+  if(d){ e.preventDefault(); e.returnValue=''; }
+});
+
+var tmr=null;
+function toast(m){
+  var t=document.getElementById('toast');
+  t.textContent=m; t.classList.add('on');
+  clearTimeout(tmr); tmr=setTimeout(function(){ t.classList.remove('on'); },2600);
+}
+
+document.getElementById('bar').hidden=false;
+document.getElementById('bulk').hidden=false;
+document.getElementById('foot').hidden=false;
+render();
+})();
+</script>
+</body>
+</html>

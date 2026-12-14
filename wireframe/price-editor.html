@@ -115,11 +115,11 @@ td.type{width:98px}
 <details class="how">
   <summary>How this works</summary>
   <ol>
-    <li>Type your prices below. Your work is kept in this browser, so you can close the tab and come back.</li>
-    <li>Press <b>Publish to the live site</b> and enter the password.</li>
-    <li>That is it &mdash; the website updates by itself in about a minute. No GitHub, no files.</li>
+    <li>Type your prices below. Your work is kept in this browser, so you can close the tab and come back to it.</li>
+    <li>When you are done, press <b>Copy my changes</b>.</li>
+    <li>Paste that into the chat and ask for it to be pushed live.</li>
   </ol>
-  <p class="sm" style="margin:10px 0 0"><b>Min and max:</b> the calculator shows patients a single price, the average of the two. Put the same number in both for a flat price. <b>Copy file</b> and <b>Download</b> are there as a backup if publishing is ever unavailable.</p>
+  <p class="sm" style="margin:10px 0 0"><b>Min and max:</b> patients see a single price, the average of the two. Put the same number in both for a flat price.</p>
 </details>
 
 <div id="boot"></div>
@@ -160,9 +160,10 @@ td.type{width:98px}
     <label class="chip" title="The calculator shows a 'sample prices' notice until you turn this off"><input type="checkbox" id="sampleFlag"> Prices are still samples</label>
     <span class="sp">
       <button class="btn ghost" id="reset">Discard my edits</button>
-      <button class="btn ghost" id="copy">Copy file</button>
+      <button class="btn ghost" id="copy">Copy whole file</button>
       <button class="btn ghost" id="dl">Download</button>
-      <button class="btn" id="pub">Publish to the live site</button>
+      <button class="btn" id="pub" hidden>Publish to the live site</button>
+      <button class="btn" id="copych">Copy my changes</button>
     </span>
   </div>
 </div>
@@ -423,20 +424,48 @@ function buildFile(){
 }
 
 document.getElementById('copy').addEventListener('click',function(){
-  var txt=buildFile();
+  copyText(buildFile(),'Whole file copied.');
+});
+
+/* A short, readable list of only what changed — small enough to paste into a chat. */
+function changeList(){
+  var lines=[], n=0;
+  priced.forEach(function(r){
+    if(!isDirty(r)) return;
+    var o=orig[r.o.i], bits=[];
+    if(r.o.a!==o.a||r.o.b!==o.b){
+      bits.push(r.o.a===r.o.b ? CUR+r.o.a : CUR+r.o.a+'–'+CUR+r.o.b);
+    }
+    if(r.o.d!==o.d) bits.push(r.o.d+'-day stay');
+    if(visible(r.o.i)!==o.v) bits.push(visible(r.o.i)?'SHOW on calculator':'HIDE from calculator');
+    if(!bits.length) return;
+    n++;
+    lines.push('- ['+r.o.i+'] '+r.areaName+' / '+r.o.n+' -> '+bits.join(', '));
+  });
+  if(!n) return '';
+  var head='True Artis price changes ('+n+' item'+(n===1?'':'s')+', prices in '+CUR+')';
+  if(CALC.sample!==origSample) head+='\nSample-price notice: '+(CALC.sample?'keep showing it':'turn it OFF');
+  return head+'\n\n'+lines.join('\n')+'\n';
+}
+
+function copyText(txt,okMsg){
   function fallback(){
     var ta=document.createElement('textarea');
     ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
     document.body.appendChild(ta); ta.select();
     var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
     document.body.removeChild(ta);
-    toast(ok?'Copied. Now paste it over calculator-data.js on GitHub.':'Could not copy — use Download instead.');
+    toast(ok?okMsg:'Could not copy — use Download instead.');
   }
   if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(txt).then(function(){
-      toast('Copied. Now paste it over calculator-data.js on GitHub.');
-    },fallback);
+    navigator.clipboard.writeText(txt).then(function(){ toast(okMsg); },fallback);
   }else fallback();
+}
+
+document.getElementById('copych').addEventListener('click',function(){
+  var txt=changeList();
+  if(!txt){ toast('You have not changed any prices yet.'); return; }
+  copyText(txt,'Copied. Paste it into the chat and ask for it to go live.');
 });
 
 document.getElementById('dl').addEventListener('click',function(){
@@ -455,14 +484,15 @@ var pubwrap=document.getElementById('pubwrap'), pubnote=document.getElementById(
 
 function note(cls,msg){ pubnote.className='pubnote '+cls; pubnote.textContent=msg; }
 
+/* The Publish button only appears if one-click publishing has been set up
+   on the server. Until then the button stays hidden and the hand-off is
+   "Copy my changes". Nothing to configure, nothing to look at. */
+fetch('/api/prices').then(function(r){return r.json()}).then(function(d){
+  if(d&&d.ready===true) document.getElementById('pub').hidden=false;
+}).catch(function(){});
+
 document.getElementById('pub').addEventListener('click',function(){
   pubwrap.hidden=false; note('',''); pubpw.focus();
-  fetch('/api/prices').then(function(r){return r.json()}).then(function(d){
-    if(d&&d.ready===false){
-      pubmsg.textContent='Publishing is not switched on yet. Ask whoever set up the site to add the two settings in Vercel — until then, use Copy file.';
-      pubgo.disabled=true;
-    }
-  }).catch(function(){});
 });
 document.getElementById('pubcancel').addEventListener('click',function(){ pubwrap.hidden=true; });
 pubwrap.addEventListener('click',function(e){ if(e.target===pubwrap) pubwrap.hidden=true; });

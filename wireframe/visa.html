@@ -78,6 +78,45 @@ details.all[open] summary:before{content:"▾ ";}
 .card p{margin:12px 0 0;color:#5c5245;font-size:15px}
 @media(max-width:760px){.two{grid-template-columns:1fr}}
 
+/* ---- figures: portal shot, letter, ETA ---- */
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch;margin-bottom:8px}
+.fig{margin:0;display:flex;flex-direction:column;min-width:0}
+.fig figcaption{margin-top:12px;flex:none;font-size:13.5px;line-height:1.6;color:#6b6153}
+.fig figcaption b{color:var(--ink)}
+
+.shot{flex:1 1 auto;border:1px solid #dcd4c4;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(60,40,10,.07)}
+.shot-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#eceade;border-bottom:1px solid #dcd4c4}
+.shot-bar i{width:9px;height:9px;border-radius:50%;background:#cfc7b6}
+.shot-bar span{margin-left:8px;font:400 11px var(--sans);color:#8b8071;background:#fff;border-radius:999px;padding:3px 10px;flex:1;text-align:center}
+.shot-body{padding:14px 14px 16px}
+.gov-head{display:flex;align-items:center;gap:9px;padding-bottom:10px;border-bottom:1px solid #e9e4d8}
+.gov-emb{width:26px;height:26px;border-radius:50%;background:#e9e4d8;flex:none}
+.gov-head b{display:block;font:600 12px var(--sans);color:#243a6b}
+.gov-head small{font:400 10px var(--sans);color:#8b8071}
+.gov-ev{margin-left:auto;font:700 12px var(--sans);color:#c0392b}
+.gov-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:12px 0}
+.gov-steps span{text-align:center;font:400 9px var(--sans);color:#6b6153;line-height:1.35}
+.gov-steps b{display:block;width:21px;height:21px;margin:0 auto 4px;border-radius:50%;background:#2f6fb5;color:#fff;font:700 11px/21px var(--sans)}
+.gov-lab{margin:10px 0 7px;font:600 10.5px var(--sans);color:#3a3126}
+.gov-cats{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.gov-cats span{font:400 10px var(--sans);background:#dff0fb;color:#1c4d79;border-radius:4px;padding:6px 7px;text-align:center}
+.gov-cats span.on{background:#2f6fb5;color:#fff;font-weight:600}
+
+.doc{position:relative;flex:1 1 auto;border:1px solid #dcd4c4;border-radius:12px;background:#fff;padding:18px 18px 16px;box-shadow:0 6px 18px rgba(60,40,10,.07)}
+.doc-stamp{position:absolute;top:10px;right:10px;font:600 9px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#a79a84;border:1px dashed #d6cdb9;border-radius:4px;padding:3px 7px}
+.doc-head{font:400 16px var(--serif);color:#2b2620;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid #e9e4d8;padding-right:76px}
+.doc-head small{display:block;font:400 10.5px var(--sans);color:#8b8071;margin-top:3px}
+.doc-rows{margin:0}
+.doc-rows>div{display:grid;grid-template-columns:40% 1fr;gap:8px;padding:5px 0;border-bottom:1px dotted #ece6d9}
+.doc-rows>div:last-child{border-bottom:0}
+.doc-rows dt{font:600 10.5px var(--sans);color:#8b8071;margin:0}
+.doc-rows dd{margin:0;font:400 11.5px var(--sans);color:#5c5245}
+.doc-rows dd.hl{background:#fdf3d8;border-radius:3px;padding:1px 5px;color:#7a5a00;font-weight:600}
+.doc-rows dd.ok{color:var(--green-dk);font-weight:600}
+.doc-foot{margin:12px 0 0;font:400 11px var(--sans);color:#8b8071;line-height:1.55}
+.card p.warn{background:#fdeee7;border-radius:9px;padding:12px 13px;font-size:14px;color:#8a4526}
+@media(max-width:900px){.figs{grid-template-columns:1fr;gap:26px}}
+
 .fine{font-size:13px;color:#8b8071;margin-top:16px;line-height:1.65}
 .fine a{color:var(--brown);text-decoration:underline}
 
@@ -137,6 +176,103 @@ details.all[open] summary:before{content:"▾ ";}
     <span class="by us">We do this</span>
   </div>
 </div>
+
+<h2 class="s">What it actually looks like</h2>
+<p class="sub">Three things people ask to see before they start. These are illustrations, not real documents &mdash; your own letter arrives as a PDF with your details on it.</p>
+
+<div class="figs">
+
+  <!-- 1. the government portal -->
+  <figure class="fig">
+    <div class="shot">
+      <div class="shot-bar"><i></i><i></i><i></i><span>indianvisaonline.gov.in</span></div>
+      <div class="shot-body">
+        <div class="gov-head">
+          <span class="gov-emb" aria-hidden="true"></span>
+          <div><b>Government of India</b><small>Bureau of Immigration</small></div>
+          <span class="gov-ev">e-Visa</span>
+        </div>
+        <div class="gov-steps">
+          <span><b>1</b>Apply online</span><span><b>2</b>Pay the fee</span><span><b>3</b>Receive ETA by email</span><span><b>4</b>Fly to India</span>
+        </div>
+        <p class="gov-lab">e-Visa is admissible only under the following categories:</p>
+        <div class="gov-cats">
+          <span>e-Tourist Visa</span><span>e-Business Visa</span><span class="on">e-Medical Visa</span>
+          <span class="on">e-Medical Attendant Visa</span><span>e-Student Visa</span><span>e-Family Visa</span>
+        </div>
+      </div>
+    </div>
+    <figcaption><b>The government website.</b> You apply at indianvisaonline.gov.in and pick <b>e&#8209;Medical Visa</b>. Anyone travelling with you picks <b>e&#8209;Medical Attendant Visa</b>. Nothing is paid to us at this stage &mdash; the fee goes to the Government of India.</figcaption>
+  </figure>
+
+  <!-- 2. the invitation letter -->
+  <figure class="fig">
+    <div class="doc">
+      <span class="doc-stamp">Illustration</span>
+      <div class="doc-head">Medical Visa Invitation Letter<small>generated on the Medical &amp; Ayush Visa Portal</small></div>
+      <dl class="doc-rows">
+        <div><dt>Medical Reference No.</dt><dd class="hl">the number you type into your visa form</dd></div>
+        <div><dt>Patient</dt><dd>your name, exactly as in your passport</dd></div>
+        <div><dt>Passport No.</dt><dd>must match your passport exactly</dd></div>
+        <div><dt>Hospital</dt><dd>True Artis, with its portal registration</dd></div>
+        <div><dt>Treatment</dt><dd>what your surgeon has planned</dd></div>
+        <div><dt>Cost of treatment</dt><dd class="hl">in Indian rupees &mdash; never left blank</dd></div>
+        <div><dt>Duration of treatment</dt><dd>how long the treatment runs</dd></div>
+        <div><dt>Duration of stay</dt><dd class="hl">how long you need to be in India</dd></div>
+        <div><dt>Attendants</dt><dd>family travelling with you, on the same reference number</dd></div>
+      </dl>
+    </div>
+    <figcaption><b>Your invitation letter.</b> The three highlighted lines are the ones Indian missions check first. An application comes back when they are empty, so we fill them in before the letter is issued.</figcaption>
+  </figure>
+
+  <!-- 3. the visa itself -->
+  <figure class="fig">
+    <div class="doc eta">
+      <span class="doc-stamp">Illustration</span>
+      <div class="doc-head">Electronic Travel Authorisation (ETA)<small>what arrives in your inbox</small></div>
+      <dl class="doc-rows">
+        <div><dt>Visa type</dt><dd class="hl">e-MEDICAL VISA</dd></div>
+        <div><dt>Validity</dt><dd>normally 60 days from arrival</dd></div>
+        <div><dt>Entries</dt><dd>triple entry</dd></div>
+        <div><dt>Application ID</dt><dd>your reference if anything needs chasing</dd></div>
+        <div><dt>Status</dt><dd class="ok">GRANTED</dd></div>
+      </dl>
+      <p class="doc-foot">Print it. You show the printout at check-in and again at immigration, where the visa is stamped into your passport.</p>
+    </div>
+    <figcaption><b>Your visa.</b> It arrives by email as a PDF, not as a sticker in your passport. Most decisions come back in three to five working days.</figcaption>
+  </figure>
+
+</div>
+
+<h2 class="s">If an agent is arranging this for you</h2>
+<p class="sub">Many of our patients work through a medical travel agent at home. That is completely fine &mdash; here is who does what, so nobody waits on the wrong person.</p>
+
+<div class="two">
+  <div class="card ok">
+    <div class="lab">An agent can do all of this</div>
+    <h3>Hand it over</h3>
+    <ul>
+      <li>Send us your reports and photographs</li>
+      <li>Talk to our team on your behalf, in your language</li>
+      <li>Fill in the online visa form and pay the government fee</li>
+      <li>Book flights, and tell us your arrival details</li>
+      <li>Apply for attendant visas for your family</li>
+    </ul>
+    <p>Give them your passport bio page, a passport photograph and your medical reports, and they can run the whole application without you.</p>
+  </div>
+  <div class="card no">
+    <div class="lab">Only the hospital can do this</div>
+    <h3>The letter itself</h3>
+    <ul>
+      <li>The invitation letter is generated by the treating hospital, inside the government portal</li>
+      <li>No agent, however good, can issue one</li>
+      <li>It is tied to your passport and to us</li>
+    </ul>
+    <p class="warn"><b>Worth knowing:</b> if an agent offers to &ldquo;arrange&rdquo; or sell you an invitation letter without naming the hospital that will treat you, something is wrong. Ask which hospital is issuing it, and check that hospital is registered on the portal.</p>
+  </div>
+</div>
+
+<p class="fine">We are happy to deal with your agent directly, and equally happy to deal with you. We do not pay commissions that change what you are quoted &mdash; the price you see in our <a href="price-calculator.html">calculator</a> is the price we quote, whoever contacts us.</p>
 
 <h2 class="s">Can you apply online?</h2>
 <p class="sub">Citizens of 174 countries can apply for the Indian e&#8209;Visa entirely online. Type yours to check.</p>

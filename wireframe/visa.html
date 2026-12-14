@@ -29,96 +29,86 @@ a{color:inherit;text-decoration:none}
 .seal svg{width:21px;height:21px;color:var(--green);flex:none}
 .seal b{font:600 13.5px var(--sans);color:var(--green-dk)}
 
-.wrap{max-width:980px;margin:0 auto;padding:0 24px 70px}
-h2.s{font:400 33px/1.2 var(--serif);margin:54px 0 6px}
-h2.s+.sub{color:#7a6f5f;font-size:16px;margin:0 0 22px;max-width:680px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 24px 70px}
+.block{margin:56px 0 0}
+h2.s2{font:400 32px/1.2 var(--serif);margin:0 0 6px}
+.sub{color:#7a6f5f;font-size:16px;margin:0 0 20px;max-width:620px}
+.big{font-size:17px;line-height:1.65;color:#4a4134;margin:0 0 12px}
+.rtext p{margin:0 0 12px;color:#5c5245;font-size:15.5px}
 
-/* steps */
-.steps{counter-reset:st;display:grid;gap:14px}
-.step{background:#fff;border:1px solid #e6dfd1;border-radius:16px;padding:22px 24px 22px 70px;position:relative}
-.step:before{counter-increment:st;content:counter(st);position:absolute;left:22px;top:22px;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;font:600 14px var(--sans)}
-.step h3{font:600 16px var(--sans);margin:0 0 5px}
-.step p{margin:0;color:#5c5245;font-size:15px}
-.step .by{display:inline-block;margin-top:9px;font:600 11.5px var(--sans);letter-spacing:.07em;text-transform:uppercase;padding:4px 9px;border-radius:5px}
-.by.us{background:#eaf7ef;color:var(--green-dk)}
-.by.you{background:#f4efe4;color:var(--brown)}
-
-/* key box */
-.key{background:#fff;border-left:4px solid var(--green);border-radius:0 16px 16px 0;padding:24px 26px;margin:0 0 6px}
-.key h3{font:400 24px var(--serif);margin:0 0 8px}
-.key p{margin:0 0 10px;color:#5c5245;font-size:15.5px}.key p:last-child{margin:0}
-.key .x{color:#9c4a2c;font-weight:600}
-
-/* country checker */
-.cc{background:#fff;border:1px solid #e6dfd1;border-radius:18px;padding:26px}
-.cc input{width:100%;max-width:440px;padding:14px 18px;border:1.5px solid #e2dccf;border-radius:999px;font:400 15px var(--sans);background:#fff}
+/* country row */
+.cc{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;background:#fff;border:1px solid #e6dfd1;border-radius:20px;padding:30px}
+.cc input{width:100%;padding:14px 18px;border:1.5px solid #e2dccf;border-radius:999px;font:400 15px var(--sans);background:#fff}
 .cc input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(197,157,95,.22)}
-.ccr{margin-top:16px;font-size:15.5px;min-height:26px}
-.ccr.yes{color:var(--green-dk)}.ccr.no{color:#9c4a2c}.ccr.idk{color:#7a6f5f}
+.ccr{margin-top:14px;font-size:15px;min-height:24px}
+.ccr.yes{color:var(--green-dk)}.ccr.no{color:#8a6a3a}.ccr.idk{color:#7a6f5f}
 .ccr b{font-weight:600}
-details.all{margin-top:18px}
-details.all summary{cursor:pointer;font:600 14px var(--sans);color:var(--brown);list-style:none}
+.cc-r{margin:0}
+.cc-r img{width:100%;border:1px solid #e6dfd1;border-radius:12px;display:block}
+.cc-r figcaption,.wide figcaption,.doc figcaption{margin-top:10px;font-size:13px;line-height:1.6;color:#8b8071}
+.cc-r figcaption b,.wide figcaption b{color:#5c5245}
+details.all{margin-top:14px}
+details.all summary{cursor:pointer;font:600 13.5px var(--sans);color:var(--brown);list-style:none}
 details.all summary::-webkit-details-marker{display:none}
-details.all summary:before{content:"▸ ";}
-details.all[open] summary:before{content:"▾ ";}
-.clist{columns:4;column-gap:22px;margin:14px 0 0;padding:0;list-style:none;font-size:13.5px;color:#5c5245}
+details.all summary:before{content:"▸ "}details.all[open] summary:before{content:"▾ "}
+.clist{columns:3;column-gap:20px;margin:12px 0 0;padding:0;list-style:none;font-size:13px;color:#5c5245;max-height:260px;overflow:auto}
 .clist li{break-inside:avoid;padding:1.5px 0}
-@media(max-width:860px){.clist{columns:2}}
-@media(max-width:480px){.clist{columns:1}}
 
-/* already here */
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.card{background:#fff;border:1px solid #e6dfd1;border-radius:16px;padding:24px}
-.card h3{font:400 23px var(--serif);margin:0 0 4px}
-.card .lab{font:600 11.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
-.card.ok .lab{color:var(--green-dk)}
-.card.no .lab{color:#9c4a2c}
-.card ul{margin:0;padding-left:18px;color:#5c5245;font-size:15px}
-.card ul li{margin:5px 0}
-.card p{margin:12px 0 0;color:#5c5245;font-size:15px}
-@media(max-width:760px){.two{grid-template-columns:1fr}}
+/* two across */
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
 
-/* ---- figures: portal shot, letter, ETA ---- */
-.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch;margin-bottom:8px}
-.fig{margin:0;display:flex;flex-direction:column;min-width:0}
-.fig figcaption{margin-top:12px;flex:none;font-size:13.5px;line-height:1.6;color:#6b6153}
-.fig figcaption b{color:var(--ink)}
-
-.shot{flex:1 1 auto;border:1px solid #dcd4c4;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(60,40,10,.07)}
-.shot-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#eceade;border-bottom:1px solid #dcd4c4}
-.shot-bar i{width:9px;height:9px;border-radius:50%;background:#cfc7b6}
-.shot-bar span{margin-left:8px;font:400 11px var(--sans);color:#8b8071;background:#fff;border-radius:999px;padding:3px 10px;flex:1;text-align:center}
-.shot-body{padding:14px 14px 16px}
-.gov-head{display:flex;align-items:center;gap:9px;padding-bottom:10px;border-bottom:1px solid #e9e4d8}
-.gov-emb{width:26px;height:26px;border-radius:50%;background:#e9e4d8;flex:none}
-.gov-head b{display:block;font:600 12px var(--sans);color:#243a6b}
-.gov-head small{font:400 10px var(--sans);color:#8b8071}
-.gov-ev{margin-left:auto;font:700 12px var(--sans);color:#c0392b}
-.gov-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:12px 0}
-.gov-steps span{text-align:center;font:400 9px var(--sans);color:#6b6153;line-height:1.35}
-.gov-steps b{display:block;width:21px;height:21px;margin:0 auto 4px;border-radius:50%;background:#2f6fb5;color:#fff;font:700 11px/21px var(--sans)}
-.gov-lab{margin:10px 0 7px;font:600 10.5px var(--sans);color:#3a3126}
-.gov-cats{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-.gov-cats span{font:400 10px var(--sans);background:#dff0fb;color:#1c4d79;border-radius:4px;padding:6px 7px;text-align:center}
-.gov-cats span.on{background:#2f6fb5;color:#fff;font-weight:600}
-
-.doc{position:relative;flex:1 1 auto;border:1px solid #dcd4c4;border-radius:12px;background:#fff;padding:18px 18px 16px;box-shadow:0 6px 18px rgba(60,40,10,.07)}
-.doc-stamp{position:absolute;top:10px;right:10px;font:600 9px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#a79a84;border:1px dashed #d6cdb9;border-radius:4px;padding:3px 7px}
-.doc-head{font:400 16px var(--serif);color:#2b2620;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid #e9e4d8;padding-right:76px}
-.doc-head small{display:block;font:400 10.5px var(--sans);color:#8b8071;margin-top:3px}
+/* the letter card */
+.doc{position:relative;margin:0;border:1px solid #e6dfd1;border-radius:16px;background:#fff;padding:20px}
+.doc-stamp{position:absolute;top:14px;right:14px;font:600 9px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#a79a84;border:1px dashed #d6cdb9;border-radius:4px;padding:3px 7px}
+.doc-head{font:400 17px var(--serif);padding-bottom:10px;margin-bottom:8px;border-bottom:1px solid #eee7d9;padding-right:70px}
 .doc-rows{margin:0}
-.doc-rows>div{display:grid;grid-template-columns:40% 1fr;gap:8px;padding:5px 0;border-bottom:1px dotted #ece6d9}
-.doc-rows>div:last-child{border-bottom:0}
-.doc-rows dt{font:600 10.5px var(--sans);color:#8b8071;margin:0}
-.doc-rows dd{margin:0;font:400 11.5px var(--sans);color:#5c5245}
-.doc-rows dd.hl{background:#fdf3d8;border-radius:3px;padding:1px 5px;color:#7a5a00;font-weight:600}
-.doc-rows dd.ok{color:var(--green-dk);font-weight:600}
-.doc-foot{margin:12px 0 0;font:400 11px var(--sans);color:#8b8071;line-height:1.55}
-.card p.warn{background:#fdeee7;border-radius:9px;padding:12px 13px;font-size:14px;color:#8a4526}
-@media(max-width:900px){.figs{grid-template-columns:1fr;gap:26px}}
+.doc-rows>div{display:grid;grid-template-columns:46% 1fr;gap:10px;padding:6px 0}
+.doc-rows dt{font:600 11px var(--sans);color:#8b8071;margin:0}
+.doc-rows dd{margin:0;font:400 12.5px var(--sans);color:#5c5245}
+.doc-rows dd.hl{background:#fdf3d8;border-radius:3px;padding:1px 6px;color:#7a5a00;font-weight:600}
 
-.fine{font-size:13px;color:#8b8071;margin-top:16px;line-height:1.65}
+/* the four steps, horizontal */
+.flow{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:12px;counter-reset:f}
+.flow li{display:flex;align-items:center;gap:18px;background:#fff;border:1px solid #e6dfd1;border-radius:14px;padding:18px 22px}
+.flow .fn{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;font:600 15px var(--sans)}
+.flow div{flex:1;min-width:0}
+.flow b{display:block;font:600 15.5px var(--sans);margin-bottom:2px}
+.flow p{margin:0;font-size:14.5px;color:#6b6153}
+.who{flex:none;font:600 10.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+.who.us{background:#eaf7ef;color:var(--green-dk)}
+.who.you{background:#f4efe4;color:var(--brown)}
+.who.gov{background:#eceff4;color:#4a5668}
+
+.wide{margin:0 0 22px}
+.wide img{width:100%;border:1px solid #e6dfd1;border-radius:14px;display:block;background:#fff}
+.wide figcaption a{color:var(--brown);text-decoration:underline}
+
+/* ETA strip */
+.eta{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.eta div{background:#fff;border:1px solid #e6dfd1;border-radius:12px;padding:16px 18px}
+.eta .k{display:block;font:600 16px var(--sans);color:var(--ink)}
+.eta .v{display:block;font-size:12.5px;color:#8b8071;margin-top:2px}
+
+/* cards */
+.card{background:#fff;border:1px solid #e6dfd1;border-radius:16px;padding:22px}
+.card .lab{font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#8b8071;margin-bottom:8px}
+.card.ok .lab{color:var(--green-dk)}
+.card h3{font:400 22px var(--serif);margin:0 0 8px}
+.card p{margin:0;color:#5c5245;font-size:15px}
+.card ul{margin:0;padding-left:18px;color:#5c5245;font-size:15px}
+.card ul li{margin:6px 0}
+
+.fine{font-size:12.5px;color:#8b8071;margin-top:16px;line-height:1.65}
 .fine a{color:var(--brown);text-decoration:underline}
+
+@media(max-width:900px){
+  .cc,.row2{grid-template-columns:1fr}
+  .eta{grid-template-columns:1fr 1fr}
+  .clist{columns:2}
+  h2.s2{font-size:26px}
+  .flow li{flex-wrap:wrap;gap:12px}
+  .flow div{flex:1 1 100%;order:3}
+}
 
 .cta{margin-top:50px;background:#3a3126;border-radius:20px;padding:34px 36px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;color:#fff}
 .cta h3{font:400 26px var(--serif);margin:0 0 4px}.cta p{margin:0;color:#d8cdbb}
@@ -136,7 +126,7 @@ details.all[open] summary:before{content:"▾ ";}
 <div class="hd">
   <div class="eyebrow">Your visa</div>
   <h1>Getting to India is the easy part.</h1>
-  <p>Your visa depends on one document, and it has to come from a government portal. We are registered on it, so we produce yours ourselves.</p>
+  <p>One document decides it, and only registered hospitals can issue it. We are one.</p>
   <span class="seal">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4.5 5.8v5.4c0 4.6 3.1 8.4 7.5 10.3 4.4-1.9 7.5-5.7 7.5-10.3V5.8z"/><path d="m8.8 12.1 2.2 2.2 4.2-4.6"/></svg>
     <b>Registered on the Medical &amp; Ayush Visa Portal, Ministry of Home Affairs</b>
@@ -145,189 +135,131 @@ details.all[open] summary:before{content:"▾ ";}
 
 <div class="wrap">
 
-<h2 class="s">The letter everything hangs on</h2>
-<div class="key">
-  <h3>It cannot be written on letterhead</h3>
-  <p>Since April 2025, a medical visa application must include a Medical Invitation Letter generated inside the Government of India&rsquo;s Medical and Ayush Visa Portal. <span class="x">A letter typed by a clinic and emailed to you is rejected.</span></p>
-  <p>Only facilities that have registered on that portal and been approved by the Foreigners Regional Registration Office can generate one. True Artis is registered, so we issue yours directly &mdash; with the Medical Reference Number your application needs, and the same number for anyone travelling with you.</p>
-</div>
-
-<h2 class="s">How it works</h2>
-<p class="sub">Four steps. We do two of them.</p>
-<div class="steps">
-  <div class="step">
-    <h3>Tell us what you are considering</h3>
-    <p>A message and a few photos are enough to start. Your surgeon confirms what is suitable, how long you will need to be in India, and what it costs.</p>
-    <span class="by you">You</span>
-  </div>
-  <div class="step">
-    <h3>We generate your invitation letter</h3>
-    <p>Issued against your passport on the government portal, stating your treatment, the cost in Indian rupees and the length of your stay. It reaches you as a PDF.</p>
-    <span class="by us">We do this</span>
-  </div>
-  <div class="step">
-    <h3>You apply online</h3>
-    <p>At indianvisaonline.gov.in, choosing e&#8209;Medical Visa and attaching the letter. Most decisions come back within three to five working days. Anyone travelling with you applies for an e&#8209;Medical Attendant Visa using your reference number.</p>
-    <span class="by you">You</span>
-  </div>
-  <div class="step">
-    <h3>You travel &mdash; and we take it from there</h3>
-    <p>Print the visa for immigration. The e&#8209;Medical Visa normally allows 60 days with three entries. If your recovery runs longer than planned, speak to us before the visa runs out rather than after.</p>
-    <span class="by us">We do this</span>
-  </div>
-</div>
-
-<h2 class="s">What it actually looks like</h2>
-<p class="sub">Three things people ask to see before they start. These are illustrations, not real documents &mdash; your own letter arrives as a PDF with your details on it.</p>
-
-<div class="figs">
-
-  <!-- 1. the government portal -->
-  <figure class="fig">
-    <div class="shot">
-      <div class="shot-bar"><i></i><i></i><i></i><span>indianvisaonline.gov.in</span></div>
-      <div class="shot-body">
-        <div class="gov-head">
-          <span class="gov-emb" aria-hidden="true"></span>
-          <div><b>Government of India</b><small>Bureau of Immigration</small></div>
-          <span class="gov-ev">e-Visa</span>
-        </div>
-        <div class="gov-steps">
-          <span><b>1</b>Apply online</span><span><b>2</b>Pay the fee</span><span><b>3</b>Receive ETA by email</span><span><b>4</b>Fly to India</span>
-        </div>
-        <p class="gov-lab">e-Visa is admissible only under the following categories:</p>
-        <div class="gov-cats">
-          <span>e-Tourist Visa</span><span>e-Business Visa</span><span class="on">e-Medical Visa</span>
-          <span class="on">e-Medical Attendant Visa</span><span>e-Student Visa</span><span>e-Family Visa</span>
-        </div>
-      </div>
+<!-- 1 ─ country first, positive framing -->
+<section class="block">
+  <div class="cc">
+    <div class="cc-l">
+      <h2 class="s2">Apply online from 174 countries</h2>
+      <p class="sub">Most of our patients never visit an embassy. Type your country to see your route.</p>
+      <input id="cq" type="search" placeholder="Start typing your country…" autocomplete="off" aria-label="Your country">
+      <div class="ccr idk" id="ccr">India grants the e&#8209;Medical Visa to citizens of 174 countries.</div>
+      <details class="all"><summary>See the full list</summary><ul class="clist" id="clist"></ul></details>
     </div>
-    <figcaption><b>The government website.</b> You apply at indianvisaonline.gov.in and pick <b>e&#8209;Medical Visa</b>. Anyone travelling with you picks <b>e&#8209;Medical Attendant Visa</b>. Nothing is paid to us at this stage &mdash; the fee goes to the Government of India.</figcaption>
-  </figure>
+    <figure class="cc-r">
+      <img src="/assets/visa/evisa-categories.jpg" alt="The visa categories on the Government of India e-Visa site, including e-Medical Visa and e-Medical Attendant Visa" loading="lazy">
+      <figcaption>You pick <b>e&#8209;Medical Visa</b>. Family travelling with you pick <b>e&#8209;Medical Attendant Visa</b>.</figcaption>
+    </figure>
+  </div>
+</section>
 
-  <!-- 2. the invitation letter -->
-  <figure class="fig">
-    <div class="doc">
-      <span class="doc-stamp">Illustration</span>
-      <div class="doc-head">Medical Visa Invitation Letter<small>generated on the Medical &amp; Ayush Visa Portal</small></div>
+<!-- 2 ─ the letter -->
+<section class="block">
+  <h2 class="s2">It starts with one document</h2>
+  <div class="row2">
+    <div class="rtext">
+      <p class="big">Since April 2025, a medical visa application must carry an invitation letter generated inside the Government of India&rsquo;s <b>Medical and Ayush Visa Portal</b>.</p>
+      <p>Only hospitals registered on that portal and approved by the FRRO can produce one. True Artis is registered, so we issue yours &mdash; with the Medical Reference Number your application needs, and the same number for anyone travelling with you.</p>
+    </div>
+    <figure class="doc">
+      <span class="doc-stamp">Example</span>
+      <div class="doc-head">Medical Visa Invitation Letter</div>
       <dl class="doc-rows">
-        <div><dt>Medical Reference No.</dt><dd class="hl">the number you type into your visa form</dd></div>
-        <div><dt>Patient</dt><dd>your name, exactly as in your passport</dd></div>
-        <div><dt>Passport No.</dt><dd>must match your passport exactly</dd></div>
-        <div><dt>Hospital</dt><dd>True Artis, with its portal registration</dd></div>
-        <div><dt>Treatment</dt><dd>what your surgeon has planned</dd></div>
-        <div><dt>Cost of treatment</dt><dd class="hl">in Indian rupees &mdash; never left blank</dd></div>
-        <div><dt>Duration of treatment</dt><dd>how long the treatment runs</dd></div>
-        <div><dt>Duration of stay</dt><dd class="hl">how long you need to be in India</dd></div>
-        <div><dt>Attendants</dt><dd>family travelling with you, on the same reference number</dd></div>
+        <div><dt>Medical Reference No.</dt><dd class="hl">goes into your visa form</dd></div>
+        <div><dt>Patient &amp; passport</dt><dd>exactly as printed</dd></div>
+        <div><dt>Treatment</dt><dd>your surgeon&rsquo;s plan</dd></div>
+        <div><dt>Cost</dt><dd class="hl">in Indian rupees</dd></div>
+        <div><dt>Duration of stay</dt><dd class="hl">days you need in India</dd></div>
       </dl>
-    </div>
-    <figcaption><b>Your invitation letter.</b> The three highlighted lines are the ones Indian missions check first. An application comes back when they are empty, so we fill them in before the letter is issued.</figcaption>
+      <figcaption>The highlighted lines are what missions check first. We fill them in before the letter is issued.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 3 ─ the sequence -->
+<section class="block">
+  <h2 class="s2">Then four steps</h2>
+  <p class="sub">The first one is ours. The rest take about a week in total.</p>
+
+  <ol class="flow">
+    <li><span class="fn">1</span>
+      <div><b>We issue your invitation letter</b>
+      <p>Generated on the government portal and emailed to you as a PDF.</p></div>
+      <span class="who us">Us</span></li>
+    <li><span class="fn">2</span>
+      <div><b>You apply at indianvisaonline.gov.in</b>
+      <p>Choose e&#8209;Medical Visa, attach the letter, pay the government fee.</p></div>
+      <span class="who you">You</span></li>
+    <li><span class="fn">3</span>
+      <div><b>Your ETA arrives by email</b>
+      <p>Usually three to five working days. Print it.</p></div>
+      <span class="who gov">Govt</span></li>
+    <li><span class="fn">4</span>
+      <div><b>You fly to India</b>
+      <p>The visa is stamped at immigration. We meet you from there.</p></div>
+      <span class="who you">You</span></li>
+  </ol>
+
+  <figure class="wide">
+    <img src="/assets/visa/evisa-steps.jpg" alt="The four steps shown on the Government of India e-Visa website: apply online, pay the fee, receive the ETA by email, fly to India" loading="lazy">
+    <figcaption>Steps 2 to 4, as the Government of India sets them out at <a href="https://indianvisaonline.gov.in/evisa/tvoa.html" rel="noopener nofollow" target="_blank">indianvisaonline.gov.in</a>.</figcaption>
   </figure>
 
-  <!-- 3. the visa itself -->
-  <figure class="fig">
-    <div class="doc eta">
-      <span class="doc-stamp">Illustration</span>
-      <div class="doc-head">Electronic Travel Authorisation (ETA)<small>what arrives in your inbox</small></div>
-      <dl class="doc-rows">
-        <div><dt>Visa type</dt><dd class="hl">e-MEDICAL VISA</dd></div>
-        <div><dt>Validity</dt><dd>normally 60 days from arrival</dd></div>
-        <div><dt>Entries</dt><dd>triple entry</dd></div>
-        <div><dt>Application ID</dt><dd>your reference if anything needs chasing</dd></div>
-        <div><dt>Status</dt><dd class="ok">GRANTED</dd></div>
-      </dl>
-      <p class="doc-foot">Print it. You show the printout at check-in and again at immigration, where the visa is stamped into your passport.</p>
+  <div class="eta">
+    <div><span class="k">e-MEDICAL VISA</span><span class="v">visa type</span></div>
+    <div><span class="k">60 days</span><span class="v">usual validity</span></div>
+    <div><span class="k">Triple</span><span class="v">entries allowed</span></div>
+    <div><span class="k">PDF</span><span class="v">by email, not a sticker</span></div>
+  </div>
+</section>
+
+<!-- 4 ─ already here -->
+<section class="block">
+  <h2 class="s2">Already in India?</h2>
+  <div class="row2">
+    <div class="card ok">
+      <div class="lab">No visa change needed</div>
+      <h3>Come in this week</h3>
+      <p>Consultations, skin treatments, injectables, lasers and hair therapy are all outpatient. A tourist visa is no obstacle.</p>
     </div>
-    <figcaption><b>Your visa.</b> It arrives by email as a PDF, not as a sticker in your passport. Most decisions come back in three to five working days.</figcaption>
-  </figure>
-
-</div>
-
-<h2 class="s">If an agent is arranging this for you</h2>
-<p class="sub">Many of our patients work through a medical travel agent at home. That is completely fine &mdash; here is who does what, so nobody waits on the wrong person.</p>
-
-<div class="two">
-  <div class="card ok">
-    <div class="lab">An agent can do all of this</div>
-    <h3>Hand it over</h3>
-    <ul>
-      <li>Send us your reports and photographs</li>
-      <li>Talk to our team on your behalf, in your language</li>
-      <li>Fill in the online visa form and pay the government fee</li>
-      <li>Book flights, and tell us your arrival details</li>
-      <li>Apply for attendant visas for your family</li>
-    </ul>
-    <p>Give them your passport bio page, a passport photograph and your medical reports, and they can run the whole application without you.</p>
+    <div class="card">
+      <div class="lab">Plan a second trip</div>
+      <h3>For surgery</h3>
+      <p>Surgery needs a medical visa. Consult us now, we issue your letter, and you return for the operation with your file already open.</p>
+    </div>
   </div>
-  <div class="card no">
-    <div class="lab">Only the hospital can do this</div>
-    <h3>The letter itself</h3>
-    <ul>
-      <li>The invitation letter is generated by the treating hospital, inside the government portal</li>
-      <li>No agent, however good, can issue one</li>
-      <li>It is tied to your passport and to us</li>
-    </ul>
-    <p class="warn"><b>Worth knowing:</b> if an agent offers to &ldquo;arrange&rdquo; or sell you an invitation letter without naming the hospital that will treat you, something is wrong. Ask which hospital is issuing it, and check that hospital is registered on the portal.</p>
+</section>
+
+<!-- 5 ─ agents -->
+<section class="block">
+  <h2 class="s2">Working through an agent</h2>
+  <p class="sub">Many of our patients do. Here is the split.</p>
+  <div class="row2">
+    <div class="card ok">
+      <div class="lab">Your agent can</div>
+      <ul>
+        <li>Send us your reports and speak to us in your language</li>
+        <li>Fill in the visa form and pay the government fee</li>
+        <li>Book flights and attendant visas</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="lab">We do</div>
+      <ul>
+        <li>Issue the invitation letter &mdash; only the treating hospital can</li>
+        <li>Confirm your treatment, cost and length of stay</li>
+        <li>Tell you whether FRRO registration applies to your passport</li>
+      </ul>
+    </div>
   </div>
-</div>
-
-<p class="fine">We are happy to deal with your agent directly, and equally happy to deal with you. We do not pay commissions that change what you are quoted &mdash; the price you see in our <a href="price-calculator.html">calculator</a> is the price we quote, whoever contacts us.</p>
-
-<h2 class="s">Can you apply online?</h2>
-<p class="sub">Citizens of 174 countries can apply for the Indian e&#8209;Visa entirely online. Type yours to check.</p>
-<div class="cc">
-  <input id="cq" type="search" placeholder="Start typing your country…" autocomplete="off" aria-label="Your country">
-  <div class="ccr idk" id="ccr">We will confirm your route either way when you enquire.</div>
-  <details class="all">
-    <summary>See all 174 countries</summary>
-    <ul class="clist" id="clist"></ul>
-  </details>
-</div>
-<p class="fine">Not on the list does not mean you cannot come &mdash; it means you apply for a Medical Visa at an Indian embassy or consulate instead of online, using the same invitation letter from us. Holders of Pakistani passports, and people of Pakistani origin, apply through an Indian mission rather than the e&#8209;Visa route. The official list is published by the Government of India at <a href="https://indianvisaonline.gov.in/evisa/tvoa.html" rel="noopener nofollow" target="_blank">indianvisaonline.gov.in</a> and can change.</p>
-
-<h2 class="s">Already in India?</h2>
-<p class="sub">Plenty of our patients find us while they are here on holiday. What you can do next depends on whether you want surgery or not &mdash; and the honest answer is not the same for both.</p>
-<div class="two">
-  <div class="card ok">
-    <div class="lab">No visa change needed</div>
-    <h3>Come in this week</h3>
-    <ul>
-      <li>Consultation with a surgeon</li>
-      <li>Skin treatments, peels and facials</li>
-      <li>Injectables and fillers</li>
-      <li>Lasers and skin resurfacing</li>
-      <li>PRP and other hair therapies</li>
-    </ul>
-    <p>These are outpatient treatments with no hospital stay, so a tourist visa is no obstacle. Walk in, get it done, carry on with your trip.</p>
-  </div>
-  <div class="card no">
-    <div class="lab">Needs a second trip</div>
-    <h3>Surgery, almost always</h3>
-    <ul>
-      <li>A tourist visa does not cover planned surgery</li>
-      <li>The e&#8209;Tourist Visa cannot be converted at all</li>
-      <li>Switching to a Medical Visa inside India is meant for people who fall ill here, not for elective surgery</li>
-    </ul>
-    <p>So we plan it properly: you consult us now, we issue your invitation letter, and you come back on a medical visa for the operation. Your consultation and photographs carry over &mdash; you do not start again.</p>
-  </div>
-</div>
-<p class="fine">If you genuinely fall ill while in India, the rules are different: minor problems needing only an outpatient consultation need no change of visa at all, and for a sudden illness the FRRO can issue a Medical Permit without touching your existing visa. Conversion to a Medical Visa is only required where treatment runs beyond 180 days or past the stay allowed on your visa. Those decisions sit with the FRRO, not with us.</p>
-
-<h2 class="s">After you land</h2>
-<div class="key" style="border-left-color:var(--gold)">
-  <h3>FRRO registration &mdash; probably not your problem</h3>
-  <p>Registration with the Foreigners Regional Registration Office within 14 days of arrival applies to Medical and Medical Attendant Visas <b>valid for more than 180 days</b>. The e&#8209;Medical Visa is normally 60 days, so most of our patients never deal with it.</p>
-  <p>Some nationalities have shorter deadlines or extra requirements. Tell us which passport you hold and we will tell you whether it applies to your trip before you book anything.</p>
-</div>
+  <p class="fine">Our quote is the same whoever contacts us.</p>
+</section>
 
 <div class="cta">
-  <div><h3>Shall we start your letter?</h3><p>Tell us the treatment and your nationality. We will come back with your plan, your cost and your visa route.</p></div>
+  <div><h3>Shall we start your letter?</h3><p>Tell us your treatment and nationality.</p></div>
   <a class="btn o" href="enquiry.html?topic=visa">Send an enquiry</a>
 </div>
 
-<p class="fine">Visa rules are set by the Government of India and change from time to time. What applies to you depends on your nationality and your treatment plan. We prepare and issue your invitation letter; the visa itself is granted by the Indian mission or the e&#8209;Visa system, not by us, and nothing on this page is a guarantee that a visa will be issued.</p>
-
+<p class="fine">FRRO registration within 14 days of arrival applies to medical visas valid for more than 180 days; the e&#8209;Medical Visa is normally 60 days, so most patients never deal with it. Visa rules are set by the Government of India and change from time to time. We issue your invitation letter; the visa itself is granted by the Indian mission or the e&#8209;Visa system, not by us. Screenshots are of the official Government of India e&#8209;Visa site.</p>
 </div>
 
 <script>
@@ -364,11 +296,11 @@ var ALIAS={"uk":"United Kingdom","great britain":"United Kingdom","britain":"Uni
       return;
     }
     if(/pakistan/.test(n)){
-      set('no','Pakistani passport holders apply for a Medical Visa at an Indian mission rather than online. Talk to us and we will tell you what we can issue.');
+      set('no','Pakistani passport holders travel on a Medical Visa from an Indian mission rather than the online route. Talk to us and we will tell you where you stand.');
       return;
     }
     if(n.length<3){ set('idk','Keep typing…'); return; }
-    set('no','We could not match that to the online list. You may still travel on a Medical Visa issued by an Indian embassy or consulate, using the same letter from us &mdash; <a href="enquiry.html" style="color:inherit;text-decoration:underline">ask us and we will check</a>.');
+    set('no','<b>'+raw.replace(/[<>&"]/g,'')+'</b> &mdash; you travel on a Medical Visa from the Indian embassy or consulate, using the same letter from us. We will walk you through it.');
   }
   inp.addEventListener('input',check);
   inp.addEventListener('change',check);

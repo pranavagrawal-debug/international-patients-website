@@ -91,7 +91,10 @@ if(CURS.indexOf(CUR)<0)CUR='USD';
 function money(n,code){code=code||CUR;var v=n*(RATES[code]||1);try{return new Intl.NumberFormat('en-US',{style:'currency',currency:code,currencyDisplay:code==='USD'?'symbol':'code',maximumFractionDigits:0}).format(Math.round(v)).replace(/\u00a0/g,' ')}catch(e){return code+' '+Math.round(v).toLocaleString('en-US')}}
 function curBox(){return '<div class="curbox"><label for="cur">Show prices in</label><select id="cur">'+CURS.map(function(c){return '<option'+(c===CUR?' selected':'')+'>'+c+'</option>'}).join('')+'</select><small>'+esc(RATE_NOTE)+'</small></div>'}
 fetch('/api/rates').then(function(r){return r.json()}).then(function(j){if(j&&j.ok&&j.rates){Object.keys(j.rates).forEach(function(k){RATES[k]=j.rates[k]});RATES.USD=1;RATE_NOTE='Live rates, '+(j.date||'today')+'. Indicative only; your quote is confirmed in INR or USD.';if(S.step===0)side();else rerender()}}).catch(function(){});
-function rng(a,b){return a===b?money(a):money(a)+' – '+money(b)}
+function avg(a,b){return Math.round(((+a||0)+(+b||0))/2)}
+/* The calculator shows ONE price. Prices may be stored as a min and a max;
+   what the patient sees is the average of the two. */
+function rng(a,b){return money(avg(a,b))}
 function calc(){
   var p=ITEM[S.proc];if(!p)return null;
   var mn=p.a,mx=p.b,days=p.d,n=0;
@@ -139,7 +142,7 @@ function(){ // 1 operation
   h+='<div class="chips">'+C.areas.filter(function(x){return x.groups.length}).map(function(x){return '<span class="chip'+(x.id===S.area?' on':'')+'" data-a="area" data-v="'+x.id+'">'+esc(x.name)+'</span>'}).join('')+'</div>';
   if(!a.groups.length)h+='<div class="note"><b>Online estimate coming soon for '+esc(a.name)+'.</b> Please send us an enquiry and our team will share a personal quote.<br><br><a class="btn f" href="enquiry.html">Send an enquiry</a></div>';
   a.groups.forEach(function(g){var ps=g.items.filter(function(i){return i.t==='P'});if(!ps.length)return;
-    h+='<h3 class="g">'+esc(g.n)+'</h3><div class="grid">'+ps.map(function(i){return opt(S.proc===i.i,'proc','data-v="'+i.i+'"',esc(i.n),(i.a===i.b?money(i.a):'from '+money(i.a))+(i.d?' · '+i.d+'-day stay':' · no stay needed'))}).join('')+'</div>'});
+    h+='<h3 class="g">'+esc(g.n)+'</h3><div class="grid">'+ps.map(function(i){return opt(S.proc===i.i,'proc','data-v="'+i.i+'"',esc(i.n),money(avg(i.a,i.b))+(i.d?' · '+i.d+'-day stay':' · no stay needed'))}).join('')+'</div>'});
   return h+foot(!!S.proc)},
 function(){ // 2 options
   var p=ITEM[S.proc],g=GRP[S.proc],h=head('Options & add-ons','Customise <b>'+esc(p.n)+'</b>. Everything here is optional.'),any=false;
@@ -236,7 +239,7 @@ function side(){
   var c=calc(),p=c&&c.p,ts=C.trips.filter(function(t){return S.trips[t.id]}).map(function(t){return t.n}).join(', ');
   var d=D.filter(function(x){return x.slug===S.doc})[0];
   var rows=[['Operation',p?esc(p.n):'–'],['Add-ons',c?c.n||'–':'–'],['Complexity',S.step>3||S.rev?(S.rev?'Revision':'Primary'):'–'],['Suitability',bmi()||flagged()?(flagged()?'Needs review':'Looks suitable'):'–'],['Surgeon',S.doc==='help'?'We will match you':d?esc(d.name):'–'],['Room',C.rooms[S.room].n],['Occupancy',C.occ[S.occ].n],['Nights',c?c.nights+(S.extra?'':' (auto)'):'–'],['Translator',S.tr?esc(S.lang||'Yes'):'No'],['Car',{none:'No',airport:'Airport only',stay:'Airport, hotel, clinic',full:'Whole stay'}[S.car]],['Explore',ts?esc(ts):'–']];
-  $('#side').innerHTML='<h4>Estimated price</h4>'+curBox()+'<div class="price">'+(c?rng(c.tmn,c.tmx):'–')+'</div><small>Indicative range, updates as you choose</small><div style="margin-top:12px">'+rows.map(function(r){return '<div class="r"><span>'+r[0]+'</span><span>'+r[1]+'</span></div>'}).join('')+'</div><p style="font-size:12px;color:#bbb;margin:14px 0 0">Estimate only. Your exact, all-inclusive quote is confirmed after a free assessment.</p>';
+  $('#side').innerHTML='<h4>Estimated price</h4>'+curBox()+'<div class="price">'+(c?rng(c.tmn,c.tmx):'–')+'</div><small>Indicative price, updates as you choose</small><div style="margin-top:12px">'+rows.map(function(r){return '<div class="r"><span>'+r[0]+'</span><span>'+r[1]+'</span></div>'}).join('')+'</div><p style="font-size:12px;color:#bbb;margin:14px 0 0">Estimate only. Your exact, all-inclusive quote is confirmed after a free assessment.</p>';
 }
 function suit(){var el=$('#suit');if(!el)return;if(!bmi()&&!flagged()){el.innerHTML='';return}
   el.innerHTML=flagged()?'<div class="note warn"><b>Needs a closer look.</b> Something here may affect your price, timing or safety. Your surgeon will review it with you before confirming anything.</div>':'<div class="note"><b>Looks suitable.</b> Nothing here should change your price, but your surgeon always confirms suitability before surgery.</div>'}

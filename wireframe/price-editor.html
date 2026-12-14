@@ -80,6 +80,16 @@ td.type{width:98px}
 .foot .st{font-size:14px;color:var(--muted)}
 .foot .st b{color:var(--ink)}
 .foot .sp{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.pubwrap{position:fixed;inset:0;z-index:70;background:rgba(40,30,12,.45);display:flex;align-items:center;justify-content:center;padding:20px}
+.pubwrap[hidden]{display:none}
+.pubbox{background:#fff;border-radius:18px;padding:28px 30px;max-width:460px;width:100%;box-shadow:0 20px 60px rgba(60,40,10,.3)}
+.pubbox h3{font:400 26px var(--serif);margin:0 0 8px}
+.pubbox p{margin:0 0 16px;font-size:14.5px;color:var(--muted)}
+.pubbox input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:9px;font:inherit}
+.pubrow{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.pubnote{margin:14px 0 0;font-size:13.5px;min-height:18px}
+.pubnote.ok{color:var(--ok)}.pubnote.bad{color:var(--warn)}
+.bar[hidden],.bulk[hidden],.foot[hidden]{display:none}
 .toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,14px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.22s;z-index:60}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .err{background:#fdeee7;border:1px solid #f0cdb8;color:var(--warn);padding:14px 16px;border-radius:10px;margin:20px 0}
@@ -103,15 +113,13 @@ td.type{width:98px}
 <div class="wrap">
 
 <details class="how">
-  <summary>How to put your prices live (about 2 minutes, no coding)</summary>
+  <summary>How this works</summary>
   <ol>
-    <li>Type your prices in the table below. Your work is kept in this browser automatically, so you can close the tab and come back.</li>
-    <li>When you are done, press <b>Copy file contents</b> at the bottom.</li>
-    <li>Open the data file on GitHub: <code>public/assets/calculator-data.js</code> &rarr; click the <b>pencil</b> icon to edit.</li>
-    <li>Select everything in the box (<code>Ctrl&nbsp;+&nbsp;A</code>) and paste over it (<code>Ctrl&nbsp;+&nbsp;V</code>).</li>
-    <li>Scroll down, press <b>Commit changes</b>. Vercel redeploys on its own &mdash; the live prices update in about a minute.</li>
+    <li>Type your prices below. Your work is kept in this browser, so you can close the tab and come back.</li>
+    <li>Press <b>Publish to the live site</b> and enter the password.</li>
+    <li>That is it &mdash; the website updates by itself in about a minute. No GitHub, no files.</li>
   </ol>
-  <p class="sm" style="margin:10px 0 0">Prefer files? <b>Download calculator-data.js</b> saves the same thing, and you can drag it into GitHub instead.</p>
+  <p class="sm" style="margin:10px 0 0"><b>Min and max:</b> the calculator shows patients a single price, the average of the two. Put the same number in both for a flat price. <b>Copy file</b> and <b>Download</b> are there as a backup if publishing is ever unavailable.</p>
 </details>
 
 <div id="boot"></div>
@@ -152,9 +160,23 @@ td.type{width:98px}
     <label class="chip" title="The calculator shows a 'sample prices' notice until you turn this off"><input type="checkbox" id="sampleFlag"> Prices are still samples</label>
     <span class="sp">
       <button class="btn ghost" id="reset">Discard my edits</button>
-      <button class="btn ghost" id="dl">Download calculator-data.js</button>
-      <button class="btn" id="copy">Copy file contents</button>
+      <button class="btn ghost" id="copy">Copy file</button>
+      <button class="btn ghost" id="dl">Download</button>
+      <button class="btn" id="pub">Publish to the live site</button>
     </span>
+  </div>
+</div>
+
+<div class="pubwrap" id="pubwrap" hidden>
+  <div class="pubbox">
+    <h3>Publish your prices</h3>
+    <p id="pubmsg">This replaces the prices on the live website. It takes about a minute to appear.</p>
+    <input type="password" id="pubpw" placeholder="Price editor password" autocomplete="current-password">
+    <div class="pubrow">
+      <button class="btn ghost" id="pubcancel">Cancel</button>
+      <button class="btn" id="pubgo">Publish</button>
+    </div>
+    <p class="pubnote" id="pubnote"></p>
   </div>
 </div>
 
@@ -424,6 +446,54 @@ document.getElementById('dl').addEventListener('click',function(){
   document.body.appendChild(a); a.click();
   setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },400);
   toast('Saved. Upload it to public/assets/ on GitHub.');
+});
+
+/* ---------- publish straight to the live site ---------- */
+var pubwrap=document.getElementById('pubwrap'), pubnote=document.getElementById('pubnote'),
+    pubpw=document.getElementById('pubpw'), pubgo=document.getElementById('pubgo'),
+    pubmsg=document.getElementById('pubmsg');
+
+function note(cls,msg){ pubnote.className='pubnote '+cls; pubnote.textContent=msg; }
+
+document.getElementById('pub').addEventListener('click',function(){
+  pubwrap.hidden=false; note('',''); pubpw.focus();
+  fetch('/api/prices').then(function(r){return r.json()}).then(function(d){
+    if(d&&d.ready===false){
+      pubmsg.textContent='Publishing is not switched on yet. Ask whoever set up the site to add the two settings in Vercel — until then, use Copy file.';
+      pubgo.disabled=true;
+    }
+  }).catch(function(){});
+});
+document.getElementById('pubcancel').addEventListener('click',function(){ pubwrap.hidden=true; });
+pubwrap.addEventListener('click',function(e){ if(e.target===pubwrap) pubwrap.hidden=true; });
+pubpw.addEventListener('keydown',function(e){ if(e.key==='Enter') pubgo.click(); });
+
+pubgo.addEventListener('click',function(){
+  var pw=pubpw.value;
+  if(!pw){ note('bad','Enter the password.'); return; }
+  pubgo.disabled=true; note('','Publishing…');
+  fetch('/api/prices',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({password:pw,content:buildFile()})
+  }).then(function(r){ return r.json().then(function(d){ return {s:r.status,d:d}; }); })
+   .then(function(res){
+     pubgo.disabled=false;
+     if(res.d&&res.d.ok){
+       note('ok','Published. The live site updates in about a minute.');
+       /* the live file now matches what is on screen, so nothing is pending */
+       priced.forEach(function(r){ orig[r.o.i]={a:r.o.a,b:r.o.b,d:r.o.d,v:visible(r.o.i)}; });
+       origSample=!!CALC.sample;
+       try{ localStorage.removeItem(STORE); }catch(e){}
+       render();
+       setTimeout(function(){ pubwrap.hidden=true; },1800);
+     }else{
+       note('bad',(res.d&&res.d.error)||('Could not publish (HTTP '+res.s+').'));
+     }
+   }).catch(function(){
+     pubgo.disabled=false;
+     note('bad','Could not reach the site. Check your connection and try again.');
+   });
 });
 
 document.getElementById('reset').addEventListener('click',function(){

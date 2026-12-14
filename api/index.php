@@ -24,6 +24,12 @@ if ($path === '/api/enquiry') {
     exit;
 }
 
+// Price editor: publish calculator prices straight to the live site.
+if ($path === '/api/prices') {
+    require __DIR__ . '/../includes/prices-endpoint.php';
+    exit;
+}
+
 
 // For now the wireframe is the public site. Set SHOW_WIREFRAME=0 in Vercel env vars to show the real PHP pages again.
 if (getenv('SHOW_WIREFRAME') !== '0') {

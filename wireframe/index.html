@@ -270,7 +270,6 @@ nav{font-family:var(--sans)!important}
 /* Hero: wide layout + "I'd love to refine my..." bar that jumps to Our services */
 .hero{padding-bottom:72px;padding-top:72px;min-height:0}
 @media(min-width:1101px){.hero-copy{max-width:none;gap:18px}.hero h1{max-width:1080px}.hero .lead{max-width:820px}}
-.hero .vzPill{margin-left:6px}
 .hrow{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 28px;flex-wrap:wrap;margin-top:6px}
 .hrow .hstats{margin-top:0}
 .tq{display:inline-flex;align-items:center;gap:6px;padding:6px 6px 6px 8px;border-radius:999px;background:#fffaf2;
@@ -291,8 +290,25 @@ nav{font-family:var(--sans)!important}
 @media(max-width:800px){.hero{padding-bottom:150px}.hrow{display:block}.hrow .tq{margin-top:20px}
   .tq{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-radius:20px;white-space:normal}
   .tq-say{font-size:19px;margin:0 4px}.tq-opts{width:100%;flex-wrap:wrap}.tq-opts a{flex:1;justify-content:center;padding:9px 8px;background:#f1e8d9}}
-/* Seasonal: subtle snowfall over the hero (Dec 1 - Jan 6 only) */
-.hero-snow{position:absolute;inset:0;z-index:1;pointer-events:none}
+/* Seasonal: snowfall over the hero (Dec 1 - Jan 6 only) */
+.hero-snow{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;pointer-events:none}
+/* Seasonal (html.xmas, set by the snow script Dec 1 - Jan 6): Santa cap, snow caps, lights, drift */
+.xm-lights,.xm-drift{display:none}
+.xmas .xm-lights{display:block;position:absolute;z-index:3;left:0;right:0;top:0;height:26px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 20'%3E%3Cpath d='M0 3Q23 17 46 3' fill='none' stroke='rgba(255,255,255,.45)' stroke-width='1.2'/%3E%3C/svg%3E") 0 0/46px 20px repeat-x}
+.xmas .xm-lights i{position:absolute;width:8px;height:12px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--c);
+  box-shadow:0 0 10px 2px var(--c);animation:xmTw 1.8s ease-in-out infinite alternate}
+@keyframes xmTw{from{opacity:.35;box-shadow:0 0 2px 0 var(--c)}to{opacity:1}}
+.xmas .xm-drift{display:block;position:absolute;z-index:2;left:0;right:0;bottom:-1px;height:26px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 30' preserveAspectRatio='none'%3E%3Cpath d='M0 30V16Q15 6 32 12T64 10T98 14T132 8T166 13T200 12V30Z' fill='%23ffffff'/%3E%3C/svg%3E") 0 100%/100% 100% no-repeat;filter:drop-shadow(0 -3px 6px rgba(255,255,255,.35))}
+.xmas .brand{position:relative}
+.xmas .brand::before{content:"";position:absolute;z-index:2;width:30px;height:24px;left:-6px;top:3px;transform:rotate(-24deg);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 52'%3E%3Cpath d='M8 40C10 22 22 6 40 6c10 0 17 6 19 16-6-4-12-4-15 2l-6 16z' fill='%23d62b2b'/%3E%3Cpath d='M40 6c10 0 17 6 19 16-4-2-8-3-11-1C46 13 44 8 40 6z' fill='%23a81d1d'/%3E%3Crect x='3' y='36' width='42' height='12' rx='6' fill='%23fff'/%3E%3Ccircle cx='58' cy='26' r='6' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.xmas .btn.f,.xmas .tq{position:relative;overflow:visible}
+.xmas .btn.f::before,.xmas .tq::before{content:"";position:absolute;left:10px;right:10px;top:-7px;height:13px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 16' preserveAspectRatio='none'%3E%3Cpath d='M0 10Q1 2 9 3Q17 0 26 3Q35 0 45 2Q55-1 64 2Q74 0 82 2Q92 0 97 4Q100 6 100 10Q97 11 94 10Q92 16 88 11Q79 12 70 11Q67 16 63 11Q50 12 39 11Q36 15 32 11Q20 12 11 11Q8 15 5 11Q1 12 0 10Z' fill='white'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+.xmas .tq::before{left:28px;right:28px;top:-8px}
+@media(prefers-reduced-motion:reduce){.xmas .xm-lights i{animation:none}}
 </style>
 <div style="width:100%;max-width:1280px;margin:0 auto;background:#fff">
 <div style="display:flex;align-items:center;justify-content:space-between;padding:0 64px;height:72px;border-bottom:1px solid #888">
@@ -304,25 +320,29 @@ nav{font-family:var(--sans)!important}
 <div class="hero">
 <div class="hero-slides" id="heroSlides"></div><div class="hero-shade"></div>
 <canvas class="hero-snow" id="heroSnow" aria-hidden="true"></canvas>
+<div class="xm-lights" id="xmLights" aria-hidden="true"></div><div class="xm-drift" aria-hidden="true"></div>
 <script>
-(function(){var d=new Date(),m=d.getMonth(),day=d.getDate();if(!((m===11)||(m===0&&day<=6)))return;
+(function(){var d=new Date(),m=d.getMonth(),day=d.getDate();if(!((m===11)||(m===0&&day<=6)))return;document.documentElement.classList.add('xmas');
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var c=document.getElementById('heroSnow');if(!c)return;var x=c.getContext('2d'),W,H,F=[],dpr=Math.min(window.devicePixelRatio||1,2),on=true;
 function size(){W=c.offsetWidth;H=c.offsetHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
-function flake(y0){return{x:Math.random()*W,y:y0==null?Math.random()*H:y0,r:Math.random()*1.8+.6,v:Math.random()*.5+.25,s:Math.random()*Math.PI*2,a:Math.random()*.45+.25}}
-size();var n=Math.round(Math.min(90,W/18));for(var i=0;i<n;i++)F.push(flake());
+function flake(y0){return{x:Math.random()*W,y:y0==null?Math.random()*H:y0,r:Math.random()*2.6+.8,v:Math.random()*.7+.35,s:Math.random()*Math.PI*2,a:Math.random()*.4+.5}}
+function seed(){size();F=[];var n=Math.round(Math.min(220,W/7));for(var i=0;i<n;i++)F.push(flake())}seed();window.addEventListener('load',seed);
 function tick(){if(on){x.clearRect(0,0,W,H);for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.v;f.s+=.01;f.x+=Math.sin(f.s)*.3;if(f.y>H+4){F[i]=flake(-4);continue}
 x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fillStyle='rgba(255,255,255,'+f.a+')';x.fill()}}requestAnimationFrame(tick)}
-window.addEventListener('resize',size);
+window.addEventListener('resize',seed);
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){on=e[0].isIntersecting}).observe(c);
-requestAnimationFrame(tick)})();
+requestAnimationFrame(tick);
+function lights(){var L=document.getElementById('xmLights');if(!L)return;var cols=['#ff4d4d','#ffd34d','#4dd2ff','#5dff8a','#ff7ae0'],h='',k=Math.ceil(L.offsetWidth/46)+1;for(var j=0;j<k;j++)h+='<i style="left:'+(j*46+19)+'px;--c:'+cols[j%5]+';animation-delay:'+(j%4*.45)+'s;top:9px"></i>';L.innerHTML=h}
+lights();window.addEventListener('load',lights);window.addEventListener('resize',lights);})();
 </script>
 <button class="hs-arrow hs-prev" id="hsPrev" aria-label="Previous photo">&#8592;</button><button class="hs-arrow hs-next" id="hsNext" aria-label="Next photo">&#8594;</button><div class="hs-dots" id="hsDots"></div>
 <div class="hero-copy">
 <div class="eyebrow"><span>International patient services</span><span>· India, Delhi &amp; Gurgaon</span></div>
 <h1><span>Cosmetic surgery in India.</span> <em>Expert care, every step of the way.</em></h1>
 <div class="lead">Senior MCh surgeons, hospital-grade operating theatres and a quick turnaround, with warm, attentive care throughout. One team looks after you from first enquiry and visa, through your stay and surgery, to recovery back home.</div>
-<div style="display:flex;gap:22px;align-items:center;margin-top:6px;flex-wrap:wrap"><a href="enquiry.html" class="btn f">Request a private consultation</a><a href="#journey" class="hlink">See your journey →</a><a class="vzPill" href="visa.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4.5 5.8v5.4c0 4.6 3.1 8.4 7.5 10.3 4.4-1.9 7.5-5.7 7.5-10.3V5.8z"/><path d="m8.8 12.1 2.2 2.2 4.2-4.6"/></svg><b>FRRO-registered with the Government of India to issue medical visa letters</b><i>How it works &rarr;</i></a></div>
+<div style="display:flex;gap:22px;align-items:center;margin-top:6px;flex-wrap:wrap"><a href="enquiry.html" class="btn f">Request a private consultation</a><a href="#journey" class="hlink">See your journey →</a></div>
+<a class="vzPill" href="visa.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4.5 5.8v5.4c0 4.6 3.1 8.4 7.5 10.3 4.4-1.9 7.5-5.7 7.5-10.3V5.8z"/><path d="m8.8 12.1 2.2 2.2 4.2-4.6"/></svg><b>FRRO-registered with the Government of India to issue medical visa letters</b><i>How it works &rarr;</i></a>
 <div class="hrow">
 <div class="hstats"><div class="hst"><b>10,000+</b><span>Happy clients across India and worldwide</span></div><div class="hst"><b>25+</b><span>Years of surgical expertise in our team</span></div><div class="hst"><b><span style="color:#f5b301;font-size:22px;letter-spacing:2px">★★★★★</span> 4.8</b><span>Rated on Google by our patients</span></div></div>
 <nav class="tq" aria-label="I’d love to refine my">

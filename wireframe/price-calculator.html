@@ -71,7 +71,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:10px 0;borde
 <script>
 (function(){
 var C=window.CALC,D=window.DOCTORS||[],Q=new URLSearchParams(location.search);
-var STEPS=['Your details','Operation','Options','About you','Surgeon','Stay & services','Explore India','Date & estimate'];
+var STEPS=['Your details','Procedure','Options','About you','Surgeon','Stay & services','Explore India','Date & estimate'];
 (function(){var x=C.extra;if(!x)return;x.areas.forEach(function(a){if(!C.areas.some(function(o){return o.id===a.id}))C.areas.push({id:a.id,name:a.name,groups:[]})});
  x.items.forEach(function(it){var ar=C.areas.filter(function(o){return o.id===it.area})[0];if(!ar)return;var g=ar.groups.filter(function(o){return o.n===it.g})[0];if(!g){g={n:it.g,items:[]};ar.groups.push(g)}g.items.push({i:it.i,t:it.t,n:it.n,d:it.d,a:it.a,b:it.b})})})();
 var ITEM={},GRP={},AREA={},Y={};(C.yellow||[]).forEach(function(i){Y[i]=1});
@@ -138,7 +138,7 @@ function(){ // 0 details
   return h+foot(validDet())},
 function(){ // 1 operation
   var a=AREA[S.area];
-  var h=head('Your operation','Pick the area, then the procedure you are considering. The length of your stay is set from it.');
+  var h=head('Your procedure','Pick the area, then the procedure you are considering. The length of your stay is set from it.');
   h+='<div class="chips">'+C.areas.filter(function(x){return x.groups.length}).map(function(x){return '<span class="chip'+(x.id===S.area?' on':'')+'" data-a="area" data-v="'+x.id+'">'+esc(x.name)+'</span>'}).join('')+'</div>';
   if(!a.groups.length)h+='<div class="note"><b>Online estimate coming soon for '+esc(a.name)+'.</b> Please send us an enquiry and our team will share a personal quote.<br><br><a class="btn f" href="enquiry.html">Send an enquiry</a></div>';
   a.groups.forEach(function(g){var ps=g.items.filter(function(i){return i.t==='P'});if(!ps.length)return;
@@ -148,7 +148,7 @@ function(){ // 2 options
   var p=ITEM[S.proc],g=GRP[S.proc],h=head('Options & add-ons','Customise <b>'+esc(p.n)+'</b>. Everything here is optional.'),any=false;
   g.items.forEach(function(i){if(i.t==='C'){any=true;h+='<h3 class="g">'+esc(i.n)+'</h3><div class="chips"><span class="chip none'+(S.ch[i.i]==null?' on':'')+'" data-a="chnone" data-g="'+i.i+'">None / not sure</span>'+i.o.map(function(o){return '<span class="chip'+(S.ch[i.i]===o?' on':'')+'" data-a="ch" data-g="'+i.i+'" data-v="'+esc(o)+'">'+esc(o.charAt(0).toUpperCase()+o.slice(1))+'</span>'}).join('')+'</div>'}});
   var ad=g.items.filter(function(i){return i.t==='A'||i.t==='N'});
-  if(ad.length){any=true;h+='<h3 class="g">Add-ons</h3><div class="grid">'+opt(!ad.some(function(i){return S.add[i.i]}),'addnone','data-v="0"','None','No add-ons, just the operation').replace('class="opt','class="opt none')+ad.map(function(i){return opt(S.add[i.i],'add','data-v="'+i.i+'"',esc(i.n),i.t==='A'?'+ '+rng(i.a,i.b)+(i.d>p.d?' · longer stay':''):'No extra charge · discussed with your surgeon')}).join('')+'</div>'}
+  if(ad.length){any=true;h+='<h3 class="g">Add-ons</h3><div class="grid">'+opt(!ad.some(function(i){return S.add[i.i]}),'addnone','data-v="0"','None','No add-ons, just the procedure').replace('class="opt','class="opt none')+ad.map(function(i){return opt(S.add[i.i],'add','data-v="'+i.i+'"',esc(i.n),i.t==='A'?'+ '+rng(i.a,i.b)+(i.d>p.d?' · longer stay':''):'No extra charge · discussed with your surgeon')}).join('')+'</div>'}
   if(!any)h+='<div class="note">No extra options for this procedure. Continue to the next step.</div>';
   return h+foot()},
 function(){ // 3 about you
@@ -177,7 +177,7 @@ function(){ // 4 surgeon
      +((d.langs&&d.langs.length)?'<small style="margin-top:6px">Speaks '+esc(d.langs.join(', '))+'</small>':'')+'</div>'}).join('')+'</div>';
   return h+foot()},
 function(){ // 5 stay
-  var c=calc(),h=head('Stay & services','Hotel room, language support and extra nights. Nights are set from your operation.');
+  var c=calc(),h=head('Stay & services','Hotel room, language support and extra nights. Nights are set from your procedure.');
   h+='<h3 class="g">Room type</h3><div class="grid">'+Object.keys(C.rooms).map(function(k){return opt(S.room===k,'room','data-v="'+k+'"',C.rooms[k].n,'from '+money(C.rooms[k].rate)+'/night')}).join('')+'</div>';
   h+='<h3 class="g">Occupancy</h3><div class="chips">'+Object.keys(C.occ).map(function(k){var off=k==='triple'&&S.room!=='suite';return '<span class="chip'+(S.occ===k?' on':'')+'" data-a="occ" data-v="'+k+'"'+(off?' style="opacity:.4;pointer-events:none"':'')+'>'+C.occ[k].n+'</span>'}).join('')+'</div>';
   h+='<div class="note">Recommended stay: <b>'+c.days+' night'+(c.days===1?'':'s')+'</b>, set automatically for safe recovery. Extra nights: <span class="chip" data-a="ex" data-v="-1">−</span> <b>'+S.extra+'</b> <span class="chip" data-a="ex" data-v="1">+</span></div>';
@@ -203,7 +203,7 @@ function(){ // 6 explore
 function(){ // 7 date & estimate
   var c=calc(),h=head('Your date & estimate','Choose a preferred surgery date and see your estimate.');
   h+='<div class="row" style="max-width:520px"><div><label class="l">Preferred surgery date</label><input id="date" type="date" value="'+esc(S.date)+'"></div><div style="display:flex;align-items:flex-end"><label style="font-size:13px"><input id="flex" type="checkbox" style="width:auto;margin-right:6px"'+(S.flex?' checked':'')+'>My dates are flexible</label></div></div>';
-  h+='<h3 class="g">Your estimate breakdown</h3><table><tr><td>Operation'+(S.rev?' (revision)':'')+' and add-ons</td><td>'+rng(c.mn,c.mx)+'</td></tr><tr><td>Hotel · '+C.rooms[S.room].n+', '+C.occ[S.occ].n.toLowerCase()+', '+c.nights+' nights</td><td>'+money(c.hotel)+'</td></tr>'+(S.tr?'<tr><td>Translator ('+esc(S.lang||'language to confirm')+')</td><td>'+money(c.tr)+'</td></tr>':'')+(c.trip?'<tr><td>Explore India</td><td>'+money(c.trip)+'</td></tr>':'')+'<tr class="tot"><td>Estimated total</td><td>'+rng(c.tmn,c.tmx)+'</td></tr></table>';
+  h+='<h3 class="g">Your estimate breakdown</h3><table><tr><td>Procedure'+(S.rev?' (revision)':'')+' and add-ons</td><td>'+rng(c.mn,c.mx)+'</td></tr><tr><td>Hotel · '+C.rooms[S.room].n+', '+C.occ[S.occ].n.toLowerCase()+', '+c.nights+' nights</td><td>'+money(c.hotel)+'</td></tr>'+(S.tr?'<tr><td>Translator ('+esc(S.lang||'language to confirm')+')</td><td>'+money(c.tr)+'</td></tr>':'')+(c.trip?'<tr><td>Explore India</td><td>'+money(c.trip)+'</td></tr>':'')+'<tr class="tot"><td>Estimated total</td><td>'+rng(c.tmn,c.tmx)+'</td></tr></table>';
   h+='<div class="note">Estimate only. Your exact quote is confirmed after a free assessment.</div>';
   if(S.sent)return h+'<div class="note"><b>Thank you.</b> Your request is ready in WhatsApp. If it did not open, message us on +'+C.wa+'.</div>'+foot();
   h+='<div style="margin-top:18px"><button class="btn f" data-a="send">Send my estimate on WhatsApp</button></div><p style="font-size:12px;color:#888;margin:10px 0 0">We will use the details you gave at the start ('+esc(S.qname)+', '+esc(S.country)+').</p>';
@@ -238,7 +238,7 @@ function loadPh(t){var X=(window.PLACEX||{})[t.id];if(!X||PH[t.id]!==undefined)r
 function side(){
   var c=calc(),p=c&&c.p,ts=C.trips.filter(function(t){return S.trips[t.id]}).map(function(t){return t.n}).join(', ');
   var d=D.filter(function(x){return x.slug===S.doc})[0];
-  var rows=[['Operation',p?esc(p.n):'–'],['Add-ons',c?c.n||'–':'–'],['Complexity',S.step>3||S.rev?(S.rev?'Revision':'Primary'):'–'],['Suitability',bmi()||flagged()?(flagged()?'Needs review':'Looks suitable'):'–'],['Surgeon',S.doc==='help'?'We will match you':d?esc(d.name):'–'],['Room',C.rooms[S.room].n],['Occupancy',C.occ[S.occ].n],['Nights',c?c.nights+(S.extra?'':' (auto)'):'–'],['Translator',S.tr?esc(S.lang||'Yes'):'No'],['Car',{none:'No',airport:'Airport only',stay:'Airport, hotel, clinic',full:'Whole stay'}[S.car]],['Explore',ts?esc(ts):'–']];
+  var rows=[['Procedure',p?esc(p.n):'–'],['Add-ons',c?c.n||'–':'–'],['Complexity',S.step>3||S.rev?(S.rev?'Revision':'Primary'):'–'],['Suitability',bmi()||flagged()?(flagged()?'Needs review':'Looks suitable'):'–'],['Surgeon',S.doc==='help'?'We will match you':d?esc(d.name):'–'],['Room',C.rooms[S.room].n],['Occupancy',C.occ[S.occ].n],['Nights',c?c.nights+(S.extra?'':' (auto)'):'–'],['Translator',S.tr?esc(S.lang||'Yes'):'No'],['Car',{none:'No',airport:'Airport only',stay:'Airport, hotel, clinic',full:'Whole stay'}[S.car]],['Explore',ts?esc(ts):'–']];
   $('#side').innerHTML='<h4>Estimated price</h4>'+curBox()+'<div class="price">'+(c?rng(c.tmn,c.tmx):'–')+'</div><small>Indicative price, updates as you choose</small><div style="margin-top:12px">'+rows.map(function(r){return '<div class="r"><span>'+r[0]+'</span><span>'+r[1]+'</span></div>'}).join('')+'</div><p style="font-size:12px;color:#bbb;margin:14px 0 0">Estimate only. Your exact, all-inclusive quote is confirmed after a free assessment.</p>';
 }
 function suit(){var el=$('#suit');if(!el)return;if(!bmi()&&!flagged()){el.innerHTML='';return}
@@ -291,7 +291,7 @@ function lead(src,msg){var key=[S.qname,S.qphone,S.qemail,S.country,S.age,S.sex,
 function send(){
   var c=calc(),pr=c.p,d=D.filter(function(x){return x.slug===S.doc})[0];
   var bodyLine=needsBMI()?'Height / weight: '+Math.round(hcm())+' cm / '+Math.round(wkg())+' kg (BMI '+(bmi()?bmi().toFixed(1):'–')+')':'';
-  var m=['Price calculator request – TRUE ARTIS','Name: '+S.qname,'Phone: '+S.qphone,'Email: '+S.qemail,'Country: '+S.country,'Age / gender: '+S.age+' / '+S.sex,bodyLine,'Operation: '+pr.n+(S.rev?' (revision)':''),
+  var m=['Price calculator request – TRUE ARTIS','Name: '+S.qname,'Phone: '+S.qphone,'Email: '+S.qemail,'Country: '+S.country,'Age / gender: '+S.age+' / '+S.sex,bodyLine,'Procedure: '+pr.n+(S.rev?' (revision)':''),
    'Surgeon: '+(S.doc==='help'?'Help me choose':d?d.name:'Not chosen'),'Stay: '+C.rooms[S.room].n+', '+C.occ[S.occ].n+', '+c.nights+' nights','Translator: '+(S.tr?(S.lang||'yes'):'no'),'Car: '+CARS[S.car],
    'Explore India: '+(C.trips.filter(function(t){return S.trips[t.id]}).map(function(t){return t.n}).join(', ')||'none'),'Date: '+(S.date||'not chosen')+(S.flex?' (flexible)':''),'Estimate: '+rng(c.tmn,c.tmx)+(CUR!=='USD'?' (about USD '+Math.round(c.tmn).toLocaleString('en-US')+' – '+Math.round(c.tmx).toLocaleString('en-US')+')':'')].filter(Boolean).join('\n');
   lead('calculator-estimate',m);

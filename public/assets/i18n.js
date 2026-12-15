@@ -181,7 +181,7 @@ html{scroll-padding-top:96px;scroll-behavior:smooth}
 .tag{display:none!important}
 body>div[style*="max-width:1280px"]{max-width:none!important}
 .sec,.hero{padding-left:max(64px,calc((100% - 1280px)/2))!important;padding-right:max(64px,calc((100% - 1280px)/2))!important}
-.hero{padding-left:max(112px,6vw)!important;padding-right:max(168px,calc((100% - 1280px)/2))!important}
+.hero{padding-left:max(112px,6vw)!important;padding-right:max(112px,6vw)!important}
 .hero>div[style*="left:64px"]{left:max(112px,calc((100% - 1280px)/2))!important}
 .ta-enq{position:fixed;left:0;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;z-index:290;background:#aa6d2b;color:#fff!important;font:600 13px Montserrat,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:20px 12px;border-radius:12px 0 0 12px;box-shadow:0 6px 18px rgba(0,0,0,.28);text-decoration:none!important;transition:background .2s,padding .2s}
 .ta-enq:hover{background:#c59d5f;padding-left:16px;padding-right:16px}

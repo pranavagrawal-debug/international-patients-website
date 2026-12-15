@@ -267,18 +267,32 @@ nav{font-family:var(--sans)!important}
 @media(max-width:600px){.wi .wi-pc:has(.wi-collage){aspect-ratio:4/5}.wi .wi-st{grid-template-columns:1fr}}
 .hstats{display:flex;gap:24px;margin-top:14px;flex-wrap:nowrap;align-items:flex-start}.hstats .hst{flex:0 1 auto;min-width:0}.hstats .hst:last-child{flex-shrink:0}
 @media(max-width:600px){.hstats{flex-wrap:wrap}}
-/* Hero quick-start: "I'd love to refine my..." links that jump to Our services */
-.hero{padding-bottom:84px}
-.tq{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;margin:6px 0 0;padding:6px 6px 6px 24px;border-radius:999px;
-  background:rgba(255,250,242,.93);box-shadow:0 12px 30px -14px rgba(0,0,0,.6);font-family:var(--sans);white-space:nowrap}
-.tq-say{font:italic 500 21px/1 'Cormorant Garamond',Georgia,serif;color:#2a241d;margin-right:10px}
-.tq-opts{display:flex;gap:4px}
-.tq-opts a{display:inline-flex;align-items:center;gap:0;padding:10px 16px;border-radius:999px;font:500 13.5px var(--sans);color:#4a4037;text-decoration:none;transition:background .25s,color .25s,gap .25s}
-.tq-opts a::after{content:"\2192";display:inline-block;width:0;overflow:hidden;opacity:0;transition:width .25s,opacity .25s}
-.tq-opts a:hover,.tq-opts a:focus-visible{background:#c6a061;color:#fff;gap:6px;text-decoration:none;outline:none}
-.tq-opts a:hover::after,.tq-opts a:focus-visible::after{width:1em;opacity:1}
-@media(max-width:800px){.hero{padding-bottom:150px}.tq{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:14px 10px 10px;border-radius:20px;white-space:normal}
-  .tq-say{margin:0 0 0 8px;font-size:19px}.tq-opts{flex-wrap:wrap}.tq-opts a{flex:1;justify-content:center;padding:9px 10px;background:#f1e8d9}}
+/* Hero: wide layout + "I'd love to refine my..." bar that jumps to Our services */
+.hero{padding-bottom:72px;padding-top:72px;min-height:0}
+@media(min-width:1101px){.hero-copy{max-width:none;gap:18px}.hero h1{max-width:1080px}.hero .lead{max-width:820px}}
+.hero .vzPill{margin-left:6px}
+.hrow{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 28px;flex-wrap:wrap;margin-top:6px}
+.hrow .hstats{margin-top:0}
+.tq{display:inline-flex;align-items:center;gap:6px;padding:6px 6px 6px 8px;border-radius:999px;background:#fffaf2;
+  box-shadow:0 14px 34px -14px rgba(0,0,0,.7),0 0 0 1px rgba(198,160,97,.5);font-family:var(--sans);white-space:nowrap}
+.tq-badge{pointer-events:none;user-select:none;display:inline-flex;align-items:center;padding:9px 12px;border-radius:999px;
+  background:linear-gradient(110deg,#b48a4b 0%,#d9b97f 40%,#f3e2bd 50%,#d9b97f 60%,#b48a4b 100%);background-size:250% 100%;
+  color:#1d1915;font:700 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;
+  animation:tqPop .7s cubic-bezier(.2,1.6,.4,1) .4s both,tqShine 3.2s ease-in-out 1.2s infinite}
+@keyframes tqPop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes tqShine{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+.tq-say{font:italic 600 22px/1 'Cormorant Garamond',Georgia,serif;color:#1d1915;margin:0 8px 0 10px}
+.tq-opts{display:flex;gap:2px}
+.tq-opts a{display:inline-flex;align-items:center;padding:10px 12px;border-radius:999px;font:600 14px var(--sans);color:#1d1915;text-decoration:none;transition:background .25s,color .25s}
+.tq-opts a::after{content:"\2192";display:inline-block;width:0;overflow:hidden;opacity:0;transition:width .25s,opacity .25s,margin .25s}
+.tq-opts a:hover,.tq-opts a:focus-visible{background:#c6a061;color:#fff;text-decoration:none;outline:none}
+.tq-opts a:hover::after,.tq-opts a:focus-visible::after{width:1em;margin-left:6px;opacity:1}
+@media(prefers-reduced-motion:reduce){.tq-badge{animation:none}}
+@media(max-width:800px){.hero{padding-bottom:150px}.hrow{display:block}.hrow .tq{margin-top:20px}
+  .tq{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-radius:20px;white-space:normal}
+  .tq-say{font-size:19px;margin:0 4px}.tq-opts{width:100%;flex-wrap:wrap}.tq-opts a{flex:1;justify-content:center;padding:9px 8px;background:#f1e8d9}}
+/* Seasonal: subtle snowfall over the hero (Dec 1 - Jan 6 only) */
+.hero-snow{position:absolute;inset:0;z-index:1;pointer-events:none}
 </style>
 <div style="width:100%;max-width:1280px;margin:0 auto;background:#fff">
 <div style="display:flex;align-items:center;justify-content:space-between;padding:0 64px;height:72px;border-bottom:1px solid #888">
@@ -289,18 +303,34 @@ nav{font-family:var(--sans)!important}
 
 <div class="hero">
 <div class="hero-slides" id="heroSlides"></div><div class="hero-shade"></div>
+<canvas class="hero-snow" id="heroSnow" aria-hidden="true"></canvas>
+<script>
+(function(){var d=new Date(),m=d.getMonth(),day=d.getDate();if(!((m===11)||(m===0&&day<=6)))return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var c=document.getElementById('heroSnow');if(!c)return;var x=c.getContext('2d'),W,H,F=[],dpr=Math.min(window.devicePixelRatio||1,2),on=true;
+function size(){W=c.offsetWidth;H=c.offsetHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+function flake(y0){return{x:Math.random()*W,y:y0==null?Math.random()*H:y0,r:Math.random()*1.8+.6,v:Math.random()*.5+.25,s:Math.random()*Math.PI*2,a:Math.random()*.45+.25}}
+size();var n=Math.round(Math.min(90,W/18));for(var i=0;i<n;i++)F.push(flake());
+function tick(){if(on){x.clearRect(0,0,W,H);for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.v;f.s+=.01;f.x+=Math.sin(f.s)*.3;if(f.y>H+4){F[i]=flake(-4);continue}
+x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fillStyle='rgba(255,255,255,'+f.a+')';x.fill()}}requestAnimationFrame(tick)}
+window.addEventListener('resize',size);
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){on=e[0].isIntersecting}).observe(c);
+requestAnimationFrame(tick)})();
+</script>
 <button class="hs-arrow hs-prev" id="hsPrev" aria-label="Previous photo">&#8592;</button><button class="hs-arrow hs-next" id="hsNext" aria-label="Next photo">&#8594;</button><div class="hs-dots" id="hsDots"></div>
 <div class="hero-copy">
 <div class="eyebrow"><span>International patient services</span><span>· India, Delhi &amp; Gurgaon</span></div>
 <h1><span>Cosmetic surgery in India.</span> <em>Expert care, every step of the way.</em></h1>
 <div class="lead">Senior MCh surgeons, hospital-grade operating theatres and a quick turnaround, with warm, attentive care throughout. One team looks after you from first enquiry and visa, through your stay and surgery, to recovery back home.</div>
-<div style="display:flex;gap:22px;align-items:center;margin-top:6px;flex-wrap:wrap"><a href="enquiry.html" class="btn f">Request a private consultation</a><a href="#journey" class="hlink">See your journey →</a></div>
-<a class="vzPill" href="visa.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4.5 5.8v5.4c0 4.6 3.1 8.4 7.5 10.3 4.4-1.9 7.5-5.7 7.5-10.3V5.8z"/><path d="m8.8 12.1 2.2 2.2 4.2-4.6"/></svg><b>FRRO-registered with the Government of India to issue medical visa letters</b><i>How it works &rarr;</i></a>
+<div style="display:flex;gap:22px;align-items:center;margin-top:6px;flex-wrap:wrap"><a href="enquiry.html" class="btn f">Request a private consultation</a><a href="#journey" class="hlink">See your journey →</a><a class="vzPill" href="visa.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4.5 5.8v5.4c0 4.6 3.1 8.4 7.5 10.3 4.4-1.9 7.5-5.7 7.5-10.3V5.8z"/><path d="m8.8 12.1 2.2 2.2 4.2-4.6"/></svg><b>FRRO-registered with the Government of India to issue medical visa letters</b><i>How it works &rarr;</i></a></div>
+<div class="hrow">
 <div class="hstats"><div class="hst"><b>10,000+</b><span>Happy clients across India and worldwide</span></div><div class="hst"><b>25+</b><span>Years of surgical expertise in our team</span></div><div class="hst"><b><span style="color:#f5b301;font-size:22px;letter-spacing:2px">★★★★★</span> 4.8</b><span>Rated on Google by our patients</span></div></div>
 <nav class="tq" aria-label="I’d love to refine my">
+<span class="tq-badge" aria-hidden="true">&#10022; Start your transformation</span>
 <span class="tq-say">I&rsquo;d love to refine my&hellip;</span>
 <span class="tq-opts"><a href="#sv" data-sv="0">Face</a><a href="#sv" data-sv="1">Breast</a><a href="#sv" data-sv="2">Body</a><a href="#sv" data-sv="3">Skin</a><a href="#sv" data-sv="4">Hair</a></span>
 </nav>
+</div>
 </div>
 </div>
 

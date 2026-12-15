@@ -6,7 +6,7 @@
 <title>Home wireframe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Marcellus&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
 <style>
@@ -267,6 +267,53 @@ nav{font-family:var(--sans)!important}
 @media(max-width:600px){.wi .wi-pc:has(.wi-collage){aspect-ratio:4/5}.wi .wi-st{grid-template-columns:1fr}}
 .hstats{display:flex;gap:24px;margin-top:14px;flex-wrap:nowrap;align-items:flex-start}.hstats .hst{flex:0 1 auto;min-width:0}.hstats .hst:last-child{flex-shrink:0}
 @media(max-width:600px){.hstats{flex-wrap:wrap}}
+/* Treatment planner banner: "Start your transformation journey" */
+.hero{padding-bottom:150px}.hs-dots{bottom:126px}
+.tj-wrap{position:relative;z-index:3;margin:-96px 64px 0}
+.tj{--gold:#c6a061;--gold-l:#e3c995;--ink:#141210;--line:rgba(198,160,97,.28);
+  position:relative;overflow:hidden;max-width:1120px;margin:0 auto;border-radius:18px;
+  background:radial-gradient(120% 140% at 0% 0%,#2a241d 0%,var(--ink) 55%);color:#f3ede3;
+  font-family:Montserrat,system-ui,sans-serif;display:grid;grid-template-columns:1fr 1.15fr;gap:40px;
+  padding:44px 48px;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.tj::before{content:"";position:absolute;right:-120px;top:-160px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(198,160,97,.22),transparent 65%);pointer-events:none}
+.tj,.tj *{box-sizing:border-box}.tj>*{min-width:0}
+.tj-l{position:relative;z-index:1}
+.tj-eyebrow{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.tj-eyebrow::before{content:"";width:28px;height:1px;background:var(--gold)}
+.tj h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:46px;line-height:1.05;margin:16px 0 14px;color:#f3ede3}
+.tj h2 em{color:var(--gold-l);font-style:italic}
+.tj-sub{font-size:14px;line-height:1.65;color:#bdb3a4;max-width:340px;margin:0 0 22px}
+.tj-trust{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px;color:#d9cfbf;list-style:none;padding:0;margin:0}
+.tj-trust li{display:flex;align-items:center;gap:7px}
+.tj-trust li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.tj-r{position:relative;z-index:1;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;padding:26px 26px 24px;backdrop-filter:blur(4px)}
+.tj-steps{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.06em;color:#8f8677;margin:0 0 20px;padding:0;list-style:none}
+.tj-steps li{display:flex;align-items:center;gap:8px}
+.tj-steps li b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:1px solid #4a4339;font-weight:600;font-size:10px}
+.tj-steps li.on{color:#f3ede3}.tj-steps li.on b{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.tj-steps .bar{flex:1;height:1px;background:#3a342c;min-width:16px}
+.tj-q{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;margin:0 0 14px}
+.tj-q span{color:var(--gold-l);font-style:italic;border-bottom:1px dashed var(--gold);padding-bottom:1px}
+.tj-chips{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:22px}
+.tj-chip{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:9px;padding:14px 6px 12px;border-radius:12px;
+  border:1px solid #3d362d;color:#d9cfbf;font-family:Montserrat,system-ui,sans-serif;font-size:12.5px;font-weight:500;text-align:center;transition:.2s}
+.tj-chip svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.tj-chip:hover{border-color:var(--gold);color:#fff;transform:translateY(-2px)}
+.tj-chip[aria-pressed=true]{background:linear-gradient(160deg,#d4b075,#b98f4f);border-color:transparent;color:var(--ink);box-shadow:0 10px 24px -10px rgba(198,160,97,.7)}
+.tj-chip:focus-visible{outline:2px solid var(--gold-l);outline-offset:2px}
+.tj-go{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.tj-cta{display:inline-flex;align-items:center;gap:12px;background:var(--gold);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:15px 26px;border-radius:999px;transition:.2s}
+.tj-cta:hover{background:var(--gold-l);gap:18px;text-decoration:none}
+.tj-note{font-size:12px;color:#8f8677}
+@media (max-width:860px){
+  .hero{padding-bottom:190px}.hs-dots{bottom:112px}
+  .tj-wrap{margin:-56px 14px 0}
+  .tj{grid-template-columns:1fr;padding:30px 18px;gap:24px}.tj-r{padding:20px 16px}
+  .tj-steps li:not(.on){font-size:0;gap:0}.tj-q{font-size:21px}
+  .tj h2{font-size:36px}.tj-chips{grid-template-columns:repeat(3,1fr)}
+  .tj-cta{width:100%;justify-content:center}
+}
 </style>
 <div style="width:100%;max-width:1280px;margin:0 auto;background:#fff">
 <div style="display:flex;align-items:center;justify-content:space-between;padding:0 64px;height:72px;border-bottom:1px solid #888">
@@ -286,11 +333,55 @@ nav{font-family:var(--sans)!important}
 <a class="vzPill" href="visa.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4.5 5.8v5.4c0 4.6 3.1 8.4 7.5 10.3 4.4-1.9 7.5-5.7 7.5-10.3V5.8z"/><path d="m8.8 12.1 2.2 2.2 4.2-4.6"/></svg><b>FRRO-registered with the Government of India to issue medical visa letters</b><i>How it works &rarr;</i></a>
 <div class="hstats"><div class="hst"><b>10,000+</b><span>Happy clients across India and worldwide</span></div><div class="hst"><b>25+</b><span>Years of surgical expertise in our team</span></div><div class="hst"><b><span style="color:#f5b301;font-size:22px;letter-spacing:2px">★★★★★</span> 4.8</b><span>Rated on Google by our patients</span></div></div>
 </div>
-<div style="position:absolute;z-index:2;left:64px;right:auto;bottom:36px;display:flex;background:#fff;border:1px solid #aaa;color:#222;max-width:1000px">
-<div style="background:#333;color:#fff;padding:18px 22px;min-width:170px;display:flex;flex-direction:column;gap:6px;font:700 14px system-ui">Plan your treatment<span style="font:400 11px system-ui;color:#ddd">Step 1 of 3</span></div>
-<div style="padding:14px 18px;display:flex;flex-direction:column;gap:8px"><div style="font:600 9px system-ui;letter-spacing:.12em;color:#555">WHICH TREATMENT</div><div style="display:flex;gap:8px"><a class="chip on" href="price-calculator.html?area=eyes">Face &amp; Neck</a><a class="chip" href="price-calculator.html?area=breast">Breast</a><a class="chip" href="price-calculator.html?area=body">Body</a><a class="chip" href="price-calculator.html?area=skin">Skin</a><a class="chip" href="price-calculator.html?area=hair">Hair</a></div></div>
-<a href="price-calculator.html" class="btn f" style="align-self:center;margin:0 18px;white-space:nowrap">Begin my plan →</a>
 </div>
+<div class="tj-wrap">
+<section class="tj" aria-labelledby="tj-h">
+  <div class="tj-l">
+    <div class="tj-eyebrow">Your plan, your pace</div>
+    <h2 id="tj-h">Start your <em>transformation</em> journey</h2>
+    <p class="tj-sub">Pick the area you&rsquo;d like to refine. Your surgeon shapes a personal plan around you, from first chat to final follow-up.</p>
+    <ul class="tj-trust">
+      <li>Free to start</li><li>About 2 minutes</li><li>Completely private</li>
+    </ul>
+  </div>
+
+  <div class="tj-r">
+    <ol class="tj-steps" aria-label="Step 1 of 3">
+      <li class="on"><b>1</b>Choose</li><span class="bar"></span>
+      <li><b>2</b>Your goals</li><span class="bar"></span>
+      <li><b>3</b>Meet your surgeon</li>
+    </ol>
+    <p class="tj-q">I&rsquo;d love to refine my <span id="tj-pick">face &amp; neck</span></p>
+
+    <div class="tj-chips" role="group" aria-label="Treatment area">
+      <button type="button" class="tj-chip" aria-pressed="true" data-v="face &amp; neck" data-area="face">
+        <svg viewBox="0 0 32 32"><path d="M16 4c-5 0-8.5 3.8-8.5 9.5 0 6.5 4 12.5 8.5 12.5s8.5-6 8.5-12.5C24.5 7.8 21 4 16 4z"/><path d="M12.5 13.5h.01M19.5 13.5h.01M13.5 20c1.5 1.2 3.5 1.2 5 0"/><path d="M12 26v2.5M20 26v2.5"/></svg>Face &amp; Neck</button>
+      <button type="button" class="tj-chip" aria-pressed="false" data-v="breast" data-area="breast">
+        <svg viewBox="0 0 32 32"><path d="M5 11c0 7 4.5 11 9 11 1 0 1.6-.6 2-1.4.4.8 1 1.4 2 1.4 4.5 0 9-4 9-11"/><path d="M11 17.5h.01M21 17.5h.01"/></svg>Breast</button>
+      <button type="button" class="tj-chip" aria-pressed="false" data-v="body" data-area="body">
+        <svg viewBox="0 0 32 32"><path d="M11 4c0 5 2 7 2 10s-3 5-3 9 2 5 2 5M21 4c0 5-2 7-2 10s3 5 3 9-2 5-2 5"/></svg>Body</button>
+      <button type="button" class="tj-chip" aria-pressed="false" data-v="skin" data-area="skin">
+        <svg viewBox="0 0 32 32"><path d="M16 5l2.2 6.8L25 14l-6.8 2.2L16 23l-2.2-6.8L7 14l6.8-2.2z"/><path d="M25 22l.9 2.1L28 25l-2.1.9L25 28l-.9-2.1L22 25l2.1-.9z"/></svg>Skin</button>
+      <button type="button" class="tj-chip" aria-pressed="false" data-v="hair" data-area="hair">
+        <svg viewBox="0 0 32 32"><path d="M9 27c0-8 2-12 0-21M16 27c0-8 2.5-12 0-21M23 27c0-8 2-12 0-21"/></svg>Hair</button>
+    </div>
+
+    <div class="tj-go">
+      <a class="tj-cta" id="tj-cta" href="price-calculator.html?area=face">Begin my journey <span aria-hidden="true">&rarr;</span></a>
+      <span class="tj-note">No commitment. A real surgeon reads every plan.</span>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var chips=document.querySelectorAll('.tj-chip'),pick=document.getElementById('tj-pick'),cta=document.getElementById('tj-cta');
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    chips.forEach(function(x){x.setAttribute('aria-pressed','false')});
+    c.setAttribute('aria-pressed','true');pick.innerHTML=c.dataset.v;
+    cta.href='price-calculator.html?area='+encodeURIComponent(c.dataset.area);
+  })});
+})();
+</script>
 </div>
 
 <div class="sec sp wi" id="why-india"><div class="sp-head"><div class="sp-eye"><i></i>WHY INDIA<i></i></div><h2>Plastic surgery <em>began</em> in India.</h2><p>Around 600 BCE, the surgeon Sushruta described how to rebuild a nose. London learned of it in 1794 and called it the &ldquo;Indian method&rdquo;. Surgeons still use it today.</p></div>

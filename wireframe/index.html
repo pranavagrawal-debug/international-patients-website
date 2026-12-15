@@ -267,28 +267,28 @@ nav{font-family:var(--sans)!important}
 @media(max-width:600px){.wi .wi-pc:has(.wi-collage){aspect-ratio:4/5}.wi .wi-st{grid-template-columns:1fr}}
 .hstats{display:flex;gap:24px;margin-top:14px;flex-wrap:nowrap;align-items:flex-start}.hstats .hst{flex:0 1 auto;min-width:0}.hstats .hst:last-child{flex-shrink:0}
 @media(max-width:600px){.hstats{flex-wrap:wrap}}
-/* Hero quick-start: compact "Start your transformation" bar */
-.tq{position:absolute;z-index:3;left:64px;bottom:36px;display:flex;align-items:center;gap:22px;padding:10px 10px 10px 26px;border-radius:999px;
-  background:rgba(18,16,13,.62);border:1px solid rgba(198,160,97,.42);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  box-shadow:0 18px 40px -18px rgba(0,0,0,.8);font-family:var(--sans);color:#f3ede3;margin:0}
+/* Hero quick-start: compact light "Start your transformation" bar, in line with the hero text */
+.hero{padding-bottom:84px}
+.tq{position:relative;display:inline-flex;align-self:flex-start;align-items:center;gap:18px;margin:6px 0 0;padding:7px 7px 7px 22px;border-radius:999px;
+  background:rgba(255,251,244,.94);border:1px solid rgba(198,160,97,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 14px 34px -14px rgba(0,0,0,.55);font-family:var(--sans);color:#2a241d;white-space:nowrap;flex-wrap:nowrap}
 .tq *{box-sizing:border-box}
-.tq-lead{display:flex;flex-direction:column;gap:3px;white-space:nowrap}
-.tq-eye{font:600 9.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#c6a061}
-.tq-say{font:italic 500 20px/1.1 'Cormorant Garamond',Georgia,serif;color:#fff}
-.tq-seg{position:relative;display:flex;padding:4px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
-.tq-seg label{position:relative;z-index:1;display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;cursor:pointer;font:500 13px var(--sans);color:#d9cfbf;transition:color .25s,background .25s,transform .2s;white-space:nowrap}
-.tq-seg label:hover{color:#fff;transform:translateY(-1px)}
+.tq-lead{display:flex;flex-direction:column;gap:2px}
+.tq-eye{font:600 9px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#a8823f}
+.tq-say{font:italic 500 18px/1.1 'Cormorant Garamond',Georgia,serif;color:#2a241d}
+.tq-seg{display:flex;gap:2px;padding:3px;border-radius:999px;background:#f1e8d9}
+.tq-seg label{position:relative;display:flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;cursor:pointer;font:500 13px var(--sans);color:#5b5044;transition:color .25s,background .25s,transform .2s}
+.tq-seg label:hover{color:#1d1915;transform:translateY(-1px)}
 .tq-seg input{position:absolute;opacity:0;pointer-events:none}
-.tq-seg svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.tq-seg label:has(input:checked){color:#16130f;background:linear-gradient(160deg,#dcbb82,#b98f4f);box-shadow:0 6px 16px -6px rgba(198,160,97,.8)}
-.tq-seg label:has(input:focus-visible){outline:2px solid #e3c995;outline-offset:1px}
-.tq-go{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:999px;background:#c6a061;color:#16130f;font:600 14px var(--sans);transition:.2s;white-space:nowrap}
-.tq-go:hover{background:#e3c995;gap:15px}.tq-go:focus-visible{outline:2px solid #fff;outline-offset:2px}
-@media(max-width:1100px){.tq-seg svg{display:none}.tq-seg label{padding:9px 12px}}
-@media(max-width:800px){.tq{left:14px;right:14px;bottom:20px;flex-wrap:wrap;gap:10px;padding:14px;border-radius:22px}
-  .tq-seg{order:2;width:100%;overflow-x:auto;scrollbar-width:none}.tq-seg label{flex:1;justify-content:center;padding:8px 10px;font-size:12.5px}
-  .tq-lead{flex:1}.tq-go{padding:11px 18px}
-  .hero{padding-bottom:230px}.hs-dots{bottom:150px}.hs-arrow{bottom:140px}}
+.tq-seg svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tq-seg label:has(input:checked){color:#fff;background:linear-gradient(160deg,#d2b077,#b48a4b);box-shadow:0 5px 14px -6px rgba(180,138,75,.9)}
+.tq-seg label:has(input:focus-visible){outline:2px solid #a8823f;outline-offset:1px}
+.tq-go{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:9px;padding:11px 22px;border-radius:999px;background:#1d1915;color:#fff;font:600 13.5px var(--sans);transition:.2s}
+.tq-go:hover{background:#c6a061;color:#1d1915;gap:14px}.tq-go:focus-visible{outline:2px solid #a8823f;outline-offset:2px}
+@media(max-width:900px){.tq-seg svg{display:none}.tq-seg label{padding:8px 10px}}
+@media(max-width:800px){.hero{padding-bottom:150px}.tq{display:flex;align-self:stretch;flex-wrap:wrap;gap:10px;padding:12px;border-radius:20px}
+  .tq-seg{order:2;width:100%;overflow-x:auto;scrollbar-width:none}.tq-seg label{flex:1;justify-content:center;font-size:12.5px}
+  .tq-lead{flex:1}.tq-go{padding:10px 18px}}
 </style>
 <div style="width:100%;max-width:1280px;margin:0 auto;background:#fff">
 <div style="display:flex;align-items:center;justify-content:space-between;padding:0 64px;height:72px;border-bottom:1px solid #888">
@@ -307,7 +307,6 @@ nav{font-family:var(--sans)!important}
 <div style="display:flex;gap:22px;align-items:center;margin-top:6px;flex-wrap:wrap"><a href="enquiry.html" class="btn f">Request a private consultation</a><a href="#journey" class="hlink">See your journey →</a></div>
 <a class="vzPill" href="visa.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4.5 5.8v5.4c0 4.6 3.1 8.4 7.5 10.3 4.4-1.9 7.5-5.7 7.5-10.3V5.8z"/><path d="m8.8 12.1 2.2 2.2 4.2-4.6"/></svg><b>FRRO-registered with the Government of India to issue medical visa letters</b><i>How it works &rarr;</i></a>
 <div class="hstats"><div class="hst"><b>10,000+</b><span>Happy clients across India and worldwide</span></div><div class="hst"><b>25+</b><span>Years of surgical expertise in our team</span></div><div class="hst"><b><span style="color:#f5b301;font-size:22px;letter-spacing:2px">★★★★★</span> 4.8</b><span>Rated on Google by our patients</span></div></div>
-</div>
 <form class="tq" action="price-calculator.html" aria-label="Start your transformation journey">
 <div class="tq-lead"><span class="tq-eye">Start your transformation</span><span class="tq-say">I&rsquo;d love to refine my&hellip;</span></div>
 <div class="tq-seg" role="radiogroup" aria-label="Treatment area"><label><input type="radio" name="area" value="face" checked><svg viewBox="0 0 24 24"><path d="M12 3c-3.8 0-6.3 2.8-6.3 7 0 4.8 3 9.5 6.3 9.5s6.3-4.7 6.3-9.5C18.3 5.8 15.8 3 12 3z"/><path d="M10 15c1.2.9 2.8.9 4 0"/></svg>Face</label>
@@ -318,6 +317,7 @@ nav{font-family:var(--sans)!important}
 </div>
 <button class="tq-go" type="submit">Begin <span aria-hidden="true">&rarr;</span></button>
 </form>
+</div>
 </div>
 
 <div class="sec sp wi" id="why-india"><div class="sp-head"><div class="sp-eye"><i></i>WHY INDIA<i></i></div><h2>Plastic surgery <em>began</em> in India.</h2><p>Around 600 BCE, the surgeon Sushruta described how to rebuild a nose. London learned of it in 1794 and called it the &ldquo;Indian method&rdquo;. Surgeons still use it today.</p></div>

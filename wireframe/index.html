@@ -270,7 +270,7 @@ nav{font-family:var(--sans)!important}
 /* Hero: wide layout + "I'd love to refine my..." bar that jumps to Our services */
 .hero{padding-bottom:72px;padding-top:72px;min-height:0}
 @media(min-width:1101px){.hero-copy{max-width:none;gap:18px}.hero h1{max-width:1080px}.hero .lead{max-width:820px}}
-.hrow{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 28px;flex-wrap:wrap;margin-top:6px}
+.hrow{display:flex;align-items:flex-end;justify-content:flex-start;gap:20px 28px;flex-wrap:wrap;margin-top:6px}
 .hrow .hstats{margin-top:0}
 .tq{display:inline-flex;align-items:center;gap:6px;padding:6px 6px 6px 8px;border-radius:999px;background:#fffaf2;
   box-shadow:0 14px 34px -14px rgba(0,0,0,.7),0 0 0 1px rgba(198,160,97,.5);font-family:var(--sans);white-space:nowrap}
@@ -289,14 +289,12 @@ nav{font-family:var(--sans)!important}
 /* Seasonal: snowfall over the hero (Dec 1 - Jan 6 only) */
 .hero-snow{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;pointer-events:none}
 /* Seasonal (html.xmas, set by the snow script Dec 1 - Jan 6): Santa cap, snow caps, lights, drift */
-.xm-lights,.xm-drift{display:none}
+.xm-lights{display:none}
 .xmas .xm-lights{display:block;position:absolute;z-index:3;left:0;right:0;top:0;height:26px;pointer-events:none;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 20'%3E%3Cpath d='M0 3Q23 17 46 3' fill='none' stroke='rgba(198,160,97,.55)' stroke-width='1.2'/%3E%3C/svg%3E") 0 0/46px 20px repeat-x}
 .xmas .xm-lights i{position:absolute;width:8px;height:12px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--c);
   box-shadow:0 0 10px 2px var(--c);animation:xmTw 1.8s ease-in-out infinite alternate}
 @keyframes xmTw{from{opacity:.35;box-shadow:0 0 2px 0 var(--c)}to{opacity:1}}
-.xmas .xm-drift{display:block;position:absolute;z-index:2;left:0;right:0;bottom:-1px;height:26px;pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 30' preserveAspectRatio='none'%3E%3Cpath d='M0 30V16Q15 6 32 12T64 10T98 14T132 8T166 13T200 12V30Z' fill='%23ffffff'/%3E%3C/svg%3E") 0 100%/100% 100% no-repeat;filter:drop-shadow(0 -3px 6px rgba(255,255,255,.35))}
 .xmas .brand{position:relative}
 .xmas .brand::before{content:"";position:absolute;z-index:2;width:30px;height:24px;left:-6px;top:3px;transform:rotate(-24deg);
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 52'%3E%3Cpath d='M8 40C10 22 22 6 40 6c10 0 17 6 19 16-6-4-12-4-15 2l-6 16z' fill='%23d62b2b'/%3E%3Cpath d='M40 6c10 0 17 6 19 16-4-2-8-3-11-1C46 13 44 8 40 6z' fill='%23a81d1d'/%3E%3Crect x='3' y='36' width='42' height='12' rx='6' fill='%23fff'/%3E%3Ccircle cx='58' cy='26' r='6' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
@@ -312,7 +310,7 @@ nav{font-family:var(--sans)!important}
 <div class="hero">
 <div class="hero-slides" id="heroSlides"></div><div class="hero-shade"></div>
 <canvas class="hero-snow" id="heroSnow" aria-hidden="true"></canvas>
-<div class="xm-lights" id="xmLights" aria-hidden="true"></div><div class="xm-drift" aria-hidden="true"></div>
+<div class="xm-lights" id="xmLights" aria-hidden="true"></div>
 <script>
 (function(){var d=new Date(),m=d.getMonth(),day=d.getDate();if(!((m===11)||(m===0&&day<=6)))return;document.documentElement.classList.add('xmas');
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;

@@ -27,9 +27,10 @@ window.DOCTORS = [
      yt[] = words that identify this doctor in True Artis YouTube video titles/descriptions,
      videos[] = YouTube video IDs or links to always show (optional, e.g. "dQw4w9WgXcQ"). */
 window.MEMBERSHIPS={
- asps:{n:"American Society of Plastic Surgeons",s:"ASPS",domain:"plasticsurgery.org",logo:"https://www.plasticsurgery.org/images/header/ASPS-Logo-Header.jpg"},
- isaps:{n:"International Society of Aesthetic Plastic Surgery",s:"ISAPS",domain:"isaps.org"},
+ asps:{n:"American Society of Plastic Surgeons",s:"ASPS",domain:"plasticsurgery.org",logo:"/assets/logos/asps.png"},
+ isaps:{n:"International Society of Aesthetic Plastic Surgery",s:"ISAPS",domain:"isaps.org",logo:"/assets/logos/isaps.png"},
  iaaps:{n:"Indian Association of Aesthetic Plastic Surgeons",s:"IAAPS",domain:"iaaps.net",logo:"/assets/logos/iaaps.png"},
+ aiaps:{n:"All India Association of Plastic Surgeons",s:"AIAPS",domain:""},
  apsi:{n:"Association of Plastic Surgeons of India",s:"APSI",domain:"apsi.in",logo:"/assets/logos/apsi.png"},
  asi:{n:"Association of Surgeons of India",s:"ASI",domain:"asiindia.org"},
  ima:{n:"Indian Medical Association",s:"IMA",domain:"ima-india.org",logo:"https://www.ima-india.org/ima/images/ima-new-logo-2024-2.jpg"},
@@ -56,7 +57,7 @@ var STD=["rhinoplasty","liposuction","tummytuck","facelift","breastaug","breastr
 var P={
 "dr-rohit-krishna":{title:"Plastic & Cosmetic Surgeon",position:"Director, Plastic & Cosmetic Surgery · TRUE ARTIS, Lajpat Nagar",exp:"30+",surgeries:"10,000+",
  bio:"Dr. Krishna's expertise covers all aspects of aesthetic and reconstructive surgery, with a special focus on facial plastic surgery, breast surgery, liposuction and body contouring. Patients consistently praise his compassionate approach, meticulous attention to detail and natural results. His practice is built on honesty, integrity and a dedication to excellence, and he aims to give every patient the latest, world-class cosmetic plastic surgery.",
- education:["MBBS","MS (General Surgery)","MCh (Plastic & Reconstructive Surgery)"],memberships:["asps","isaps","dpsi"],awards:[],expertise:STD,yt:["rohit krishna","dr rohit","dr. rohit"]},
+ education:["MBBS","MS (General Surgery)","MCh (Plastic & Reconstructive Surgery)"],memberships:["aiaps","asps","isaps","dpsi"],awards:[],expertise:STD,yt:["rohit krishna","dr rohit","dr. rohit"]},
 "dr-ashutosh-misra":{title:"Plastic & Cosmetic Surgeon",position:"Senior Consultant · TRUE ARTIS",exp:"25+",surgeries:"31,000+",
  bio:"Dr. Ashutosh Misra is a highly experienced plastic and reconstructive surgeon with more than two decades of experience in delivering safe, natural and refined results. He is known for his patient-centred approach, meticulous surgical skill and commitment to the highest standards of care, and he builds a personal treatment plan for every patient.",
  philosophy:"I believe in enhancing your natural beauty with precision, compassion and integrity. My goal is not just to change the way you look, but to transform the way you feel about yourself.",

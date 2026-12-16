@@ -5,7 +5,7 @@ window.ARIA_DATA={"name": "Aria", "hi": "Hi, I’m Aria, your True Artis guide. 
    Add to any page with <script src="/assets/aria.js"></script>. */
 (function(){
 var D=window.ARIA_DATA; if(!D||window.__aria) return; window.__aria=1;
-var BASE=window.ARIA_BASE||'', WA='919220472227', KEY='aria-state-v1';
+var BASE=window.ARIA_BASE||'',AV=window.ARIA_AVATAR||'/assets/aria/avatar.png', WA='919220472227', KEY='aria-state-v1';
 var css=''
 +'.ar,.ar *{box-sizing:border-box}.ar{--g:#c6a061;--b:#a8823f;--ink:#1d1b18;--ln:#ece3d3;font:400 14px/1.5 Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}'
 +'.ar-l{position:fixed;right:22px;bottom:22px;z-index:2147483000;display:flex;align-items:center;gap:10px;background:#1d1b18;color:#fff;border:1px solid rgba(198,160,97,.6);border-radius:999px;padding:8px 18px 8px 8px;font:600 14px Montserrat,system-ui,sans-serif;cursor:pointer;box-shadow:0 12px 32px rgba(30,20,5,.35);transition:transform .2s}'
@@ -15,7 +15,8 @@ var css=''
 +'.ar-p{position:fixed;right:22px;bottom:22px;z-index:2147483001;width:390px;max-width:calc(100vw - 20px);height:620px;max-height:calc(100vh - 44px);background:#fff;border-radius:22px;box-shadow:0 28px 80px rgba(30,20,5,.32);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--ln);animation:arin .25s ease}'
 +'@keyframes arin{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}'
 +'.ar-h{display:flex;align-items:center;gap:12px;padding:14px 12px 14px 16px;background:linear-gradient(135deg,#2b221a,#16130f);color:#fff;border-bottom:2px solid var(--g)}'
-+'.ar-av{position:relative;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#e3c995,#a8823f);display:grid;place-items:center;font:500 20px "Cormorant Garamond",Georgia,serif;color:#fff;flex:none}'
++'.ar-av{position:relative;width:42px;height:42px;border-radius:50%;background:#1d1b18;display:grid;place-items:center;font:500 20px "Cormorant Garamond",Georgia,serif;color:#fff;flex:none}'
++'.ar-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}.ar-p .ar-av{width:46px;height:46px}.ar-l .ar-av{width:44px;height:44px}'
 +'.ar-hn{flex:1;min-width:0}.ar-hn b{display:block;font:600 19px "Cormorant Garamond",Georgia,serif;letter-spacing:.03em}.ar-hn span{font-size:11.5px;color:#d9c39a;display:flex;align-items:center;gap:6px}.ar-hn span:before{content:"";width:7px;height:7px;border-radius:50%;background:#5fcf80}'
 +'.ar-hb{display:flex;gap:2px}.ar-hb button{background:transparent;border:0;color:#f3e7d2;width:34px;height:34px;border-radius:10px;cursor:pointer;display:grid;place-items:center}.ar-hb button:hover{background:rgba(255,255,255,.12);color:#fff}.ar-hb svg{width:18px;height:18px}'
 +'.ar-m{flex:1;overflow-y:auto;padding:18px 16px;background:#faf7f1;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}'
@@ -39,8 +40,8 @@ var I={min:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var root=document.createElement('div');root.className='ar';
-root.innerHTML='<button class="ar-l" type="button" aria-label="Chat with Aria"><span class="ar-av">A</span><span class="ar-dot"></span><span><b>Ask Aria</b><small>Your True Artis guide</small></span></button>'
-+'<div class="ar-p" role="dialog" aria-label="Aria, True Artis guide" hidden><div class="ar-h"><span class="ar-av">A</span><div class="ar-hn"><b>'+esc(D.name||'Aria')+'</b><span>True Artis guide · online</span></div>'
+root.innerHTML='<button class="ar-l" type="button" aria-label="Chat with Aria"><span class="ar-av"><img src="'+AV+'" alt="Aria"></span><span class="ar-dot"></span><span><b>Ask Aria</b><small>Your True Artis guide</small></span></button>'
++'<div class="ar-p" role="dialog" aria-label="Aria, True Artis guide" hidden><div class="ar-h"><span class="ar-av"><img src="'+AV+'" alt="Aria"></span><div class="ar-hn"><b>'+esc(D.name||'Aria')+'</b><span>True Artis guide · online</span></div>'
 +'<div class="ar-hb"><button type="button" data-a="min" title="Minimise" aria-label="Minimise">'+I.min+'</button><button type="button" data-a="ref" title="Start again" aria-label="Start again">'+I.ref+'</button><button type="button" data-a="x" title="Close chat" aria-label="Close chat">'+I.x+'</button></div></div>'
 +'<div class="ar-m" aria-live="polite"></div>'
 +'<div class="ar-f"><button type="button" data-a="back">← Back</button><button type="button" data-a="home">Start over</button><a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent('Hello True Artis, I have a question.')+'">Talk to the team</a></div>'

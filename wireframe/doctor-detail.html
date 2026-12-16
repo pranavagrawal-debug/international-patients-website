@@ -126,6 +126,9 @@ details{background:#fff;border:1px solid #eadfc9;border-radius:14px;padding:16px
 .ex{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;background:#fff;border:1px solid #eee3d2;border-radius:18px;padding:20px 12px;color:var(--ink)!important;text-decoration:none!important;transition:transform .2s,box-shadow .2s}
 a.ex:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(120,90,40,.14)}.ex img,.ex .mono{width:84px;height:84px}.ex .mono{border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font:400 26px var(--serif);color:var(--brown);background:#fbf6ee}
 .ex b{font:600 14px var(--sans)}.ex small{font:600 11px var(--sans);color:var(--brown)}
+.hmem{margin:22px 0 0}.hmem small{display:block;font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#8a7a66;margin-bottom:10px}.hmem>div{display:flex;flex-wrap:wrap;gap:10px}
+.lg.hm{width:auto;min-width:64px;height:58px;padding:6px 12px;background:#fff;border:1px solid #eadfcc;border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(90,60,20,.08)}
+.lg.hm img{max-height:44px;max-width:120px;width:auto;height:auto;display:block}.lg.hm .mono{font:700 12px var(--sans);color:var(--brown);background:none;width:auto;height:auto}
 .mem{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
 .mc2{background:#fff;border:1px solid #eee3d2;border-radius:18px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 .lg{height:72px;width:100%;display:flex;align-items:center;justify-content:center}.lg img{max-height:72px;max-width:150px;object-fit:contain}
@@ -162,12 +165,14 @@ document.title=d.name+' – '+(d.title||'Plastic Surgeon')+' | True Artis Intern
 var ini=d.name.replace(/^Dr\.?\s*(\([^)]*\)\s*)*/,'').split(' ').map(function(w){return w[0]}).join('').slice(0,2);
 function sec(id,html,alt){return '<section class="s'+(alt?' alt':'')+'" id="'+id+'"><div class="wrap">'+html+'</div></section>'}
 var h='';
+var M=window.MEMBERSHIPS||{},mem=(d.memberships||[]).map(function(k){return M[k]?Object.assign({k:k},M[k]):{n:k,s:k}});
 /* hero */
 h+='<div class="dh"><div class="wrap"><div class="dh-txt"><div class="crumb"><a href="index.html">Home</a> / <a href="index.html#doctors">Our surgeons</a> / <b>'+esc(d.name)+'</b></div>'
  +'<h1>'+esc(d.name)+'</h1><p class="ttl">'+esc(d.title||d.role||'')+'</p>'
  +'<div class="chips">'+String(d.degrees||'').split(/,\s*(?![^()]*\))/).map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div>'
  +(d.position||d.role?'<div class="pos">'+esc(d.position||d.role)+'</div>':'')
  +'<div class="dstats">'+(d.exp?'<div><b>'+esc(d.exp)+'</b><small>Years of experience</small></div>':'')+(d.surgeries?'<div><b>'+esc(d.surgeries)+'</b><small>Surgeries</small></div>':'')+(/MCh|DNB/.test(d.degrees||'')?'<div><b>'+(/MCh/.test(d.degrees)?'MCh':'DNB')+'</b><small>Plastic surgery</small></div>':'')+'</div>'
+ +(mem.length?'<div class="hmem"><small>Member of</small><div>'+mem.map(function(m,i){return '<span class="lg hm" data-m="'+i+'" title="'+esc(m.n)+'"><span class="mono">'+esc(m.s||m.n)+'</span></span>'}).join('')+'</div></div>':'')
  +'<div class="hbtn"><a class="btn" href="#book">Book a consultation</a><a class="btn o" target="_blank" rel="noopener" href="'+WA+'&text='+encodeURIComponent('Hello True Artis, I would like a consultation with '+d.name+'.')+'">Chat on WhatsApp</a></div></div>'
  +'<div class="dh-ph">'+(d.cutout||d.photo?'<img src="'+esc(d.cutout||d.photo)+'" alt="'+esc(d.name)+'" onerror="this.outerHTML=\'<div class=ini>'+esc(ini)+'</div>\'">':'<div class="ini">'+esc(ini)+'</div>')+'</div></div></div>';
 /* about + education */
@@ -176,21 +181,19 @@ h+=sec('about','<div class="two-d"><div><div class="eyebrow">About</div><h2>Meet
  +'<div class="edu"><h3>Education & training</h3><ol>'+edu.map(function(e){return '<li>'+esc(e)+'</li>'}).join('')+'</ol></div></div>');
 /* expertise */
 var EX=window.EXPERTISE||{},ex=(d.expertise||[]).map(function(k){return typeof k==='string'?(EX[k]||{n:k}):k});
-if(!ex.length&&d.procs)ex=d.procs.map(function(n){return {n:n}});
-if(ex.length)h+=sec('expertise','<div class="eyebrow">Surgical expertise</div><h2>What '+esc(d.name.split(' ').slice(0,2).join(' ').replace(/\(.*$/,'').trim())+' treats</h2><div class="exg">'+ex.map(function(x){
+var PIC={hair:'hair-transplant',lip:'lip',lips:'lip',botox:'botox',filler:'filler',fillers:'filler',laser:'laser',prp:'prp',rhinoplasty:'rhinoplasty',liposuction:'liposuction',facelift:'facelift'};
+if(!ex.length&&d.procs)ex=d.procs.map(function(n){var k=String(n).toLowerCase().trim();return PIC[k]?{n:n,icon:PIC[k]}:{n:n}});
+if(ex.length)h+=sec('expertise','<div class="eyebrow">Expertise</div><h2>What '+esc(d.name.split(' ').slice(0,2).join(' ').replace(/\(.*$/,'').trim())+' treats</h2><div class="exg">'+ex.map(function(x){
   var ic=x.icon?'<img src="/assets/expertise/'+esc(x.icon)+'.png" alt="" loading="lazy">':'<span class="mono">'+esc(x.n.split(/[\s&]+/).filter(Boolean).slice(0,2).map(function(w){return w[0].toUpperCase()}).join(''))+'</span>';
   return x.p?'<a class="ex" href="treatment-detail.html?p='+esc(x.p)+'">'+ic+'<b>'+esc(x.n)+'</b><small>Learn more →</small></a>':'<div class="ex">'+ic+'<b>'+esc(x.n)+'</b></div>'}).join('')+'</div>',true);
 /* memberships */
-var M=window.MEMBERSHIPS||{},mem=(d.memberships||[]).map(function(k){return M[k]?Object.assign({k:k},M[k]):{n:k,s:k}});
-if(mem.length||(d.awards&&d.awards.length))h+=sec('memberships','<div class="eyebrow">Memberships & recognition</div><h2>Professional memberships</h2>'
- +(mem.length?'<div class="mem">'+mem.map(function(m,i){return '<div class="mc2"><div class="lg" data-m="'+i+'"><span class="mono">'+esc(m.s||m.n)+'</span></div><b>'+esc(m.n)+'</b></div>'}).join('')+'</div>':'')
- +((d.awards&&d.awards.length)?'<h3 style="font:400 24px var(--serif);margin:34px 0 0">Awards & highlights</h3><div class="aw">'+d.awards.map(function(a){return '<div>'+esc(a)+'</div>'}).join('')+'</div>':''));
+if(d.awards&&d.awards.length)h+=sec('memberships','<div class="eyebrow">Recognition</div><h2>Awards & highlights</h2><div class="aw">'+d.awards.map(function(a){return '<div>'+esc(a)+'</div>'}).join('')+'</div>');
 /* videos (filled in below) */
 h+='<section class="s alt" id="videos" hidden><div class="wrap"><div class="eyebrow">Videos</div><h2>Watch '+esc(d.name)+'</h2><div class="vg" id="vg"></div><a class="vmore" target="_blank" rel="noopener" href="'+YT+'">More videos on the True Artis YouTube channel →</a></div></section>';
 /* patient stories */
 if(d.stories)h+=sec('stories','<div class="eyebrow">Patient stories</div><h2>Before & after, and what patients say</h2><div class="stor"><a href="'+esc(d.stories)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(d.stories)+'" alt="Before and after results and Google reviews for '+esc(d.name)+'" onerror="this.closest(\'section\').remove()"></a><p>Results shown with patient consent. Individual results vary.</p></div>');
 /* book */
-h+=sec('book','<div class="book"><div><div class="eyebrow" style="color:var(--gold)">Book a consultation</div><h2>Consult '+esc(d.name)+'</h2><p>Share your details, requirements and photos. Our international patient team will arrange a video consultation with '+esc(d.name)+' and reply in your language, usually within a few hours.</p><p style="font-size:14px">WhatsApp: +91 92204 72227 · Email: hello@trueartis.com</p></div>'
+h+=sec('book','<div class="book"><div><div class="eyebrow" style="color:var(--gold)">Book a consultation</div><h2>Consult '+esc(d.name)+'</h2><p>Share your details, requirements and photos. Our international patient team will arrange a video consultation with '+esc(d.name)+'.</p><p style="font-size:14px">WhatsApp: +91 92204 72227 · Email: hello@trueartis.com</p></div>'
  +'<form id="bf"><div class="row"><input name="n" placeholder="Full name" required autocomplete="name"><input name="c" placeholder="Country you are coming from" list="bfCt" autocomplete="country-name"></div><datalist id="bfCt">'+TAEnquiry.DIAL.map(function(c){return '<option value="'+esc(c.name)+'">'}).join('')+'</datalist>'
  +TAEnquiry.phoneField('WhatsApp number')+'<input name="e" type="email" placeholder="Email" autocomplete="email"><select name="l"><option value="">Preferred language</option>'+((window.CALC&&window.CALC.langs)||[]).map(function(l){return '<option>'+esc(l)+'</option>'}).join('')+'</select>'
  +'<textarea name="m" placeholder="Describe your requirements: which treatment, any earlier surgery or health conditions, preferred travel dates"></textarea>'+TAEnquiry.photoField()+'<button class="btn" type="submit">Send enquiry</button><div class="eq-status" id="bfSt" style="color:#e8dfce"></div></form></div>');
@@ -228,7 +231,7 @@ BF.onsubmit=function(e){e.preventDefault();var f=BF,st=document.getElementById('
  var txt=['Hello True Artis, I would like a consultation with '+d.name+'.','Name: '+lead.name,'Country: '+lead.country,'WhatsApp: '+ph,lead.email?'Email: '+lead.email:'',lead.language?'Language: '+lead.language:'',lead.message?'My requirements: '+lead.message:''].filter(Boolean).join('\n');
  btn.disabled=true;st.textContent=BF._eq.files.length?'Uploading your photos…':'Sending…';
  TAEnquiry.send(BF,lead).then(function(r){btn.disabled=false;
-  st.innerHTML=(r.ok?'<b style="color:#fff">Thank you, we have your enquiry'+(r.photos?' and '+r.photos+' photo'+(r.photos>1?'s':''):'')+'.</b> We will reply on WhatsApp or email, usually within a few hours. ':'<b style="color:#fff">Please send this on WhatsApp</b> so it reaches us'+(BF._eq.files.length?' and attach your photos there':'')+'. ')
+  st.innerHTML=(r.ok?'<b style="color:#fff">Thank you, we have your enquiry'+(r.photos?' and '+r.photos+' photo'+(r.photos>1?'s':''):'')+'.</b> We will reply on WhatsApp or email. ':'<b style="color:#fff">Please send this on WhatsApp</b> so it reaches us'+(BF._eq.files.length?' and attach your photos there':'')+'. ')
    +'<a target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline" href="'+WA+'&text='+encodeURIComponent(txt+(!r.ok&&BF._eq.files.length?'\nI will attach my photos here.':''))+'">Open WhatsApp</a>';
   if(!r.ok&&TAEnquiry.canSharePhotos(BF)){var b=document.createElement('button');b.type='button';b.className='btn o';b.style.marginTop='10px';b.textContent='Share my photos to WhatsApp';b.onclick=function(){TAEnquiry.sharePhotos(BF,txt)};st.appendChild(document.createElement('br'));st.appendChild(b)}})};
 })();

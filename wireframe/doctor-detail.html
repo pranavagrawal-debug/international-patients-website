@@ -183,6 +183,9 @@ h+=sec('about','<div class="two-d"><div><div class="eyebrow">About</div><h2>Meet
 var EX=window.EXPERTISE||{},ex=(d.expertise||[]).map(function(k){return typeof k==='string'?(EX[k]||{n:k}):k});
 var PIC={hair:'hair-transplant',lip:'lip',lips:'lip',botox:'botox',filler:'filler',fillers:'filler',laser:'laser',prp:'prp',rhinoplasty:'rhinoplasty',liposuction:'liposuction',facelift:'facelift'};
 if(!ex.length&&d.procs)ex=d.procs.map(function(n){var k=String(n).toLowerCase().trim();return PIC[k]?{n:n,icon:PIC[k]}:{n:n}});
+/* any item without its own icon gets one by keyword (icons live in /assets/expertise/) */
+var KW=[[/botox|filler|non-surgical|injectable/i,'botox'],[/bleph|eyelid|eye/i,'eye'],[/genio|chin/i,'chin'],[/otoplasty|ear/i,'ear'],[/buccal|cheek/i,'cheek'],[/orthognathic|jaw/i,'jaw'],[/head & neck|neck|onco/i,'neck'],[/hand|micro/i,'hand'],[/burn|scar/i,'scar'],[/trauma|reconstruct/i,'reconstruct'],[/rhino|nose/i,'rhinoplasty'],[/lipo|body|contour/i,'liposuction'],[/tummy|abdomin/i,'tummy-tuck'],[/face ?lift|facial|face/i,'facelift'],[/gyn|male chest/i,'gynecomastia'],[/breast/i,'breast-augmentation'],[/hair/i,'hair-transplant'],[/lip/i,'lip'],[/laser/i,'laser'],[/prp|platelet/i,'prp']];
+ex.forEach(function(x){if(x.icon)return;for(var i=0;i<KW.length;i++)if(KW[i][0].test(x.n)){x.icon=KW[i][1];return}});
 if(ex.length)h+=sec('expertise','<div class="eyebrow">Expertise</div><h2>What '+esc(d.name.split(' ').slice(0,2).join(' ').replace(/\(.*$/,'').trim())+' treats</h2><div class="exg">'+ex.map(function(x){
   var ic=x.icon?'<img src="/assets/expertise/'+esc(x.icon)+'.png" alt="" loading="lazy">':'<span class="mono">'+esc(x.n.split(/[\s&]+/).filter(Boolean).slice(0,2).map(function(w){return w[0].toUpperCase()}).join(''))+'</span>';
   return x.p?'<a class="ex" href="treatment-detail.html?p='+esc(x.p)+'">'+ic+'<b>'+esc(x.n)+'</b><small>Learn more →</small></a>':'<div class="ex">'+ic+'<b>'+esc(x.n)+'</b></div>'}).join('')+'</div>',true);

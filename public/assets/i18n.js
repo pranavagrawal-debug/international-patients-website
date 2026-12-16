@@ -89,7 +89,7 @@ html,body{max-width:100%;overflow-x:clip}
  [style*="bottom:36px"][style*="z-index:2"] div[style*="display:flex;gap:8px"]{flex-wrap:wrap}
  [style*="bottom:36px"][style*="z-index:2"]>div:first-child{width:100%;flex-direction:row!important;justify-content:space-between;align-items:center}
  [style*="bottom:36px"][style*="z-index:2"]>a.btn{margin:0 14px 14px!important}
- .hero{padding-bottom:340px!important}.hs-arrow{display:none!important}.hs-dots{bottom:300px!important}
+ .hero{padding-bottom:72px!important}.hs-arrow{display:none!important}.hs-dots{bottom:28px!important}
  .ta-hdr{height:auto!important;min-height:64px;flex-wrap:wrap;gap:10px;padding-top:10px!important;padding-bottom:10px!important;position:relative}
  .ta-hdr nav{display:none!important;order:5;width:100%;flex-direction:column;gap:0!important;background:#fff;border-top:1px solid #eee}
  .ta-hdr.open nav{display:flex!important}
@@ -104,7 +104,7 @@ html,body{max-width:100%;overflow-x:clip}
  .sec{padding:44px 16px 40px!important}
  div[style*="padding:0 64px"]{padding-left:14px!important;padding-right:14px!important}
  .brand img{height:32px!important}.brand small{display:none}
- .hero{padding:56px 16px 340px!important;min-height:560px}.hero h1{font-size:32px!important}.hero .lead{font-size:15px!important}.hs-dots{right:16px!important;bottom:300px!important}
+ .hero{padding:56px 16px 72px!important;min-height:0!important}.hero h1{font-size:32px!important}.hero .lead{font-size:15px!important}.hs-dots{right:16px!important;bottom:28px!important}
  [style*="grid-template-columns:repeat("],[style*="grid-template-columns:1fr"],[style*="grid-template-columns:2fr"],[style*="grid-template-columns:3fr"],[style*="grid-template-columns:minmax"]{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
  .jr-steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  h1{font-size:30px!important;line-height:1.15!important}h2{font-size:24px!important}
@@ -138,9 +138,11 @@ html{scroll-padding-top:96px;scroll-behavior:smooth}
 .ta-hdr nav a.cur{color:#aa6d2b;font-weight:700}
 .tag{display:none!important}
 body>div[style*="max-width:1280px"]{max-width:none!important}
+@media(min-width:1101px){
 .sec,.hero{padding-left:max(64px,calc((100% - 1280px)/2))!important;padding-right:max(64px,calc((100% - 1280px)/2))!important}
 .hero{padding-left:max(112px,calc((100% - 1640px)/2))!important;padding-right:max(112px,calc((100% - 1640px)/2))!important}
 .hero>div[style*="left:64px"]{left:max(112px,calc((100% - 1280px)/2))!important}
+}
 .ta-enq{position:fixed;left:0;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;z-index:290;background:#aa6d2b;color:#fff!important;font:600 13px Montserrat,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:20px 12px;border-radius:12px 0 0 12px;box-shadow:0 6px 18px rgba(0,0,0,.28);text-decoration:none!important;transition:background .2s,padding .2s}
 .ta-enq:hover{background:#c59d5f;padding-left:16px;padding-right:16px}
 .ta-hdr{padding-left:max(clamp(16px,2.4vw,40px),calc((100% - 1280px)/2 + 24px))!important;padding-right:max(clamp(16px,2.4vw,40px),calc((100% - 1280px)/2 + 24px))!important}
@@ -175,7 +177,7 @@ body>div[style*="max-width:1280px"]{max-width:none!important}
 @media(min-width:761px) and (max-width:1200px){.ta-hdr>a.btn{display:block!important;padding:9px 14px!important;font-size:12px!important;margin-left:0!important}}
 @media(max-width:640px){.ta-enq{top:auto;bottom:16px;left:12px;transform:none;writing-mode:horizontal-tb;border-radius:30px;padding:12px 18px;font-size:12px}.ta-enq:hover{padding:12px 18px}
 .ta-fg{grid-template-columns:1fr;padding:34px 18px 20px}.ta-cta{padding:30px 18px}.ta-cta h3{font-size:23px}
- .ta-float{right:8px;gap:8px}.ta-float a{width:42px;height:42px}.ta-float a:after{display:none}}
+ .ta-float{right:10px;gap:8px;top:auto;bottom:16px;transform:none}.ta-float a{width:40px;height:40px}.ta-float a svg{width:20px;height:20px}.ta-float a:after{display:none}.ta-float .i,.ta-float .y{display:none}}
 
 /* tidy header */
 @media(min-width:1201px){.ta-hdr{gap:12px!important}.ta-hdr nav{flex:1 1 auto!important;justify-content:center!important;gap:26px!important;padding:0 8px!important}.ta-hdr nav a{padding:0!important;font-size:14px!important}.ta-hdr .langbox{margin:0!important}.ta-hdr>a.btn{margin:0 0 0 2px!important;padding:11px 20px!important}}

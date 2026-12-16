@@ -107,15 +107,15 @@ details{background:#fff;border:1px solid #eadfc9;border-radius:14px;padding:16px
 
 /* ---- doctor profile ---- */
 .dh{background:linear-gradient(115deg,#f8f3ea 0%,#efe4d1 60%,#e6d4b6 100%);position:relative;overflow:hidden}
-.dh .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:end;min-height:520px}
+.dh .wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;min-height:520px}
 .dh-txt{padding:46px 0 54px}.dh .btn.o{color:var(--brown)!important;border-color:var(--gold)!important;background:rgba(255,255,255,.6)}.dh .crumb{color:#8a7a66}.dh .crumb a{color:var(--brown)}
 .dh h1{font:400 52px/1.08 var(--serif);margin:14px 0 8px;color:var(--ink)}
 .dh .ttl{font:italic 500 18px var(--sans);color:var(--brown);margin:0 0 18px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.chips span{background:#fff;border:1px solid #e4d6bd;border-radius:999px;padding:7px 14px;font:600 12.5px var(--sans);color:#5a4a36}
 .pos{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:11px 16px;font:500 14px var(--sans);box-shadow:0 6px 20px rgba(120,90,40,.12);margin-bottom:24px}.pos:before{content:"★";color:var(--gold);font-size:18px}
 .dstats{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 26px}.dstats div{background:rgba(255,255,255,.75);border-radius:14px;padding:14px 18px;min-width:120px}.dstats b{display:block;font:400 30px var(--serif);color:var(--brown)}.dstats small{font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#7a6a55}
-.dh-ph{position:relative;align-self:end;display:flex;justify-content:center}.dh-ph:before{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:88%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff 0,#f1e4cc 55%,#e2c99c 100%);border:2px solid rgba(197,157,95,.5)}
-.dh-ph img{position:relative;max-height:500px;max-width:100%;display:block}
+.dh-ph{position:relative;align-self:end;display:flex;justify-content:center}.dh-ph:before{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(92%,640px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff 0,#f1e4cc 55%,#e2c99c 100%);border:2px solid rgba(197,157,95,.5)}
+.dh-ph{padding-top:24px}.dh-ph img{position:relative;height:clamp(420px,40vw,680px);width:auto;max-width:100%;object-fit:contain;object-position:50% 100%;display:block}
 .dh-ph .ini{position:relative;width:300px;height:300px;margin-bottom:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:400 90px var(--serif);color:var(--gold)}
 .two-d{display:grid;grid-template-columns:1.3fr .9fr;gap:40px;align-items:start}
 .quote{margin:22px 0 0;padding:18px 22px;border-left:3px solid var(--gold);background:#fbf7f0;border-radius:0 14px 14px 0;font:italic 400 17px/1.6 var(--serif);color:#4a3d2c}
@@ -145,7 +145,7 @@ a.ex:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(120,90,40,.14)
 #vbox .in{width:min(1000px,100%);aspect-ratio:16/9;position:relative}#vbox iframe{width:100%;height:100%;border:0;border-radius:12px}#vbox button{position:absolute;top:-46px;right:0;background:none;border:0;color:#fff;font-size:34px;cursor:pointer}
 .stor img{width:100%;border-radius:18px;display:block;box-shadow:0 14px 40px rgba(0,0,0,.12)}.stor p{font-size:12px;color:#888;margin:10px 0 0}
 .others{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px}.oc{flex:0 0 170px;text-align:center;color:var(--ink)!important;text-decoration:none!important}.oc div{width:130px;height:130px;margin:0 auto 10px;border-radius:50%;background:#efe4d1 center 12%/cover;border:2px solid var(--gold)}.oc b{font:600 13px var(--sans)}
-@media(max-width:900px){.dh .wrap{grid-template-columns:1fr;min-height:0}.dh-txt{padding:30px 0 0}.dh h1{font-size:38px}.dh-ph img{max-height:360px}.two-d{grid-template-columns:1fr}.exg{grid-template-columns:repeat(2,minmax(0,1fr))}.vg{grid-template-columns:1fr}}
+@media(max-width:900px){.dh .wrap{grid-template-columns:1fr;min-height:0}.dh-txt{padding:30px 0 0}.dh h1{font-size:38px}.dh-ph img{height:400px}.two-d{grid-template-columns:1fr}.exg{grid-template-columns:repeat(2,minmax(0,1fr))}.vg{grid-template-columns:1fr}}
 </style>
 </head>
 <body>

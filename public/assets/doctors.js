@@ -29,8 +29,8 @@ window.DOCTORS = [
 window.MEMBERSHIPS={
  asps:{n:"American Society of Plastic Surgeons",s:"ASPS",domain:"plasticsurgery.org",logo:"https://www.plasticsurgery.org/images/header/ASPS-Logo-Header.jpg"},
  isaps:{n:"International Society of Aesthetic Plastic Surgery",s:"ISAPS",domain:"isaps.org"},
- iaaps:{n:"Indian Association of Aesthetic Plastic Surgeons",s:"IAAPS",domain:"iaaps.net"},
- apsi:{n:"Association of Plastic Surgeons of India",s:"APSI",domain:"apsi.in",logo:"https://apsi.in/img/logo.png"},
+ iaaps:{n:"Indian Association of Aesthetic Plastic Surgeons",s:"IAAPS",domain:"iaaps.net",logo:"/assets/logos/iaaps.png"},
+ apsi:{n:"Association of Plastic Surgeons of India",s:"APSI",domain:"apsi.in",logo:"/assets/logos/apsi.png"},
  asi:{n:"Association of Surgeons of India",s:"ASI",domain:"asiindia.org"},
  ima:{n:"Indian Medical Association",s:"IMA",domain:"ima-india.org",logo:"https://www.ima-india.org/ima/images/ima-new-logo-2024-2.jpg"},
  ahrs:{n:"Association of Hair Restoration Surgeons – India",s:"AHRS-India",domain:"",logo:"/assets/logos/ahrs.png"},

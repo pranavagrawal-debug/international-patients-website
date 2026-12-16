@@ -14,8 +14,10 @@
 .btn.o{background:transparent;color:#fff;border-color:#fff}.btn.d{background:var(--ink);border-color:var(--ink)}
 .wrap{max-width:1440px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
 /* hero */
-.thero{position:relative;color:#fff;background:linear-gradient(120deg,#14110d 0%,#241c14 60%,#3a2c1d 100%);padding:34px 0 0}
-.hwrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:48px;align-items:center}
+.thero{position:relative;color:#fff;background:#14110d;padding:34px 0 0;overflow:hidden}
+.hbg{position:absolute;top:0;right:0;bottom:0;width:60%;background:#2a2119 no-repeat 70% 30%/cover}
+.hbg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#14110d 0%,rgba(20,17,13,.75) 22%,rgba(20,17,13,.15) 55%,rgba(20,17,13,0) 100%)}
+.hwrap{display:block}.htxt{max-width:640px;padding-bottom:34px;min-height:360px}
 .hpic{justify-self:center;width:100%;max-width:380px;margin-bottom:34px}.hpic img{display:block;width:100%;height:400px;object-fit:cover;object-position:82% 30%;border-radius:190px 190px 22px 22px;box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid rgba(198,160,97,.35)}
 
 .thero .wrap{position:relative}
@@ -82,7 +84,7 @@ details{background:#fff;border:1px solid #eadfc9;border-radius:14px;padding:16px
 .bk-fab{position:fixed;left:0;top:50%;z-index:250;background:var(--gold);color:#fff!important;text-decoration:none!important;padding:18px 12px;border-radius:12px 0 0 12px;box-shadow:-4px 6px 18px rgba(0,0,0,.25);font:700 13px var(--sans);letter-spacing:.06em;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);transition:.2s}
 .bk-fab:hover{padding-left:18px}.bk-fab.off{opacity:0;pointer-events:none}
 @media(max-width:700px){.bk-fab{top:auto;bottom:18px;left:14px;transform:none;writing-mode:horizontal-tb;border-radius:999px;padding:13px 20px}.bk-fab:hover{padding-left:20px}}
-@media(max-width:900px){.hwrap{grid-template-columns:1fr;gap:10px}.hpic{justify-self:center;max-width:260px}.hpic img{height:280px}}
+@media(max-width:900px){.hbg{width:100%;opacity:.45}.hbg:after{background:rgba(20,17,13,.55)}.htxt{min-height:0}}
 #lead{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px}#lead[hidden]{display:none}.lead-b{position:absolute;inset:0;background:rgba(15,10,5,.7)}
 .lead-c{position:relative;width:min(980px,100%);max-height:94vh;overflow:auto;display:grid;grid-template-columns:minmax(260px,.85fr) 1.35fr;background:#fff;color:#222;border-radius:26px;box-shadow:0 30px 90px rgba(0,0,0,.55);animation:leadin .4s cubic-bezier(.2,.8,.2,1)}
 @keyframes leadin{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
@@ -148,8 +150,8 @@ var docs=(window.DOCTORS||[]).filter(function(d){
 var secs=[];function S(id,label,html,alt){secs.push({id:id,label:label});return '<section class="s'+(alt?' alt':'')+'" id="'+id+'"><div class="wrap">'+html+'</div></section>'}
 var h='';
 var HIMG=P.heroImg||P.hero||'';
-h+='<div class="thero"><div class="wrap hwrap"><div class="htxt"><div class="crumb"><a href="index.html">Home</a> / <a href="index.html#sv">Services</a> / '+esc(P.cat)+' / <b>'+esc(P.title)+'</b></div><h1>'+esc(P.title)+'</h1><p class="hs">'+esc(P.sub)+'</p><div class="hbtn"><a class="btn" href="'+WA+'" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn o" href="#book">Book a consultation</a></div></div>'
- +(HIMG?'<div class="hpic"><img'+(P.heroPos?' style="object-position:'+esc(P.heroPos)+'"':'')+' src="'+esc(HIMG)+'" alt="'+esc(P.title)+'" onerror="this.parentNode.remove()"></div>':'')+'</div>'
+h+='<div class="thero">'+(HIMG?'<div class="hbg" style="background-image:url(\''+esc(HIMG)+'\')'+(P.heroPos?';background-position:'+esc(P.heroPos):'')+'"></div>':'')+'<div class="wrap hwrap"><div class="htxt"><div class="crumb"><a href="index.html">Home</a> / <a href="index.html#sv">Services</a> / '+esc(P.cat)+' / <b>'+esc(P.title)+'</b></div><h1>'+esc(P.title)+'</h1><p class="hs">'+esc(P.sub)+'</p><div class="hbtn"><a class="btn" href="'+WA+'" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn o" href="#book">Book a consultation</a></div></div>'
+ +'</div>'
  +(P.stats?'<div class="wrap"><div class="stats">'+P.stats.map(function(s){return '<div><small>'+esc(s[0])+'</small><b>'+esc(s[1])+'</b></div>'}).join('')+'</div></div>':'<div style="height:30px"></div>')+'</div>';
 h+='<div class="sub" id="subnav"><div class="wrap" id="subw"></div></div>';
 var body='';

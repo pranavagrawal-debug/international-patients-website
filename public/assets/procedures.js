@@ -298,3 +298,23 @@ window.PROCEDURES.liposuction.area="body";
    To change one, replace the file name. calf-and-other-body-augmentation has no page on the main site, so it keeps the Body Contouring picture. */
 (function(){var T='https://trueartis.com/storage/services/',M={"double-eyelid-surgery": "01KVAK60MK95T8V3XPT4JNP43M.jpg", "upper-and-lower-eyelid-surgery": "01KVAK60MK95T8V3XPT4JNP43M.jpg", "eye-corner-and-support-procedures": "01KVAK60MK95T8V3XPT4JNP43M.jpg", "rhinoplasty": "01KVAK1ARPVT11PWEWJT7YVXB4.jpg", "facelift-and-lifting": "01KVAJTGMH32P382XQ3ZW8SE33.jpg", "facial-contouring-and-fat-procedures": "01KYKXRADAFWRJ1WW02KAQDV1M.webp", "lip-ear-and-other-facial-procedures": "01KZGDEEGMK29S5FZQFWT14V3A.webp", "breast-augmentation": "01KVCYHVNX3D5SFC5VHYGQWP8G.jpg", "breast-lift-reduction-and-revision": "01KYC74VVDY89MY7FZ4X3CVXVY.webp", "nipple-areola-and-male-chest": "01KVCVF33EA660J8CSGNYJ29G3.jpg", "liposuction": "01KYC0V421A15METSCRXPXJGZP.webp", "tummy-tuck-and-abdominal-surgery": "01KYC168YB08A1K2A1VG63C0JE.webp", "arms-thighs-and-body-lifts": "01KYC1SVSQPSMZ133NE0M3YYVZ.webp", "buttock-and-hip-procedures": "01KYC25DSQBQ440S3YGSHY19YN.webp", "scalp-hair-transplant": "01KYKXD20MFTW1BGZNBEERG0RT.webp", "facial-hair-transplant-and-hair-loss-therapy": "01KYA119T6CEJ3REFNN6PQE226.webp", "botulinum-toxin-botox": "01KVCGG9S2QTJNNHDZD3A72XZV.jpg", "dermal-fillers-and-injectables": "01KY7BA17EKZ401VNB77VMF7CF.webp", "laser-resurfacing-and-skin-treatments": "01KVSXQG1TK4ZTK8B97GQXZCGK.jpg"};
 Object.keys(M).forEach(function(k){var P=window.PROCEDURES[k];if(!P)return;P.hero=T+M[k];if(!P.heroImg||/FACE|body-contouring|non-surgical|Hair-Restoration|breast\.jpg/.test(P.heroImg))P.heroImg=T+M[k]})})();
+/* One "Eyelid Surgery" page instead of three near-duplicates. The old addresses
+   (double-eyelid-surgery, upper-and-lower-eyelid-surgery, eye-corner-and-support-procedures)
+   now open this page, and each of them is listed inside it as a type. */
+(function(){var P=window.PROCEDURES,d=P["double-eyelid-surgery"],u=P["upper-and-lower-eyelid-surgery"],c=P["eye-corner-and-support-procedures"];if(!d||!u||!c)return;
+function uniq(a){var s={};return a.filter(function(x){var k=JSON.stringify(x[0]||x);if(s[k])return false;s[k]=1;return true})}
+var e=Object.assign({},u,{
+ name:"eyelid surgery",title:"Eyelid Surgery (Blepharoplasty) in India",
+ sub:"Double eyelid creation, upper and lower eyelid surgery and eye-corner procedures, planned around your eye shape by senior MCh plastic surgeons at True Artis, Delhi & Gurgaon.",
+ docKey:["Eyelid","Blepharoplasty"],calcQ:"Upper & Lower Eyelid Surgery",
+ stats:[["Op time","45 min – 2 h"],["Hospital stay","Day-care"],["Stay in India","7–10 days"],["Back to work","1–2 weeks"]],
+ what:["Eyelid surgery (blepharoplasty) reshapes the upper eyelids, the lower eyelids or the corners of the eyes. It can create or refine a double-eyelid crease, remove hooding skin, smooth under-eye bags and open or support the eye.","Your surgeon recommends the type, or the combination, that suits your eye shape, heritage and goals. Most eyelid procedures are day-care, and the scars sit in natural creases."],
+ areasEyebrow:"Types of eyelid surgery",areasTitle:"Which eyelid surgery is right for you?",
+ areas:[["Double eyelid surgery","Creates or refines an upper-lid crease by suture, partial-incision or full-incision method."],["Upper eyelid surgery","Removes hooding skin and fat for a cleaner, more open lid."],["Lower eyelid surgery","Removes or repositions fat to smooth under-eye bags and hollows."],["Eye corner procedures","Epicanthoplasty and canthoplasty open or lift the inner and outer corners."],["Ptosis correction","Tightens the lifting muscle to raise a droopy lid."],["Brow lift & revision","Raises low brows, or corrects the result of earlier eyelid surgery."]],
+ candidate:uniq([].concat(d.candidate||[],u.candidate||[])).slice(0,6),
+ faq:uniq([].concat(u.faq||[],d.faq||[],c.faq||[])).slice(0,9)
+});
+P["eyelid-surgery"]=e;P["double-eyelid-surgery"]=e;P["upper-and-lower-eyelid-surgery"]=e;P["eye-corner-and-support-procedures"]=e;
+var R=P.rhinoplasty;if(R){R.areasEyebrow="Types of rhinoplasty";R.areasTitle="Cosmetic, revision and functional nose surgery";R.title="Rhinoplasty (Nose Surgery) in India"}
+window.PROCEDURE_ALIASES=Object.assign(window.PROCEDURE_ALIASES||{},{"Double Eyelid Surgery":"eyelid-surgery","Upper & Lower Eyelid Surgery":"eyelid-surgery","Eye Corner & Support Procedures":"eyelid-surgery"});
+})();

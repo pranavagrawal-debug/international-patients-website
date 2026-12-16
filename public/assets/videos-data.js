@@ -7,4 +7,6 @@ window.VIDEOS=[
 
 /* Pin a video to the FIRST position: any video whose title contains one of these phrases (not case-sensitive) is shown first.
    Add more phrases to pin more videos, in the order you want them. */
-window.VIDEO_PIN=["You Googled It"];
+window.VIDEO_PIN=["tour","You Googled It"];
+
+/* Celebration / office-fun videos (Secret Santa, parties, festivals) are hidden automatically on the home page. */

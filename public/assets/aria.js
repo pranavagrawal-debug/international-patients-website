@@ -47,9 +47,9 @@ root.innerHTML='<button class="ar-l" type="button" aria-label="Chat with Aria"><
 +'<div class="ar-n">Aria shares general information. Prices are indicative; your surgeon confirms your plan.</div></div>';
 document.body.appendChild(root);
 var L=root.querySelector('.ar-l'),P=root.querySelector('.ar-p'),M=root.querySelector('.ar-m'),back=root.querySelector('[data-a=back]');
-var path=[],log=[],busy=false;
+var path=[],log=[],asked={},busy=false;
 function node(p){var n=D;p.forEach(function(i){n=n.k[i]});return n}
-function save(){try{sessionStorage.setItem(KEY,JSON.stringify({path:path,log:log,open:!P.hidden}))}catch(e){}}
+function save(){try{sessionStorage.setItem(KEY,JSON.stringify({path:path,log:log,asked:asked,open:!P.hidden}))}catch(e){}}
 function href(n){
  if(n.t==='page') return {h:BASE+n.u,l:'Open page →'};
  if(n.t==='whatsapp') return {h:'https://wa.me/'+WA+'?text='+encodeURIComponent('Hello True Artis, I would like to know more'+(n.l&&n.l!=='WhatsApp'&&n.l!=='Talk to the team'?' about: '+n.l:'')+'.'),l:'Chat on WhatsApp →',wa:1};
@@ -61,31 +61,33 @@ function bot(text,n){var d=document.createElement('div');d.className='ar-bb';d.t
  var a=n&&href(n);if(a){var x=document.createElement('a');x.className='ar-go'+(a.wa?' wa':'');x.href=a.h;x.textContent=a.l;if(/^https?:/.test(a.h)||window.ARIA_NEWTAB)x.target='_blank';x.rel='noopener';d.appendChild(document.createElement('br'));d.appendChild(x)}
  M.appendChild(d)}
 function me(t){var d=document.createElement('div');d.className='ar-ub';d.textContent=t;M.appendChild(d)}
-function chips(n){var k=n.k||[];if(!k.length&&path.length){k=null}
+/* questions already answered are not offered again; a topic disappears once everything in it has been asked */
+function done(p){var n=node(p);if(!n.k||!n.k.length)return !!asked[p.join('.')];for(var i=0;i<n.k.length;i++)if(!done(p.concat(i)))return false;return true}
+function chips(p){var n=node(p),k=(n.k||[]).map(function(ch,i){return {ch:ch,i:i}}).filter(function(o){return !done(p.concat(o.i))});
  var c=document.createElement('div');c.className='ar-c';
- (k||[]).forEach(function(ch,i){var b=document.createElement('button');b.type='button';b.textContent=ch.l;b.onclick=function(){pick(i)};c.appendChild(b)});
- if(!k){var b=document.createElement('button');b.type='button';b.textContent='Ask something else';b.onclick=function(){up()};c.appendChild(b)}
+ k.forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o.ch.l;b.onclick=function(){pick(o.i)};c.appendChild(b)});
+ if(!k.length){var b=document.createElement('button');b.type='button';b.textContent=p.length?'Ask something else':'Start again';b.onclick=function(){p.length?up():start()};c.appendChild(b)}
  M.appendChild(c)}
 function scroll(){M.scrollTop=M.scrollHeight}
 function render(){M.innerHTML='';log.forEach(function(e){if(e.u)me(e.u);else bot(e.b,e.p?node(e.p):null)});
- [].forEach.call(M.querySelectorAll('.ar-c'),function(c){c.remove()});chips(node(path));back.disabled=!path.length;scroll()}
+ [].forEach.call(M.querySelectorAll('.ar-c'),function(c){c.remove()});chips(path);back.disabled=!path.length;scroll()}
 function say(text,p,then){busy=true;[].forEach.call(M.querySelectorAll('.ar-c'),function(c){c.classList.add('used')});
  var t=document.createElement('div');t.className='ar-dots';t.innerHTML='<i></i><i></i><i></i>';M.appendChild(t);scroll();
  setTimeout(function(){t.remove();log.push({b:text,p:p});bot(text,p?node(p):null);busy=false;then&&then();scroll();save()},450+Math.min(700,text.length*6))}
 function pick(i){if(busy)return;var n=node(path).k[i];me(n.l);log.push({u:n.l});var p=path.concat(i);
- if(n.k&&n.k.length) path=p;
- say(n.r,p,function(){chips(n.k&&n.k.length?n:node(path));back.disabled=!path.length;save()});}
+ if(n.k&&n.k.length) path=p; else asked[p.join('.')]=1;
+ say(n.r,p,function(){chips(path);back.disabled=!path.length;save()});}
 function up(){if(busy)return;if(path.length)path=path.slice(0,-1);var n=node(path);[].forEach.call(M.querySelectorAll('.ar-c'),function(c){c.classList.add('used')});
- say(path.length?n.r:'What else can I help you with?',null,function(){chips(n);back.disabled=!path.length;save()})}
-function home(){if(busy)return;path=[];[].forEach.call(M.querySelectorAll('.ar-c'),function(c){c.classList.add('used')});say('Sure. What would you like to explore?',null,function(){chips(D);back.disabled=true;save()})}
-function start(){path=[];log=[];M.innerHTML='';say(D.hi,null,function(){chips(D);back.disabled=true;save()})}
+ say(path.length?n.r:'What else can I help you with?',null,function(){chips(path);back.disabled=!path.length;save()})}
+function home(){if(busy)return;path=[];[].forEach.call(M.querySelectorAll('.ar-c'),function(c){c.classList.add('used')});say('Sure. What would you like to explore?',null,function(){chips([]);back.disabled=true;save()})}
+function start(){path=[];log=[];asked={};M.innerHTML='';say(D.hi,null,function(){chips([]);back.disabled=true;save()})}
 function open(){P.hidden=false;L.hidden=true;if(!log.length)start();else render();save()}
 function minimise(){P.hidden=true;L.hidden=false;L.querySelector('b').textContent='Continue with Aria';save()}
-function close(){P.hidden=true;L.hidden=false;L.querySelector('b').textContent='Ask Aria';path=[];log=[];M.innerHTML='';try{sessionStorage.removeItem(KEY)}catch(e){}}
+function close(){P.hidden=true;L.hidden=false;L.querySelector('b').textContent='Ask Aria';path=[];log=[];asked={};M.innerHTML='';try{sessionStorage.removeItem(KEY)}catch(e){}}
 L.onclick=open;
 root.querySelector('.ar-hb').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var a=b.getAttribute('data-a');if(a==='min')minimise();else if(a==='ref'){if(!busy)start()}else if(a==='x')close()});
 back.onclick=up;root.querySelector('[data-a=home]').onclick=home;
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!P.hidden)minimise()});
-try{var s=JSON.parse(sessionStorage.getItem(KEY)||'null');if(s&&s.log&&s.log.length){path=s.path||[];log=s.log;if(s.open){P.hidden=false;L.hidden=true;render()}else L.querySelector('b').textContent='Continue with Aria'}}catch(e){}
+try{var s=JSON.parse(sessionStorage.getItem(KEY)||'null');if(s&&s.log&&s.log.length){path=s.path||[];log=s.log;asked=s.asked||{};if(s.open){P.hidden=false;L.hidden=true;render()}else L.querySelector('b').textContent='Continue with Aria'}}catch(e){}
 window.Aria={open:open,minimise:minimise,close:close,restart:start};
 })();

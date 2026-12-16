@@ -16,7 +16,7 @@
 /* hero */
 .thero{position:relative;color:#fff;background:linear-gradient(120deg,#14110d 0%,#241c14 60%,#3a2c1d 100%);padding:34px 0 0}
 .hwrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:48px;align-items:center}
-.hpic{justify-self:center;width:100%;max-width:380px;margin-bottom:34px}.hpic img{display:block;width:100%;height:400px;object-fit:cover;border-radius:190px 190px 22px 22px;box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid rgba(198,160,97,.35)}
+.hpic{justify-self:center;width:100%;max-width:380px;margin-bottom:34px}.hpic img{display:block;width:100%;height:400px;object-fit:cover;object-position:82% 30%;border-radius:190px 190px 22px 22px;box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid rgba(198,160,97,.35)}
 
 .thero .wrap{position:relative}
 .crumb{font:500 13px var(--sans);color:#d8cdbb}.crumb a:hover{color:#fff}.crumb b{color:var(--gold);font-weight:500}
@@ -149,7 +149,7 @@ var secs=[];function S(id,label,html,alt){secs.push({id:id,label:label});return 
 var h='';
 var HIMG=P.heroImg||P.hero||'';
 h+='<div class="thero"><div class="wrap hwrap"><div class="htxt"><div class="crumb"><a href="index.html">Home</a> / <a href="index.html#sv">Services</a> / '+esc(P.cat)+' / <b>'+esc(P.title)+'</b></div><h1>'+esc(P.title)+'</h1><p class="hs">'+esc(P.sub)+'</p><div class="hbtn"><a class="btn" href="'+WA+'" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn o" href="#book">Book a consultation</a></div></div>'
- +(HIMG?'<div class="hpic"><img src="'+esc(HIMG)+'" alt="'+esc(P.title)+'" onerror="this.parentNode.remove()"></div>':'')+'</div>'
+ +(HIMG?'<div class="hpic"><img'+(P.heroPos?' style="object-position:'+esc(P.heroPos)+'"':'')+' src="'+esc(HIMG)+'" alt="'+esc(P.title)+'" onerror="this.parentNode.remove()"></div>':'')+'</div>'
  +(P.stats?'<div class="wrap"><div class="stats">'+P.stats.map(function(s){return '<div><small>'+esc(s[0])+'</small><b>'+esc(s[1])+'</b></div>'}).join('')+'</div></div>':'<div style="height:30px"></div>')+'</div>';
 h+='<div class="sub" id="subnav"><div class="wrap" id="subw"></div></div>';
 var body='';

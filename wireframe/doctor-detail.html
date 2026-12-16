@@ -126,9 +126,10 @@ details{background:#fff;border:1px solid #eadfc9;border-radius:14px;padding:16px
 .ex{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;background:#fff;border:1px solid #eee3d2;border-radius:18px;padding:20px 12px;color:var(--ink)!important;text-decoration:none!important;transition:transform .2s,box-shadow .2s}
 a.ex:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(120,90,40,.14)}.ex img,.ex .mono{width:84px;height:84px}.ex .mono{border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font:400 26px var(--serif);color:var(--brown);background:#fbf6ee}
 .ex b{font:600 14px var(--sans)}.ex small{font:600 11px var(--sans);color:var(--brown)}
-.hmem{margin:22px 0 0}.hmem small{display:block;font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#8a7a66;margin-bottom:10px}.hmem>div{display:flex;flex-wrap:wrap;gap:10px}
-.lg.hm{width:auto;min-width:64px;height:58px;padding:6px 12px;background:#fff;border:1px solid #eadfcc;border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(90,60,20,.08)}
-.lg.hm img{max-height:44px;max-width:120px;width:auto;height:auto;display:block}.lg.hm .mono{font:700 12px var(--sans);color:var(--brown);background:none;width:auto;height:auto}
+.hmem{margin:24px 0 30px}.hmem small{display:block;font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#8a7a66;margin-bottom:12px}.hmem>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;max-width:560px}
+.lg.hm{width:auto;height:76px;padding:8px;background:#fff;border:1px solid #eadfcc;border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(90,60,20,.08);box-sizing:border-box}
+.lg.hm img{max-height:60px;max-width:92%;width:auto;height:auto;object-fit:contain;display:block}.lg.hm .mono{font:700 12px var(--sans);color:var(--brown);background:none;width:auto;min-width:0;height:auto;padding:0}
+@media(max-width:600px){.hmem>div{grid-template-columns:repeat(3,1fr)}.lg.hm{height:66px}.lg.hm img{max-height:50px}}
 .mem{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
 .mc2{background:#fff;border:1px solid #eee3d2;border-radius:18px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 .lg{height:72px;width:100%;display:flex;align-items:center;justify-content:center}.lg img{max-height:72px;max-width:150px;object-fit:contain}
@@ -190,7 +191,9 @@ if(ex.length)h+=sec('expertise','<div class="eyebrow">Expertise</div><h2>What '+
   var ic=x.icon?'<img src="/assets/expertise/'+esc(x.icon)+'.png" alt="" loading="lazy">':'<span class="mono">'+esc(x.n.split(/[\s&]+/).filter(Boolean).slice(0,2).map(function(w){return w[0].toUpperCase()}).join(''))+'</span>';
   return x.p?'<a class="ex" href="treatment-detail.html?p='+esc(x.p)+'">'+ic+'<b>'+esc(x.n)+'</b><small>Learn more →</small></a>':'<div class="ex">'+ic+'<b>'+esc(x.n)+'</b></div>'}).join('')+'</div>',true);
 /* memberships */
-if(d.awards&&d.awards.length)h+=sec('memberships','<div class="eyebrow">Recognition</div><h2>Awards & highlights</h2><div class="aw">'+d.awards.map(function(a){return '<div>'+esc(a)+'</div>'}).join('')+'</div>');
+if(mem.length||(d.awards&&d.awards.length))h+=sec('memberships','<div class="eyebrow">Memberships & recognition</div><h2>Professional memberships</h2>'
+ +(mem.length?'<div class="mem">'+mem.map(function(m,i){return '<div class="mc2"><div class="lg" data-m="'+i+'"><span class="mono">'+esc(m.s||m.n)+'</span></div><b>'+esc(m.n)+'</b></div>'}).join('')+'</div>':'')
+ +((d.awards&&d.awards.length)?'<h3 style="font:400 24px var(--serif);margin:34px 0 0">Awards & highlights</h3><div class="aw">'+d.awards.map(function(a){return '<div>'+esc(a)+'</div>'}).join('')+'</div>':''));
 /* videos (filled in below) */
 h+='<section class="s alt" id="videos" hidden><div class="wrap"><div class="eyebrow">Videos</div><h2>Watch '+esc(d.name)+'</h2><div class="vg" id="vg"></div><a class="vmore" target="_blank" rel="noopener" href="'+YT+'">More videos on the True Artis YouTube channel →</a></div></section>';
 /* patient stories */

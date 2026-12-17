@@ -181,11 +181,11 @@ function(){ // 4 surgeon
   return h+foot()},
 function(){ // 5 stay
   var c=calc(),h=head('Stay & services','Choose your hotel, then any extras. Nights are set from your procedure.');
-  h+='<h3 class="g">Your hotel</h3><div class="grid g2">'+Object.keys(C.rooms).map(function(k){var r=C.rooms[k];return opt(S.room===k,'room','data-v="'+k+'"',r.n,inr(r.inr7)+' for 7 nights'+(CUR!=='INR'?' · about '+money(r.inr7/(RATES.INR||88))+'':''))}).join('')+'</div>';
+  h+='<h3 class="g">Your hotel</h3><div class="grid g2">'+Object.keys(C.rooms).map(function(k){var r=C.rooms[k];return opt(S.room===k,'room','data-v="'+k+'"',r.n,money(r.inr7/(RATES.INR||88))+' for 7 nights')}).join('')+'</div>';
   h+='<div class="nights">Recommended stay <b>'+c.days+' night'+(c.days===1?'':'s')+'</b> for safe recovery<span class="st"><span class="chip" data-a="ex" data-v="-1" aria-label="One night less">−</span><b>'+c.nights+'</b><span class="chip" data-a="ex" data-v="1" aria-label="One night more">+</span></span><span class="hp">Hotel: '+money(c.hotel)+'</span></div>';
   h+='<h3 class="g">Translator</h3><div class="chips"><span class="chip'+(!S.tr?' on':'')+'" data-a="tr" data-v="0">No, I speak English</span><span class="chip'+(S.tr?' on':'')+'" data-a="tr" data-v="1">Yes, I need a translator</span></div>';
   if(S.tr)h+='<div style="max-width:320px;margin-top:12px"><label class="l">Which language? *</label><select id="lang"><option value="">Choose a language</option>'+C.langs.map(function(l){return '<option'+(S.lang===l?' selected':'')+'>'+l+'</option>'}).join('')+'</select></div>';
-  h+='<h3 class="g">Airport transfer</h3><div class="chips"><span class="chip'+(S.car==='none'?' on':'')+'" data-a="car" data-v="none">'+CARS.none+'</span><span class="chip'+(S.car==='airport'?' on':'')+'" data-a="car" data-v="airport">'+CARS.airport+' · '+inr(C.carInr)+'</span></div>';
+  h+='<h3 class="g">Airport transfer</h3><div class="chips"><span class="chip'+(S.car==='none'?' on':'')+'" data-a="car" data-v="none">'+CARS.none+'</span><span class="chip'+(S.car==='airport'?' on':'')+'" data-a="car" data-v="airport">'+CARS.airport+' · '+money(C.carInr/(RATES.INR||88))+'</span></div>';
   return h+foot(!S.tr||!!S.lang)},
 function(){ // 6 explore
   var M=window.INDIA_MAP,X=window.PLACEX||{};

@@ -226,3 +226,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
  addEventListener('load',function(){setTimeout(go,60)});
 })();
+
+/* ---- Aria chatbot on every page (not on the price editor) ---- */
+(function(){if(window.ARIA_DATA||/price-editor|aria-preview/.test(location.pathname))return;function go(){var s=document.createElement('script');s.src='/assets/aria.js';s.defer=true;document.body.appendChild(s)}if(document.body)go();else document.addEventListener('DOMContentLoaded',go)})();

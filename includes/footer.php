@@ -25,5 +25,6 @@
     <p>&copy; <?= date('Y') ?> <?= e(site('name')) ?></p>
   </div>
 </footer>
+<script src="/assets/aria.js" defer></script>
 </body>
 </html>

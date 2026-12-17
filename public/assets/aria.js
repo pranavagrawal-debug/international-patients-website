@@ -32,9 +32,9 @@ var css=''
 +'.ar-f{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--ln);background:#fff}'
 +'.ar-f button,.ar-f a{flex:1;background:#faf7f1;border:1px solid var(--ln);border-radius:10px;padding:8px 6px;font:600 12px Montserrat,system-ui,sans-serif;color:#5b4a33;cursor:pointer;text-align:center;text-decoration:none!important}'
 +'.ar-f button:hover{border-color:var(--g);color:var(--b)}.ar-f button:disabled{opacity:.4;cursor:default}.ar-f .wa{background:#eaf6ee;border-color:#cfe8d6;color:#1f7a44!important}'
-+'.ar-form{align-self:stretch;background:#fff;border:1px solid var(--ln);border-radius:16px;border-top-left-radius:4px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;animation:arin .2s ease}.ar-form p{margin:0 0 2px;font-size:13.5px}.ar-form input{font:500 13.5px Montserrat,system-ui,sans-serif;border:1px solid var(--ln);border-radius:10px;padding:9px 11px;outline:none;width:100%}.ar-form input:focus{border-color:var(--g)}.ar-form .r{display:flex;gap:8px;margin-top:2px}.ar-form button{flex:1;border-radius:999px;padding:9px 12px;font:600 12.5px Montserrat,system-ui,sans-serif;cursor:pointer;border:1.5px solid var(--g);background:#fff;color:#7a5a24}.ar-form button.p{background:#1d1b18;border-color:#1d1b18;color:#fff}.ar-form .e{color:#b4432c;font-size:12px;min-height:0}'
++'.ar-form{align-self:stretch;background:#fff;border:1px solid var(--ln);border-radius:16px;border-top-left-radius:4px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;animation:arin .2s ease}.ar-form p{margin:0 0 2px;font-size:13.5px}.ar-form input{font:500 13.5px Montserrat,system-ui,sans-serif;border:1px solid var(--ln);border-radius:10px;padding:9px 11px;outline:none;width:100%}.ar-form input:focus{border-color:var(--g)}.ar-form .r{display:flex;gap:8px;margin-top:2px}.ar-form button{flex:1;border-radius:999px;padding:9px 12px;font:600 12.5px Montserrat,system-ui,sans-serif;cursor:pointer;border:1.5px solid var(--g);background:#fff;color:#7a5a24}.ar-form button.p{background:#1d1b18;border-color:#1d1b18;color:#fff}.ar-form .e{color:#b4432c;font-size:12px;min-height:0}.ar-ph{display:flex;align-items:stretch;border:1px solid var(--ln);border-radius:10px;overflow:hidden}.ar-ph:focus-within{border-color:var(--g)}.ar-ph .cc{display:flex;align-items:center;padding:0 9px;background:#faf7f1;border-right:1px solid var(--ln);font:600 13px Montserrat,system-ui,sans-serif;color:#9a8c75;white-space:nowrap}.ar-ph .cc.on{color:#1d1b18}.ar-ph input{border:0!important;border-radius:0!important}'
 +'.ar-n{font-size:10.5px;color:#9a8c75;text-align:center;padding:0 12px 8px;background:#fff}'
-+'@media(max-width:640px){.ar-p{right:0;bottom:0;top:0;width:100vw;max-width:100vw;height:auto;max-height:none;border-radius:0}.ar-l{right:10px;bottom:112px;padding:3px;border-radius:50%}.ar-l>span:last-child{display:none}.ar-l .ar-av{width:44px;height:44px}.ar-l .ar-dot{left:auto;right:2px;top:2px}}';
++'@media(max-width:640px){.ar-p{right:0;bottom:0;top:0;width:100vw;max-width:100vw;height:auto;max-height:none;border-radius:0}.ar-l{right:10px;bottom:var(--ar-b,112px);transition:bottom .2s;padding:3px;border-radius:50%}.ar-l>span:last-child{display:none}.ar-l .ar-av{width:44px;height:44px}.ar-l .ar-dot{left:auto;right:2px;top:2px}}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 var I={min:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg>',
  ref:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>',
@@ -85,22 +85,33 @@ function loadCalc(){if(window.CALC||document.getElementById('ar-calc'))return;va
 function pick(i){if(busy)return;var n=node(path).k[i];me(n.l);log.push({u:n.l});var p=path.concat(i);
  if(n.k&&n.k.length) path=p; else asked[p.join('.')]=1;
  nq++;
- say(n.pid?priceText(n):n.r,p,function(){if(!lead&&nq>=3)askLead();else chips(path);back.disabled=!path.length;save()});}
-/* after a few questions, ask for name, country and phone (sent like the enquiry form) */
-function askLead(){lead=1;save();busy=true;var t=document.createElement('div');t.className='ar-dots';t.innerHTML='<i></i><i></i><i></i>';M.appendChild(t);scroll();
- setTimeout(function(){t.remove();busy=false;
+ function answer(){say(n.pid?priceText(n):n.r,p,function(){chips(path);back.disabled=!path.length;save()})}
+ if(!lead&&nq>=3)askLead(answer);else answer()}
+function loadEnq(cb){if(window.TAEnquiry)return cb();var sc=document.getElementById('ar-enq');if(!sc){sc=document.createElement('script');sc.id='ar-enq';sc.src='/assets/enquiry.js';document.head.appendChild(sc)}
+ sc.addEventListener('load',cb);sc.addEventListener('error',cb)}
+/* on the 3rd question, ask for name, country and phone BEFORE the answer (with a skip), so the answer and its links come after */
+function askLead(then){lead=1;save();busy=true;var t=document.createElement('div');t.className='ar-dots';t.innerHTML='<i></i><i></i><i></i>';M.appendChild(t);scroll();
+ loadEnq(function(){setTimeout(function(){t.remove();busy=false;
+ var E=window.TAEnquiry,D=E?E.DIAL.slice().sort(function(a,b){return a.name.localeCompare(b.name)}):[],g=E&&E.guessIso?E.guessIso():'';
+ var opts=D.map(function(c){return '<option value="'+c.name+'">'+E.flag(c.iso)+' +'+c.code+'</option>'}).join('');
  var f=document.createElement('form');f.className='ar-form';f.noValidate=true;
- f.innerHTML='<p>So our team can help you personally, may I have your name, country and phone number?</p><input name="name" placeholder="Your name" autocomplete="name"><input name="country" placeholder="Country" autocomplete="country-name"><input name="phone" type="tel" placeholder="Phone / WhatsApp with country code, e.g. +44 7700 900123" autocomplete="tel"><div class="e"></div><div class="r"><button type="button" class="s">Maybe later</button><button type="submit" class="p">Send</button></div>';
- M.appendChild(f);scroll();f.querySelector('input').focus({preventScroll:true});
- f.querySelector('.s').onclick=function(){f.remove();lead=2;log.push({b:'No problem. You can share your details any time with "Talk to the team".'});bot(log[log.length-1].b);chips(path);scroll();save()};
- f.onsubmit=function(e){e.preventDefault();var v=function(k){return f.elements[k].value.trim()},ph=v('phone').replace(/[^\d+ ]/g,'');
+ f.innerHTML='<p>Happy to answer that. First, may I have your name, country and phone number so our team can send you a personal plan?</p><input name="name" placeholder="Your name" autocomplete="name"><input name="country" list="ar-cl" placeholder="Search your country" autocomplete="off"><datalist id="ar-cl">'+opts+'</datalist><div class="ar-ph"><span class="cc">+</span><input name="phone" type="tel" inputmode="tel" placeholder="Phone / WhatsApp number" autocomplete="tel-national"></div><div class="e"></div><div class="r"><button type="button" class="s">Skip, show answer</button><button type="submit" class="p">Send &amp; continue</button></div>';
+ M.appendChild(f);scroll();
+ var ci=f.elements.country,cc=f.querySelector('.cc'),code='';
+ function sync(){var c=E&&E.findCountry(ci.value);code=c?c.code:'';cc.textContent=c?E.flag(c.iso)+' +'+c.code:'+';cc.classList.toggle('on',!!c)}
+ ci.addEventListener('input',sync);ci.addEventListener('change',sync);
+ if(g&&E){for(var j=0;j<D.length;j++)if(D[j].iso===g){ci.value=D[j].name;break}sync()}
+ f.querySelector('input').focus({preventScroll:true});
+ f.querySelector('.s').onclick=function(){f.remove();lead=2;save();then()};
+ f.onsubmit=function(e){e.preventDefault();var v=function(k){return f.elements[k].value.trim()},raw=v('phone').replace(/[^\d+ ]/g,'').trim();
+  var ph=raw.charAt(0)==='+'?raw:(code?'+'+code+' '+raw.replace(/^0+/,''):raw);
   if(!v('name')||!/^\+?\d[\d ]{5,}$/.test(ph)){f.querySelector('.e').textContent='Please add your name and a valid phone number.';return}
   var qs=log.filter(function(x){return x.u}).map(function(x){return x.u}).join(' | ');
   f.querySelector('.p').disabled=true;f.querySelector('.p').textContent='Sending…';
   fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:v('name'),country:v('country'),phone:ph,source:'aria-chatbot',page:location.href,message:'Asked Aria: '+qs})}).catch(function(){}).then(function(){
-   f.remove();lead=3;me(v('name')+' · '+(v('country')||'')+' · '+ph);log.push({u:v('name')+' · '+(v('country')||'')+' · '+ph});
-   say('Thank you, '+v('name').split(' ')[0]+'! Our international patient team will contact you shortly. Is there anything else I can help with?',null,function(){chips(path);save()})})}
- },600)}
+   f.remove();lead=3;var line=v('name')+' · '+(v('country')||'')+' · '+ph;me(line);log.push({u:line});
+   say('Thank you, '+v('name').split(' ')[0]+'! Our international patient team will contact you shortly. Now, to your question:',null,then)})}
+ },500)})}
 function up(){if(busy)return;if(path.length)path=path.slice(0,-1);var n=node(path);[].forEach.call(M.querySelectorAll('.ar-c'),function(c){c.classList.add('used')});
  say(path.length?n.r:'What else can I help you with?',null,function(){chips(path);back.disabled=!path.length;save()})}
 function home(){if(busy)return;path=[];[].forEach.call(M.querySelectorAll('.ar-c'),function(c){c.classList.add('used')});say('Sure. What would you like to explore?',null,function(){chips([]);back.disabled=true;save()})}

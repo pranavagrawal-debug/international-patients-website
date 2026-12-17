@@ -90,5 +90,5 @@ function send(form,lead){var eq=form._eq||{files:[]};
 function canSharePhotos(form){var f=(form._eq&&form._eq.files||[]).map(function(x){return x.file});try{return f.length&&navigator.canShare&&navigator.canShare({files:f})}catch(e){return false}}
 function sharePhotos(form,text){var f=form._eq.files.map(function(x){return x.file});return navigator.share({files:f,text:text}).catch(function(){})}
 
-window.TAEnquiry={DIAL:DIAL,flag:flag,findCountry:findCountry,phoneField:phoneField,reqField:reqField,photoField:photoField,bind:bind,send:send,canSharePhotos:canSharePhotos,sharePhotos:sharePhotos,css:css};
+window.TAEnquiry={DIAL:DIAL,guessIso:guessIso,flag:flag,findCountry:findCountry,phoneField:phoneField,reqField:reqField,photoField:photoField,bind:bind,send:send,canSharePhotos:canSharePhotos,sharePhotos:sharePhotos,css:css};
 })();

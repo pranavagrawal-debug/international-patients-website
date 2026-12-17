@@ -386,17 +386,17 @@ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').mat
 if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.add('in');o.disconnect()}},{threshold:.1});o.observe(s)}else s.classList.add('in');
 var car=document.getElementById('wiCar'),sl=car.querySelectorAll('.wi-sl'),dots=document.getElementById('wiDots'),cnt=document.getElementById('wiCnt'),i=0,names=['Medical tourism','Care','Places','Cities'];
 var timer=null,held=false,inView=false;
-function sched(){clearTimeout(timer);if(reduce||held||!inView)return;timer=setTimeout(function(){if(document.hidden){sched();return}go(i+1)},SLIDE_MS[i])}
+function sched(){clearTimeout(timer);if(held||!inView)return;timer=setTimeout(function(){if(document.hidden){sched();return}go(i+1)},SLIDE_MS[i])}
 for(var k=0;k<sl.length;k++){(function(k){var b=document.createElement('button');b.setAttribute('aria-label','Show slide '+(k+1)+': '+names[k]);b.addEventListener('click',function(){hold();go(k)});dots.appendChild(b)})(k)}
 function go(n){i=(n+sl.length)%sl.length;for(var k=0;k<sl.length;k++){sl[k].classList.toggle('on',k===i);dots.children[k].classList.toggle('on',k===i)}cnt.textContent=(i+1)+' / '+sl.length;sched()}
 document.getElementById('wiPrev').addEventListener('click',function(){hold();go(i-1)});
 document.getElementById('wiNext').addEventListener('click',function(){hold();go(i+1)});
 car.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){hold();go(i-1)}else if(e.key==='ArrowRight'){hold();go(i+1)}});
 var tp=null;function hold(){held=true;clearTimeout(timer);clearTimeout(tp);tp=setTimeout(function(){held=false;sched()},12000)}
-var x0=null;car.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;hold()},{passive:true});
-car.addEventListener('touchend',function(e){if(x0!==null){var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(d<0?i+1:i-1);x0=null}});
+var x0=null;car.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true}); /* a page scroll over the slider must not pause it; only a real swipe does */
+car.addEventListener('touchend',function(e){if(x0!==null){var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50){hold();go(d<0?i+1:i-1)}x0=null}});
 go(0);
-if('IntersectionObserver' in window){new IntersectionObserver(function(e){inView=e[0].isIntersecting;if(inView){sched()}else clearTimeout(timer)},{threshold:.25,rootMargin:'0px 0px 300px 0px'}).observe(car)}else{inView=true;sched()}
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){inView=e[0].isIntersecting;if(inView){sched()}else clearTimeout(timer)},{threshold:0,rootMargin:'0px 0px 200px 0px'}).observe(car)}else{inView=true;sched()}
 var list=[],dn;try{dn=new Intl.DisplayNames(['en'],{type:'region'})}catch(x){}
 if(dn){for(var a=65;a<91;a++)for(var b=65;b<91;b++){var c=String.fromCharCode(a,b),n;try{n=dn.of(c)}catch(x){continue}if(n&&n!==c&&n!=='Unknown Region'&&c!=='IN'&&c!=='AQ')list.push(n)}list.sort();document.getElementById('wiCl').innerHTML=list.map(function(n){return '<option value="'+n.replace(/"/g,'')+'">'}).join('')}
 var inp=document.getElementById('wiCo'),res=document.getElementById('wiRes');

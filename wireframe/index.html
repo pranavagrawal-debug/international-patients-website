@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><link rel="icon" href="/assets/images/favicon.png">
+<title>Home wireframe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Marcellus&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;color:#222;background:#fff}
+a{color:#222;text-decoration:none}a:hover{text-decoration:underline}
+.img{background:linear-gradient(to top right,transparent calc(50% - 1px),#b0b0b0 50%,transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),#b0b0b0 50%,transparent calc(50% + 1px)),#ececec;border:1px solid #b0b0b0;display:flex;align-items:center;justify-content:center;color:#444;font:600 12px/1.2 system-ui;text-align:center;box-sizing:border-box}
+.img span{background:#ececec;padding:2px 8px}
+.bar{height:10px;background:#d2d2d2;border-radius:2px}
+.h{height:22px;background:#8f8f8f;border-radius:2px}
+.btn{border:1.5px solid #444;padding:13px 22px;font:600 13px system-ui;color:#222;display:inline-block;text-align:center}
+.btn.f{background:#444;color:#fff}
+.tag{position:absolute;top:10px;left:14px;font:600 10px system-ui;letter-spacing:.08em;color:#666;text-transform:uppercase}
+.sec{position:relative;padding:60px 64px 56px;border-bottom:1px dashed #aaa}
+.card{border:1px solid #aaa;padding:16px;display:flex;flex-direction:column;gap:10px;background:#fafafa}
+
+/* EDIT HERE: hero background photo. Upload your image to public/assets/hero.jpg (GitHub: Add file > Upload files) and it appears automatically. */
+:root{--hero-image:url('/assets/hero.jpg')}
+.hero{position:relative;min-height:640px;padding:96px 64px 160px;box-sizing:border-box;color:#fff;border-bottom:1px dashed #aaa;background:#222;overflow:hidden}
+.hero-slides,.hero-shade{position:absolute;inset:0}.hero-slides{z-index:0}
+.hero-shade{z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 68%,rgba(0,0,0,.92) 88%),linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.08) 100%)}
+.hs-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .6s ease}.hs-slide.on{opacity:1}
+.hs-arrow{position:absolute;z-index:3;top:46%;width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);background:rgba(0,0,0,.35);color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:0}.hs-arrow:hover{background:#c59d5f;border-color:#c59d5f}
+.hs-prev{left:20px}.hs-next{right:20px}
+.hs-dots{position:absolute;z-index:3;right:64px;bottom:44px;display:flex;gap:8px}.hs-dots button{width:10px;height:10px;border-radius:50%;border:1.5px solid #fff;background:transparent;padding:0;cursor:pointer}.hs-dots button.on{background:#c59d5f;border-color:#c59d5f;width:26px;border-radius:6px}
+.hero-copy{position:relative;z-index:2;max-width:660px;display:flex;flex-direction:column;gap:20px}
+.hero .eyebrow{display:flex;align-items:center;gap:14px;font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#e3c28a}.hero .eyebrow:before{content:"";width:44px;height:1.5px;background:#e3c28a}
+.hero h1,.hero h1 *{background:none!important;color:#fff!important;text-shadow:0 2px 18px rgba(0,0,0,.35)}.hero h1{font:400 58px/1.08 var(--serif);margin:0}.hero h1 em,.hero h1 em *{font-style:normal;color:#e3c28a!important}
+.hero .lead{font:400 17px/1.7 var(--sans);color:#f1f1f1;max-width:580px}
+.hero .vzPill{display:inline-flex;align-items:center;gap:11px;align-self:flex-start;margin-top:2px;padding:9px 16px 9px 11px;border-radius:999px;background:rgba(10,22,16,.46);border:1px solid rgba(90,200,140,.45);backdrop-filter:blur(7px);text-decoration:none;transition:.2s}
+.hero .vzPill:hover{background:rgba(10,22,16,.66);border-color:#4ec98a;text-decoration:none}
+.hero .vzPill svg{width:19px;height:19px;color:#4ec98a;flex:none}
+.hero .vzPill b{font:600 13.5px/1.35 var(--sans);color:#fff}
+.hero .vzPill i{font-style:normal;font:600 13px var(--sans);color:#8fe0b4;white-space:nowrap}
+@media(max-width:620px){.hero .vzPill{padding:9px 13px 9px 10px;gap:9px}.hero .vzPill b{font-size:12.5px}.hero .vzPill i{display:none}}
+.hero .hlink{font:600 14px var(--sans);color:#fff;border-bottom:1.5px solid #fff;padding-bottom:3px;text-decoration:none}.hero .hlink:hover{color:#e3c28a;border-color:#e3c28a;text-decoration:none}
+@media(max-width:800px){.hero{padding:70px 22px 190px}.hero h1{font-size:38px}.hs-arrow{top:auto;bottom:100px;width:40px;height:40px}.hs-dots{right:20px;bottom:112px}}
+.hero .tag{color:#ddd}
+.hero .t{background:rgba(255,255,255,.85);border-radius:2px}
+.chip{border:1.5px solid #bbb;padding:10px 14px;font:600 12px system-ui;color:#222;background:#fff;text-align:center;min-width:76px}
+.chip.on{background:#333;color:#fff;border-color:#333}
+
+/* EDIT HERE: TRUE ARTIS brand colours and fonts (colours sampled from trueartis.com; fonts are a close match) */
+:root{--gold:#c59d5f;--brown:#aa6d2b;--bg:#f8f7f4;--ink:#1d1d1b;--red:#b3472d;--serif:'Marcellus',Georgia,serif;--sans:'Montserrat',system-ui,sans-serif}
+body{font-family:var(--sans);color:var(--ink)}
+nav{font-family:var(--sans)!important}
+.btn{font-family:var(--sans);border-color:var(--gold);border-radius:999px}
+.btn.f{background:var(--gold);border-color:var(--gold);color:#fff}
+.chip{font-family:var(--sans)}
+.chip.on{background:var(--gold);border-color:var(--gold)}
+/* Know your doctors */
+.dr-sec{background:var(--bg)}
+.dr-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;gap:16px;flex-wrap:wrap}
+.dr-head h2{font:400 36px var(--serif);margin:0}
+.dr-ctrl{display:flex;gap:12px;align-items:center}
+.dr-all{font:600 13px var(--sans);color:var(--brown);margin-right:8px}
+.dr-arrow{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);background:#fff;color:var(--gold);font-size:20px;line-height:1;cursor:pointer;padding:0}
+.dr-arrow:hover:not(:disabled){background:var(--gold);color:#fff}
+.dr-arrow:disabled{opacity:.35;cursor:default}
+.dr-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 14px;scrollbar-width:none}
+.dr-track::-webkit-scrollbar{display:none}
+.dr-card{flex:0 0 250px;scroll-snap-align:start;background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:10px;color:inherit}
+.dr-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.12);text-decoration:none}
+.dr-photo{width:100%;aspect-ratio:1/1;border-radius:10px;border:2px solid var(--gold);background:#e9dcc6;overflow:hidden;display:flex;align-items:center;justify-content:center;font:400 54px var(--serif);color:var(--gold)}
+.dr-photo img{width:100%;height:100%;object-fit:cover;object-position:top}
+.dr-name{font:400 20px var(--serif);margin:4px 0 0}
+.dr-deg{font-size:11px;line-height:1.5;color:var(--red);font-weight:500;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dr-role{font-size:13px;line-height:1.45;color:#444;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dr-link{margin-top:auto;align-self:stretch;text-align:center;position:relative;overflow:hidden;padding:11px 16px;border-radius:999px;background:var(--gold);color:#fff;font:600 13px var(--sans);transition:background .2s}.dr-card:hover .dr-link{background:var(--brown)}
+.dr-link .ar{display:inline-block;animation:nud 1.3s ease-in-out infinite}@keyframes nud{50%{transform:translateX(5px)}}
+.dr-link:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shn 2.8s ease-in-out infinite}@keyframes shn{60%,100%{left:130%}}
+.dr-hint{margin:6px 0 0;color:#8b7f6e;font:500 14px var(--sans)}
+.dr-track,.sp-track{scroll-snap-type:none!important;scroll-behavior:auto!important}
+
+/* Body map */
+.bm{background:#fff}.bm-grid{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:48px;align-items:center}
+.bm h2{font:400 36px var(--serif);margin:0 0 10px}.bm p{color:#555;max-width:520px;line-height:1.6}
+.bm-fig{background:var(--bg);border-radius:20px;padding:16px;text-align:center}
+.bm-tog{display:inline-flex;gap:6px;margin-bottom:8px}.bm-tog span{padding:7px 18px;border-radius:999px;border:1.5px solid var(--gold);font:600 12px var(--sans);cursor:pointer}.bm-tog span.on{background:var(--gold);color:#fff}
+.bm svg{width:100%;max-width:300px;height:auto}.body{fill:#e9dcc6}
+.hs{fill:var(--gold);fill-opacity:.35;stroke:var(--gold);stroke-width:2;cursor:pointer;transition:.2s;transform-box:fill-box;transform-origin:center}
+.hs:hover,.hs.hot{fill-opacity:.9;transform:scale(1.35)}.hs.pulse{animation:pl 2s infinite}@keyframes pl{50%{fill-opacity:.7}}
+.bm [data-side=rear]{display:none}.bm.rear [data-side=front]{display:none}.bm.rear [data-side=rear]{display:inline}
+.bm-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.bm-chips a{border:1.5px solid var(--gold);border-radius:999px;padding:10px 18px;font:600 13px var(--sans);cursor:pointer;background:#fff}.bm-chips a:hover,.bm-chips a.hot{background:var(--gold);color:#fff;text-decoration:none}
+.zoomfx{position:fixed;inset:0;z-index:9999;pointer-events:none;background:radial-gradient(circle at var(--x) var(--y),#f8f7f4 0,#c59d5f 60%,#aa6d2b 100%);clip-path:circle(0 at var(--x) var(--y));transition:clip-path .75s cubic-bezier(.6,0,.2,1)}
+.zoomfx.go{clip-path:circle(150% at var(--x) var(--y))}
+@media(max-width:800px){.bm-grid{grid-template-columns:1fr}}
+
+.bm-img{position:relative;max-width:380px;margin:0 auto;line-height:0}.bm-img img{width:100%;height:auto;border-radius:12px;user-select:none}
+.hsb{position:absolute;width:11%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(197,157,95,.9);background:rgba(197,157,95,.18);cursor:pointer;padding:0;transition:.2s;animation:hsp 2.2s infinite}
+.hsb:hover,.hsb.hot{background:rgba(197,157,95,.55);transform:translate(-50%,-50%) scale(1.25);box-shadow:0 0 0 8px rgba(197,157,95,.25);animation:none}
+@keyframes hsp{0%{box-shadow:0 0 0 0 rgba(197,157,95,.55)}70%{box-shadow:0 0 0 14px rgba(197,157,95,0)}100%{box-shadow:0 0 0 0 rgba(197,157,95,0)}}
+.bm-pop{position:absolute;left:58%;top:2%;background:#fff;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:8px;display:flex;flex-direction:column;gap:2px;z-index:5;line-height:1.3}
+.bm-pop[hidden]{display:none}.bm-pop a{padding:9px 16px;border-radius:10px;font:600 13px var(--sans);white-space:nowrap}.bm-pop a:hover{background:var(--gold);color:#fff;text-decoration:none}
+.brand{display:flex;flex-direction:column;align-items:flex-start;line-height:1;text-decoration:none}.brand img{height:40px;width:auto;display:block}.brand small{font:600 9px var(--sans,system-ui);letter-spacing:.24em;text-transform:uppercase;color:#aa6d2b;margin-top:4px;padding-left:2px}
+
+.hst{display:flex;flex-direction:column;gap:2px;max-width:200px}.hst b{font:400 34px var(--serif);color:#f1dcb5}.hst span{font:500 12px/1.4 var(--sans);color:#eee}
+.sv{background:var(--bg)}.sv h2{font:400 36px var(--serif);margin:0 0 6px}.sv .sub{color:#666;margin:0 0 24px;font-size:14px}
+.sv-row{display:flex;gap:16px}.sv-card{flex:1;min-width:0;background:#fff;border-radius:14px;overflow:hidden;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.06);border-bottom:3px solid transparent;transition:.2s;color:inherit}
+.sv-card:hover,.sv-card.on{border-bottom-color:var(--gold);box-shadow:0 8px 22px rgba(0,0,0,.12);text-decoration:none}
+.sv-ph{aspect-ratio:4/3;background:linear-gradient(135deg,#e9dcc6,#c59d5f);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font:400 46px var(--serif);color:rgba(255,255,255,.85)}
+.sv-t{padding:14px 16px;font:400 19px var(--serif)}.sv-card.on .sv-t,.sv-card:hover .sv-t{color:var(--brown)}.sv-t small{display:block;font:500 12px var(--sans);color:#888;margin-top:3px}
+.sv-pan{position:relative;background:#fff;border-radius:14px;margin-top:18px;padding:22px 26px;box-shadow:0 8px 28px rgba(0,0,0,.1);border-top:3px solid var(--gold);min-height:120px}
+.sv-pan:before{content:"";position:absolute;top:-12px;left:var(--cx,10%);width:20px;height:20px;background:#fff;border-left:3px solid var(--gold);border-top:3px solid var(--gold);transform:translateX(-50%) rotate(45deg)}
+.sv-pan h3{font:400 22px var(--serif);margin:0 0 12px;color:var(--brown)}.sv-list{columns:3;column-gap:28px;margin:0 0 14px;padding:0;list-style:none}
+.sv-list li{break-inside:avoid;padding:6px 0;border-bottom:1px solid #f0ebe0}.sv-list a{font:500 14px var(--sans)}.sv-list a:hover{color:var(--brown)}.sv-all{font:600 13px var(--sans);color:var(--brown)}
+
+.sv-sub{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:0 0 14px}.sv-sub h4{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#a8823f;margin:0 0 8px}.sv-list.one{columns:1;margin:0}.sv-list.one small{display:block;font:400 12px var(--sans);color:#888;margin-top:3px}
+@media(max-width:800px){.sv-sub{grid-template-columns:1fr 1fr}.sv-row{flex-wrap:wrap}.sv-card{flex:0 0 calc(50% - 8px)}.sv-list{columns:1}}
+[dir=rtl] .dr-track{direction:ltr}[dir=rtl] .dr-card{direction:rtl}
+
+/* ---- Your journey (how it works) ---- */
+.jr{background:#fff;padding:70px 64px 90px}
+.jr-top{display:flex;gap:6px;position:sticky;top:var(--hh,72px);z-index:5;background:#fff;padding-top:12px;margin-bottom:0}
+.jr-pin{position:sticky;top:calc(var(--hh,72px) + var(--th,40px));z-index:1;background:#fff;padding-top:6px}
+.jr-tab{flex:1;text-align:left;background:none;border:0;padding:0;cursor:pointer;font:600 12px var(--sans);color:#999;transition:color .3s}
+.jr-tab i{display:block;height:3px;background:#e4ddd0;border-radius:2px;overflow:hidden;margin-bottom:10px}.jr-tab i b{display:block;height:100%;width:0;background:var(--gold)}
+.jr-tab.on{color:var(--ink)}
+.jr-hero{background:linear-gradient(120deg,#6f4413,#aa6d2b 55%,#c59d5f);border-radius:26px 26px 0 0;padding:26px 44px 90px;color:#fff;position:relative;overflow:hidden}
+.jr-hero:after{content:"";position:absolute;right:-90px;top:-120px;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,.07)}
+.jr-hero small{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#f1dcb5}.jr-hero h2{font:400 34px/1.15 var(--serif);margin:10px 0 0;max-width:620px}
+.jr-stack{position:relative}
+.jr-c{position:sticky;top:calc(var(--t0,200px) + var(--i)*12px);z-index:2;margin:0 22px 26px;background:#fff;border-radius:24px;box-shadow:0 -6px 40px rgba(0,0,0,.12);padding:30px 34px 32px;transform-origin:50% 0;will-change:transform;border:1px solid #eadfc9}
+.jr-c:first-child{margin-top:-62px}.jr-c:last-child{margin-bottom:0}
+.jr-c .jr-in{transition:opacity .25s}
+.jr-head{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}.jr-num{font:400 70px/0.9 var(--serif);color:transparent;-webkit-text-stroke:1.6px var(--gold)}
+.jr-head h3{font:400 30px var(--serif);margin:0}.jr-head span{display:block;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#888;margin-top:6px}
+.jr-c p.jr-note{margin:16px 0 26px;font-size:15px;line-height:1.6;color:#555;max-width:760px}
+.jr-steps{display:grid;grid-template-columns:repeat(var(--cols),1fr);row-gap:26px}
+.jr-step{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:0 8px}
+.jr-step.ln:before{content:"";position:absolute;top:22px;left:calc(50% + 34px);right:calc(-50% + 34px);border-top:2px dashed #d9c49a}
+.jr-no{font:700 11px var(--sans);color:var(--brown);letter-spacing:.1em}
+.jr-ic{width:48px;height:48px;border-radius:14px;background:#fff;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:22px;position:relative;z-index:1}
+.jr-step:nth-child(2n) .jr-ic{background:var(--gold)}
+.jr-step b{font:600 14px var(--sans);margin-top:4px}.jr-step em{font:400 12.5px/1.45 var(--sans);font-style:normal;color:#666;max-width:190px}.jr-step u{text-decoration:none;font:600 11px var(--sans);color:var(--brown);margin-top:2px}
+.jr-c.dark{background:#1f1a15;color:#fff}.jr-c.dark .jr-note,.jr-c.dark .jr-step em{color:#cfc6b8}.jr-c.dark .jr-head span{color:#b9ad9a}.jr-c.dark .jr-ic{background:#2c251d}.jr-c.dark .jr-step b{color:#fff}.jr-c.dark .jr-step u,.jr-c.dark .jr-no{color:#e6c88f}
+.jr-tag{margin-top:24px;font:400 20px var(--serif);color:var(--brown);font-style:italic}.jr-c.dark .jr-tag{color:#e6c88f}
+.jr-fine{font-size:12px;color:#888;margin:36px 22px 0;line-height:1.55}
+@media(max-width:800px){.jr{padding:36px 14px 50px}.jr-tab span{font-size:10px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.jr-hero{padding:20px 18px 76px}.jr-hero h2{font-size:23px}.jr-c{margin:0 2px 20px;padding:20px 14px 22px}.jr-num{font-size:52px}.jr-head h3{font-size:22px}.jr-steps{--cols:2!important}.jr-step.ln:before{display:none}.jr-step em{font-size:12px}}
+
+/* ---- Step inside True Artis ---- */
+.sp{background:var(--bg);padding:70px 0 80px!important}.sp-head{text-align:center;max-width:640px;margin:0 auto 34px;padding:0 20px}
+.sp-eye{display:flex;align-items:center;justify-content:center;gap:14px;font:600 13px var(--sans);letter-spacing:.14em;color:var(--brown)}.sp-eye i{width:42px;height:1px;background:var(--gold)}
+.sp-head h2{font:400 44px/1.15 var(--serif);margin:12px 0 12px;color:#2b2620}.sp-head p{margin:0;color:#8b7f6e;font:400 16px/1.6 var(--sans)}
+.sp-wrap{position:relative;max-width:1400px;margin:0 auto;padding:0 64px}
+.sp-track{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 4px 14px}.sp-track::-webkit-scrollbar{display:none}
+.sp-card{flex:0 0 calc((100% - 84px)/4);scroll-snap-align:start;background:#fff;border:1px solid #e6dfd1;border-radius:18px;overflow:hidden;cursor:zoom-in;padding:0;text-align:left;font:inherit;transition:transform .25s,box-shadow .25s}
+.sp-card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(60,40,10,.14)}
+.sp-card .im{aspect-ratio:5/4;background:linear-gradient(135deg,#d9c3a0,#b88a4a) center/cover}.sp-card .tx{padding:18px 22px 22px;min-height:112px}
+.sp-card small{display:block;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--brown);margin-bottom:8px}.sp-card b{display:block;font:400 21px var(--serif);color:#2b2620;margin-bottom:6px}.sp-card span{display:block;font:400 14px/1.5 var(--sans);color:#8b7f6e}
+.sp-ar{position:absolute;top:44%;width:58px;height:58px;border-radius:50%;border:0;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.16);font-size:30px;line-height:1;cursor:pointer;color:#222;z-index:2}.sp-ar:hover{background:var(--gold);color:#fff}.sp-l{left:10px}.sp-r{right:10px}
+.lb{position:fixed;inset:0;z-index:1000;background:rgba(15,10,5,.92);display:flex;align-items:center;justify-content:center}.lb[hidden]{display:none}
+.lb figure{margin:0;max-width:min(1100px,86vw);text-align:center}.lb img{max-width:100%;max-height:78vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}.lb figcaption{color:#f0e6d2;font:400 18px var(--serif);margin-top:14px}.lb figcaption small{display:block;font:400 13px var(--sans);color:#bfae91;margin-top:4px}
+.lb-x{position:absolute;top:18px;right:24px;background:none;border:0;color:#fff;font-size:44px;line-height:1;cursor:pointer}
+.lb-a{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:rgba(0,0,0,.35);color:#fff;font-size:30px;cursor:pointer}.lb-p{left:22px}.lb-n{right:22px}.lb-a:hover{background:var(--gold);border-color:var(--gold)}
+@media(max-width:1100px){.sp-card{flex-basis:calc((100% - 28px)/2)}}
+@media(max-width:640px){.sp-wrap{padding:0 14px}.sp-card{flex-basis:84%}.sp-ar{display:none}.sp-head h2{font-size:32px}.lb-a{width:42px;height:42px}.lb-p{left:8px}.lb-n{right:8px}}
+
+.bm-hint{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:9px 16px;border-radius:999px;background:var(--brown);color:#fff;font:600 12.5px var(--sans);animation:bmh 2.4s ease-in-out infinite}.bm-hint svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round}@keyframes bmh{50%{box-shadow:0 0 0 8px rgba(170,109,43,.18)}}
+.bm-tip{position:absolute;left:62%;top:3%;z-index:6;background:#222;color:#fff;font:600 12px var(--sans);padding:6px 11px;border-radius:8px;line-height:1.2;animation:tipb 1.2s ease-in-out infinite;pointer-events:none}.bm-tip:before{content:"";position:absolute;left:-5px;top:50%;margin-top:-5px;border:5px solid transparent;border-right-color:#222;border-left:0}@keyframes tipb{50%{transform:translateX(6px)}}
+.jr-ic{border-radius:50%!important;width:54px!important;height:54px!important;background:#fff!important;border:1px solid #d9c49a!important;box-shadow:0 4px 14px rgba(170,109,43,.12)}.jr-step:nth-child(2n) .jr-ic{background:#fff!important}
+.jr-ic svg{width:25px;height:25px;stroke:#aa6d2b;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.jr-c.dark .jr-ic{background:#2c251d!important;border-color:#6b5638!important}.jr-c.dark .jr-ic svg{stroke:#e6c88f}
+.jr-step.ln:before{top:34px!important;left:calc(50% + 38px)!important;right:calc(-50% + 38px)!important;border-top:1px dashed #d9c49a!important}.jr-no{font-size:11px}
+
+.sp-tap{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:9px 18px;border-radius:999px;background:#fff;border:1px solid var(--gold);color:var(--brown);font:600 13px var(--sans);animation:tapp 2.4s ease-in-out infinite}.sp-tap svg{width:18px;height:18px;fill:none;stroke:var(--brown);stroke-width:1.8;stroke-linecap:round}@keyframes tapp{50%{box-shadow:0 0 0 8px rgba(197,157,95,.2)}}
+.sp-card .im{position:relative;overflow:hidden;background-size:cover;background-position:center;transition:transform .5s}.sp-card:hover .im{transform:scale(1.05)}
+.sp-card .zm{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25);animation:zmp 2.2s ease-in-out infinite}.sp-card .zm svg{width:22px;height:22px;fill:none;stroke:#aa6d2b;stroke-width:1.8;stroke-linecap:round}@keyframes zmp{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,255,255,.7)}50%{transform:scale(1.08);box-shadow:0 0 0 10px rgba(255,255,255,0)}}
+.sp-card .ce{position:absolute;left:0;right:0;bottom:0;padding:34px 0 14px;text-align:center;color:#fff;font:600 13px var(--sans);letter-spacing:.06em;background:linear-gradient(transparent,rgba(0,0,0,.6));opacity:0;transition:opacity .25s}.sp-card:hover .ce{opacity:1}
+.lb-im{overflow:hidden;border-radius:10px;display:inline-block;line-height:0;box-shadow:0 20px 60px rgba(0,0,0,.5)}.lb-im img{cursor:zoom-in;transition:transform .3s;box-shadow:none;border-radius:0;display:block;transform-origin:50% 50%;user-select:none}.lb.z .lb-im img{transform:scale(2.4);cursor:zoom-out}
+.lb-tip{margin-top:8px;color:#bfae91;font:500 12.5px var(--sans)}
+.vd{background:#fff;padding:70px 0 80px!important}.vd-grid{max-width:1280px;margin:0 auto;padding:0 64px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.vd-card{border:0;padding:0;background:none;text-align:left;cursor:pointer;font:inherit;border-radius:16px;overflow:hidden;box-shadow:0 8px 26px rgba(60,40,10,.1);background:#fff;transition:transform .25s,box-shadow .25s}.vd-card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(60,40,10,.18)}
+.vd-th{position:relative;aspect-ratio:16/9;background:#2b2218 center/cover}.vd-th:after{content:"";position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgba(197,157,95,.95) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M9 6.500v11l9-5.500z'/%3E%3C/svg%3E") center/32px no-repeat;box-shadow:0 0 0 0 rgba(197,157,95,.6);animation:vp 2.2s infinite}@keyframes vp{70%{box-shadow:0 0 0 16px rgba(197,157,95,0)}}
+.vd-t{padding:16px 18px 20px;font:600 15px/1.4 var(--sans);color:#2b2620;min-height:78px}
+.vd-more{text-align:center;margin-top:34px}.vd-empty{grid-column:1/-1;text-align:center;color:#8b7f6e;padding:20px}
+.vdm .vd-frame{width:min(1000px,92vw);aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}.vdm iframe{width:100%;height:100%;border:0}
+@media(max-width:1000px){.vd-grid{grid-template-columns:1fr 1fr;padding:0 24px}}@media(max-width:640px){.vd-grid{grid-template-columns:1fr}}
+
+/* journey: snake layout with arrows (desktop) */
+@media(min-width:801px){.jr-steps{row-gap:52px!important}.jr-step{grid-row:var(--r);grid-column:var(--c)}
+.jr-step.ln:after,.jr-step.ll:after,.jr-step.dn:after{content:"";position:absolute;width:8px;height:8px;border:solid #c59d5f;border-width:0}
+.jr-step.ln:after{top:30px;right:calc(-50% + 30px);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+.jr-step.ll:before{content:"";position:absolute;top:34px;left:calc(-50% + 38px);right:calc(50% + 38px);border-top:1px dashed #d9c49a}
+.jr-step.ll:after{top:30px;left:calc(-50% + 30px);border-width:0 0 1.5px 1.5px;transform:rotate(45deg)}
+.jr-step.dn:before{content:"";position:absolute;left:50%;top:calc(100% + 4px);height:30px;border-left:1px dashed #d9c49a}
+.jr-step.dn:after{left:calc(50% - 4px);top:calc(100% + 28px);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}}
+@media(max-width:800px){.jr-step{grid-row:auto;grid-column:auto}.jr-step.ll:before,.jr-step.dn:before,.jr-step:after{display:none!important}}
+
+/* WHY INDIA */
+.wi{position:relative;background:linear-gradient(180deg,#fcf8ef,#f3e8d2);color:#2b2620;padding:60px 0 64px!important;border-bottom:0!important;overflow:hidden}
+.wi .sp-eye{color:var(--brown)}.wi .sp-eye i{background:var(--gold)}
+.wi .sp-head{max-width:720px;margin-bottom:0}.wi .sp-head h2{color:#2b2620;font-size:40px;margin:8px 0 8px}.wi .sp-head h2 em{font-style:normal;color:var(--brown)}.wi .sp-head p{color:#6b6256;font-size:15.5px;line-height:1.65}
+/* carousel: media always on the left */
+.wi-car{position:relative;width:calc(100% - 32px);max-width:1280px;margin:28px auto 0;background:#fffaf0;box-shadow:0 16px 40px rgba(80,55,20,.18);outline:none}
+.wi-sl{display:none;grid-template-columns:1.4fr 1fr;min-height:480px}
+.wi-sl.on{display:grid;animation:wiFade .55s ease}
+@keyframes wiFade{from{opacity:0}to{opacity:1}}
+.wi-md{position:relative;overflow:hidden;min-height:300px;display:flex;align-items:center;justify-content:center;padding:clamp(16px,1.6vw,28px);background:radial-gradient(circle at 30% 20%,#f8eed8,#e8d6b2 72%)}
+.wi-pc{position:relative;width:min(100%,1100px);aspect-ratio:16/10;background:#fffdf8;padding:14px 14px 52px;border-radius:6px;box-shadow:0 2px 3px rgba(60,40,10,.25),0 24px 50px rgba(60,40,10,.35);transform:rotate(-1.6deg)}
+.wi-ph{position:relative;width:100%;height:100%;overflow:hidden;background:#2b2218;border-radius:2px}
+.wi-ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.wi-pc:after{content:"";position:absolute;right:16px;bottom:8px;width:54px;height:36px;background:url(/assets/why-india/flag.png) center/cover;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.wi-pcap2{position:absolute;left:18px;right:18px;bottom:0;height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;font:italic 400 clamp(15px,1.3vw,19px) var(--serif);color:#5a4a36}
+.wi-pcap2 b{font-weight:400;color:var(--brown)}
+.wi-pdots{display:flex;gap:4px}.wi-pdots i{width:14px;height:3px;border-radius:3px;background:#d9c9a8;transition:background .2s}.wi-pdots i.on{background:var(--brown)}
+.wi-tx{padding:clamp(26px,3.6vw,60px) clamp(26px,4vw,64px) 96px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,#fffaf0,#f7ecd6)}
+.wi-ey{font:600 11.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--brown);margin:0 0 12px}
+.wi-h{font:400 clamp(28px,2.6vw,40px)/1.15 var(--serif);color:#2b2620;margin:0 0 12px}
+.wi-p{margin:0;font:400 clamp(14px,1vw,16px)/1.65 var(--sans);color:#6b6256}.wi-p b{color:#2b2620;font-weight:600}
+.wi-hi{font:400 clamp(38px,3.6vw,56px)/1.1 var(--serif);color:var(--brown);margin:0 0 8px}
+.wi-st{display:grid;gap:0}.wi-st>div{padding:14px 0;border-bottom:1px solid #eadfca}.wi-st>div:first-child{padding-top:0}.wi-st>div:last-child{border:0;padding-bottom:0}
+.wi-n{font:400 clamp(30px,2.8vw,42px)/1.1 var(--serif);color:var(--brown);margin:0 0 4px}
+.wi-srch{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.wi-srch input{width:100%;max-width:340px;box-sizing:border-box;padding:10px 16px;border-radius:999px;border:1.5px solid var(--gold);background:#fff;color:#2b2620;font:500 14px var(--sans);outline:none}.wi-srch input:focus{border-color:var(--brown)}.wi-srch input::placeholder{color:#a99877}
+.wi-res{font:400 13px/1.5 var(--sans);color:#6b6256;min-height:18px}.wi-res b{color:#2b2620}.wi-res a{margin-left:6px;color:var(--brown);font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--gold)}
+.wi-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.wi-chips span{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;border:1.5px solid var(--gold);background:#fff;font:600 12px var(--sans);color:var(--brown)}
+.wi-chips span:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.wi-ph.wi-collage{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,1fr);gap:4px;background:none}
+.wi-collage>img{position:static;width:100%;height:100%;min-height:0;object-fit:cover}
+@media(max-width:600px){.wi-ph.wi-collage{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(5,1fr)}.wi-pc:has(.wi-collage){aspect-ratio:3/4.4}}
+/* controls */
+.wi-ctl{position:absolute;right:clamp(20px,3vw,48px);bottom:24px;display:flex;align-items:center;gap:14px;z-index:3}
+.wi-ctl button.ar{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);background:#fff;color:var(--brown);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s,box-shadow .2s}
+.wi-ctl button.ar:hover{background:var(--brown);color:#fff;box-shadow:0 8px 20px rgba(120,70,20,.3)}
+.wi-ctl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wi-dots{display:flex;gap:8px;align-items:center}.wi-dots button{width:9px;height:9px;border-radius:99px;border:0;padding:0;background:#d9c9a8;cursor:pointer;transition:all .3s}.wi-dots button.on{width:26px;background:var(--brown)}
+.wi-cnt{font:600 12px var(--sans);letter-spacing:.12em;color:#6b6256;min-width:38px;text-align:center}
+/* cards */
+.wi-grid{width:calc(100% - 32px);max-width:1280px;margin:18px auto 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.wi-c{position:relative;border:1px solid #eadfca;border-radius:16px;padding:clamp(18px,1.4vw,26px);background:#fff;box-shadow:0 6px 20px rgba(80,55,20,.07);transition:transform .3s,border-color .3s,box-shadow .3s;opacity:0;transform:translateY(18px);overflow:hidden}
+.wi.in .wi-c{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease,border-color .3s,box-shadow .3s}
+.wi-c:hover{border-color:var(--gold);box-shadow:0 14px 34px rgba(80,55,20,.16)}
+.wi-c:before{content:"";position:absolute;left:20px;top:0;width:38px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#e3c28a,#c59d5f)}
+.wi-ic{width:34px;height:34px;border-radius:10px;border:1.5px solid rgba(170,109,43,.4);display:flex;align-items:center;justify-content:center;margin-bottom:12px;background:#f8f1e2}
+.wi-ic svg{width:18px;height:18px;fill:none;stroke:var(--brown);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wi-big{font:400 clamp(22px,1.7vw,28px)/1.15 var(--serif);color:#2b2620;margin:0 0 7px}
+.wi-sm{margin:0;font:400 clamp(13px,.9vw,15px)/1.6 var(--sans);color:#6b6256}.wi-sm a{color:var(--brown);border-bottom:1px solid rgba(170,109,43,.5);text-decoration:none}
+.wi-cta{text-align:center;margin-top:26px}
+@media(max-width:1180px){.wi-grid{grid-template-columns:repeat(2,1fr)}.wi-c:last-child{grid-column:1/-1}}
+@media(max-width:980px){.wi-sl{grid-template-columns:1fr}.wi-md{min-height:280px}.wi-tx{padding-bottom:90px}.wi-ctl{left:0;right:0;justify-content:center;bottom:20px}}
+@media(max-width:600px){.wi .sp-head h2{font-size:32px}.wi-grid{grid-template-columns:1fr}.wi-pc{transform:none}}
+@media(prefers-reduced-motion:reduce){.wi-c{opacity:1;transform:none}.wi-sl.on{animation:none}.wi-stage>img{transition:none}}
+
+/* compact: keep Why India close to the height of the other sections */
+.wi{padding:32px 0 32px!important}
+.wi .sp-head h2{font-size:32px;margin:4px 0}.wi .sp-head p{font-size:14px;line-height:1.5}
+.wi .wi-car{margin-top:16px}
+.wi .wi-sl{min-height:380px}
+.wi .wi-md{min-height:0;padding:16px 20px}
+.wi .wi-pc{width:min(100%,640px);height:348px;aspect-ratio:auto}
+.wi .wi-tx{padding:22px 36px 70px}
+.wi .wi-ey{margin-bottom:8px}.wi .wi-h{font-size:28px;margin-bottom:8px}.wi .wi-hi{font-size:34px}.wi .wi-p{font-size:14px;line-height:1.55}
+.wi .wi-chips{margin-top:12px;gap:6px}.wi .wi-chips span{padding:5px 11px}
+.wi .wi-st{grid-template-columns:1fr 1fr;column-gap:22px}
+.wi .wi-st>div{padding:10px 0;border:0}.wi .wi-n{font-size:28px}.wi .wi-srch{margin-top:6px}.wi .wi-srch input{padding:7px 12px;font-size:12.5px}
+.wi .wi-ctl{bottom:14px}.wi .wi-ctl button.ar{width:36px;height:36px}
+.wi .wi-grid{margin-top:12px;gap:10px}
+.wi .wi-c{padding:14px 16px;border-radius:12px}.wi .wi-ic{display:none}.wi .wi-big{font-size:18px;margin-bottom:4px}.wi .wi-sm{font-size:12.5px;line-height:1.45}
+.wi .wi-cta{margin-top:16px}
+@media(max-width:980px){.wi .wi-pc{height:auto;aspect-ratio:16/10}.wi .wi-sl{min-height:0}}
+@media(max-width:600px){.wi .wi-pc:has(.wi-collage){aspect-ratio:4/5}.wi .wi-st{grid-template-columns:1fr}}
+.hstats{display:flex;gap:24px;margin-top:14px;flex-wrap:nowrap;align-items:flex-start}.hstats .hst{flex:0 1 auto;min-width:0}.hstats .hst:last-child{flex-shrink:0}
+@media(max-width:600px){.hstats{flex-wrap:wrap}}
+/* Hero: wide layout + "I'd love to refine my..." bar that jumps to Our services */
+.hero{padding-bottom:72px;padding-top:72px;min-height:0}
+@media(min-width:1101px){.hero-copy{max-width:none;gap:18px}.hero h1{max-width:1080px}.hero .lead{max-width:820px}}
+.hrow{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:20px 28px;flex-wrap:wrap;margin-top:6px}
+.hrow .hstats{margin-top:0}
+.tq{display:inline-flex;align-items:center;gap:6px;padding:6px 6px 6px 8px;border-radius:999px;background:#fffaf2;
+  box-shadow:0 14px 34px -14px rgba(0,0,0,.7),0 0 0 1px rgba(198,160,97,.5);font-family:var(--sans);white-space:nowrap}
+@keyframes tqPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.tq-say{font:500 14px/1.2 var(--sans);color:#1d1915;margin:0 10px 0 16px;pointer-events:none}
+.tq-say b{font:inherit;font-weight:700;letter-spacing:.01em;color:#a8823f;display:inline-block;margin-right:.28em;animation:tqPop .6s cubic-bezier(.2,1.6,.4,1) .4s both}
+.tq-opts{display:flex;gap:2px}
+.tq-opts a{display:inline-flex;align-items:center;padding:10px 12px;border-radius:999px;font:600 14px var(--sans);color:#1d1915;text-decoration:none;transition:background .25s,color .25s}
+.tq-opts a::after{content:"\2192";display:inline-block;width:0;overflow:hidden;opacity:0;transition:width .25s,opacity .25s,margin .25s}
+.tq-opts a:hover,.tq-opts a:focus-visible{background:#c6a061;color:#fff;text-decoration:none;outline:none}
+.tq-opts a:hover::after,.tq-opts a:focus-visible::after{width:1em;margin-left:6px;opacity:1}
+@media(prefers-reduced-motion:reduce){.tq-say b{animation:none}}
+@media(max-width:800px){.hero{padding-bottom:150px}.hrow{display:block}.hrow .tq{margin-top:20px}
+  .tq{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-radius:20px;white-space:normal}
+  .tq-say{font-size:14px;margin:0 4px}.tq-opts{width:100%;flex-wrap:wrap}.tq-opts a{flex:1;justify-content:center;padding:9px 8px;background:#f1e8d9}}
+/* Seasonal: snowfall over the hero (Dec 1 - Jan 6 only) */
+.hero-snow{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;pointer-events:none}
+/* Seasonal (html.xmas, set by the snow script Dec 1 - Jan 6): Santa cap, snow caps, lights, drift */
+.xm-lights{display:none}
+.xmas .xm-lights{display:block;position:absolute;z-index:3;left:0;right:0;top:0;height:26px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 20'%3E%3Cpath d='M0 3Q23 17 46 3' fill='none' stroke='rgba(198,160,97,.55)' stroke-width='1.2'/%3E%3C/svg%3E") 0 0/46px 20px repeat-x}
+.xmas .xm-lights i{position:absolute;width:8px;height:12px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--c);
+  box-shadow:0 0 10px 2px var(--c);animation:xmTw 1.8s ease-in-out infinite alternate}
+@keyframes xmTw{from{opacity:.35;box-shadow:0 0 2px 0 var(--c)}to{opacity:1}}
+.xmas .brand{position:relative}
+.xmas .brand::before{content:"";position:absolute;z-index:2;width:30px;height:24px;left:-6px;top:3px;transform:rotate(-24deg);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 52'%3E%3Cpath d='M8 40C10 22 22 6 40 6c10 0 17 6 19 16-6-4-12-4-15 2l-6 16z' fill='%23d62b2b'/%3E%3Cpath d='M40 6c10 0 17 6 19 16-4-2-8-3-11-1C46 13 44 8 40 6z' fill='%23a81d1d'/%3E%3Crect x='3' y='36' width='42' height='12' rx='6' fill='%23fff'/%3E%3Ccircle cx='58' cy='26' r='6' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+@media(prefers-reduced-motion:reduce){.xmas .xm-lights i{animation:none}}
+</style>
+<div style="width:100%;max-width:1280px;margin:0 auto;background:#fff">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:0 64px;height:72px;border-bottom:1px solid #888">
+<a href="index.html" class="brand"><img src="/assets/logo.png" alt="TRUE ARTIS"><small>International Patients</small></a>
+<nav style="display:flex;gap:28px;font:500 14px system-ui"><a href="#why-india">Why India</a><a href="visa.html">Visa</a><a href="index.html#sv">Treatments</a><a href="doctors.html">Doctors</a><a href="price-calculator.html">Price calculator</a><a href="plan-your-visit.html">Plan your visit</a><a href="faq.html">FAQ</a><a href="enquiry.html">Contact</a></nav>
+<a href="enquiry.html" class="btn f">WhatsApp / Send an enquiry</a>
+</div>
+
+<div class="hero">
+<div class="hero-slides" id="heroSlides"></div><div class="hero-shade"></div>
+<canvas class="hero-snow" id="heroSnow" aria-hidden="true"></canvas>
+<div class="xm-lights" id="xmLights" aria-hidden="true"></div>
+<script>
+(function(){var d=new Date(),m=d.getMonth(),day=d.getDate();if(!((m===11)||(m===0&&day<=6)))return;document.documentElement.classList.add('xmas');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var c=document.getElementById('heroSnow');if(!c)return;var x=c.getContext('2d'),W,H,F=[],dpr=Math.min(window.devicePixelRatio||1,2),on=true;
+function size(){W=c.offsetWidth;H=c.offsetHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+function flake(y0){return{x:Math.random()*W,y:y0==null?Math.random()*H:y0,r:Math.random()*2.6+.8,v:Math.random()*.7+.35,s:Math.random()*Math.PI*2,a:Math.random()*.4+.5}}
+function seed(){size();F=[];var n=Math.round(Math.min(220,W/7));for(var i=0;i<n;i++)F.push(flake())}seed();window.addEventListener('load',seed);
+function tick(){if(on){x.clearRect(0,0,W,H);for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.v;f.s+=.01;f.x+=Math.sin(f.s)*.3;if(f.y>H+4){F[i]=flake(-4);continue}
+x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fillStyle='rgba(255,255,255,'+f.a+')';x.fill()}}requestAnimationFrame(tick)}
+window.addEventListener('resize',seed);
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){on=e[0].isIntersecting}).observe(c);
+requestAnimationFrame(tick);
+function lights(){var L=document.getElementById('xmLights');if(!L)return;var cols=['#e3c995','#c6a061','#f3e2bd'],h='',k=Math.ceil(L.offsetWidth/46)+1;for(var j=0;j<k;j++)h+='<i style="left:'+(j*46+19)+'px;--c:'+cols[j%3]+';animation-delay:'+(j%4*.45)+'s;top:9px"></i>';L.innerHTML=h}
+lights();window.addEventListener('load',lights);window.addEventListener('resize',lights);})();
+</script>
+<button class="hs-arrow hs-prev" id="hsPrev" aria-label="Previous photo">&#8592;</button><button class="hs-arrow hs-next" id="hsNext" aria-label="Next photo">&#8594;</button><div class="hs-dots" id="hsDots"></div>
+<div class="hero-copy">
+<div class="eyebrow"><span>International patient services</span><span>· India, Delhi &amp; Gurgaon</span></div>
+<h1><span>Cosmetic surgery in India.</span> <em>Expert care, every step of the way.</em></h1>
+<div class="lead">Senior MCh surgeons, hospital-grade operating theatres and a quick turnaround, with warm, attentive care throughout. One team looks after you from first enquiry and visa, through your stay and surgery, to recovery back home.</div>
+<div style="display:flex;gap:22px;align-items:center;margin-top:6px;flex-wrap:wrap"><a href="enquiry.html" class="btn f">Request a private consultation</a><a href="#journey" class="hlink">See your journey →</a></div>
+<a class="vzPill" href="visa.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4.5 5.8v5.4c0 4.6 3.1 8.4 7.5 10.3 4.4-1.9 7.5-5.7 7.5-10.3V5.8z"/><path d="m8.8 12.1 2.2 2.2 4.2-4.6"/></svg><b>FRRO-registered with the Government of India to issue medical visa letters</b><i>How it works &rarr;</i></a>
+<div class="hrow">
+<div class="hstats"><div class="hst"><b>10,000+</b><span>Happy clients across India and worldwide</span></div><div class="hst"><b>25+</b><span>Years of surgical expertise in our team</span></div><div class="hst"><b><span style="color:#f5b301;font-size:22px;letter-spacing:2px">★★★★★</span> 4.8</b><span>Rated on Google by our patients</span></div></div>
+<nav class="tq" aria-label="Start your transformation with">
+<span class="tq-say"><b>&#10022; Start your transformation</b> with</span>
+<span class="tq-opts"><a href="#sv" data-sv="0">Face</a><a href="#sv" data-sv="1">Breast</a><a href="#sv" data-sv="2">Body</a><a href="#sv" data-sv="3">Skin</a><a href="#sv" data-sv="4">Hair</a></span>
+</nav>
+</div>
+</div>
+</div>
+
+<div class="sec sp wi" id="why-india"><div class="sp-head"><div class="sp-eye"><i></i>WHY INDIA<i></i></div><h2>Plastic surgery <em>began</em> in India.</h2><p>Around 600 BCE, the surgeon Sushruta described how to rebuild a nose. London learned of it in 1794 and called it the &ldquo;Indian method&rdquo;. Surgeons still use it today.</p></div>
+<div class="wi-car" id="wiCar" tabindex="0" aria-roledescription="carousel" aria-label="Why India">
+<div class="wi-sl on" aria-label="1 of 4">
+ <div class="wi-md"><div class="wi-pc"><div class="wi-ph"><img src="/assets/why-india/slide-medical.jpg" alt="A model aeroplane, a stethoscope and a map of India on marble" decoding="async"></div><p class="wi-pcap2"><span>Medical tourism in India</span></p></div></div>
+ <div class="wi-tx"><div class="wi-ey">Medical tourism in India</div><div class="wi-st">
+  <div><div class="wi-n">507,244</div><p class="wi-p">medical tourists came to India for treatment in 2025, across all specialities</p></div>
+  <div><div class="wi-n">172 countries</div><p class="wi-p">can apply for an e-Medical Visa</p><div class="wi-srch"><input id="wiCo" list="wiCl" placeholder="Check your country" autocomplete="off" aria-label="Search your country"><datalist id="wiCl"></datalist><div class="wi-res" id="wiRes"></div></div></div>
+  <div><div class="wi-n">1.38 million+</div><p class="wi-p">registered allopathic (modern medicine) doctors, across all specialities</p></div>
+  <div><div class="wi-n">20,138</div><p class="wi-p">organ transplants in 2025. India ranks third in the world overall and first for living-donor transplants</p></div>
+ </div></div>
+</div>
+<div class="wi-sl" aria-label="2 of 4">
+ <div class="wi-md"><div class="wi-pc"><div class="wi-ph"><img src="/assets/why-india/slide-team.jpg" alt="A care team smiling with thumbs up" style="object-position:50% 30%" decoding="async"></div><p class="wi-pcap2"><span>Care with a smile</span></p></div></div>
+ <div class="wi-tx"><div class="wi-ey">India&rsquo;s culture of care</div><div class="wi-hi">अतिथि देवो भव</div><p class="wi-p"><b>Atithi Devo Bhava</b>, &ldquo;the guest is God&rdquo;. In India, looking after a guest is a way of life. From your first hello to the day you fly home, you are cared for with warmth, patience and attention to every detail.</p><div class="wi-chips"><span>Warm welcome</span><span>Personal attention</span><span>Care like family</span></div></div>
+</div>
+<div class="wi-sl" aria-label="3 of 4">
+ <div class="wi-md"><div class="wi-pc"><div class="wi-ph wi-collage"><img loading="lazy" src="/assets/why-india/places/jaipur.jpg" alt="Hawa Mahal in Jaipur" decoding="async"><img loading="lazy" src="/assets/why-india/places/varanasi.jpg" alt="Sunrise over the ghats of Varanasi" decoding="async"><img loading="lazy" src="/assets/why-india/places/agra.jpg" alt="The Taj Mahal in Agra" decoding="async"><img loading="lazy" src="/assets/why-india/places/kerala.jpg" alt="A houseboat on the Kerala backwaters" decoding="async"><img loading="lazy" src="/assets/why-india/places/coimbatore.jpg" alt="The Adiyogi statue in Coimbatore" decoding="async"><img loading="lazy" src="/assets/why-india/places/himalaya.jpg" alt="Snow peaks of the Himalayas" decoding="async"><img loading="lazy" src="/assets/why-india/places/munnar.jpg" alt="Tea hills in Munnar" decoding="async"><img loading="lazy" src="/assets/why-india/places/goa.jpg" alt="A beach in Goa" decoding="async"><img loading="lazy" src="/assets/why-india/places/rajasthan.jpg" alt="Sand dunes in Rajasthan" decoding="async"><img loading="lazy" src="/assets/why-india/places/beach.jpg" alt="A white sand beach in India" decoding="async"></div><p class="wi-pcap2"><span><b>Greetings from India</b></span></p></div></div>
+ <div class="wi-tx"><div class="wi-ey">India has it all</div><h3 class="wi-h">Sea, mountains, sand and spirit</h3><p class="wi-p">Beaches and backwaters, snow peaks, golden deserts, green tea hills: almost every kind of natural landscape is found in one country. And it is a deeply spiritual land too.</p><div class="wi-chips"><span>Sea</span><span>Mountains</span><span>Deserts</span><span>Backwaters</span><span>Green hills</span><span>Spiritual India</span></div><p class="wi-p" style="margin-top:14px;font-size:13px">Travel after treatment only when your surgeon says it is safe.</p></div>
+</div>
+<div class="wi-sl" aria-label="4 of 4">
+ <div class="wi-md"><div class="wi-pc"><div class="wi-ph"><img src="/assets/why-india/slide-cities.jpg" alt="An international airport and hotels in an Indian metro city at dusk" decoding="async"></div><p class="wi-pcap2"><span>India&rsquo;s metro cities</span></p></div></div>
+ <div class="wi-tx"><div class="wi-ey">Well connected</div><h3 class="wi-h">Easy to reach, easy to stay</h3><p class="wi-p">India&rsquo;s major metro cities have modern international airports, direct flights from many countries and good hotels, so getting here is simple.</p><div class="wi-chips"><span>Delhi</span><span>Mumbai</span><span>Chennai</span><span>Bengaluru</span><span>Hyderabad</span><span>Kolkata</span></div></div>
+</div>
+<div class="wi-ctl"><button class="ar" id="wiPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="wi-dots" id="wiDots"></div><span class="wi-cnt" id="wiCnt">1 / 4</span><button class="ar" id="wiNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</div>
+<div class="wi-grid">
+<div class="wi-c"><div class="wi-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.600-7 8-7s8 3 8 7"/><path d="M10 8l1.500 1.500L14.500 6.500"/></svg></div><div class="wi-big">Complex surgery</div><p class="wi-sm">India&rsquo;s surgeons handle highly complex procedures, from organ transplants and heart surgery to microsurgical reconstruction.</p></div>
+<div class="wi-c"><div class="wi-ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.600 7.100L4 20l1-4.200A8 8 0 1 1 21 12z"/></svg></div><div class="wi-big">English widely used</div><p class="wi-sm">India&rsquo;s medical training is in English, so you can usually discuss your treatment directly with your doctor.</p></div>
+<div class="wi-c"><div class="wi-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="wi-big">Appointments in days</div><p class="wi-sm">Elective surgery can mean months on a waiting list in many countries. Here you can usually speak to a surgeon within days of your enquiry.</p></div>
+<div class="wi-c"><div class="wi-ic"><svg viewBox="0 0 24 24"><path d="M4 7h16v10H4z"/><circle cx="12" cy="12" r="2.500"/><path d="M7 10v4M17 10v4"/></svg></div><div class="wi-big">Far lower cost</div><p class="wi-sm">The same standard of care typically costs a fraction of US, UK or Gulf prices. <a href="price-calculator.html">See your estimate in your own currency</a>.</p></div>
+<div class="wi-c"><div class="wi-ic"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.200-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg></div><div class="wi-big">World-class care</div><p class="wi-sm">Hospital-grade theatres and a clear plan before you travel.</p></div>
+</div>
+<div class="wi-cta"><a class="btn f" href="enquiry.html">Request a private consultation</a></div>
+<script>(function(){
+/* timings in milliseconds: how long each slide stays */
+var SLIDE_MS=[3000,3000,3000,3000];
+var s=document.getElementById('why-india');if(!s)return;
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.add('in');o.disconnect()}},{threshold:.1});o.observe(s)}else s.classList.add('in');
+var car=document.getElementById('wiCar'),sl=car.querySelectorAll('.wi-sl'),dots=document.getElementById('wiDots'),cnt=document.getElementById('wiCnt'),i=0,names=['Medical tourism','Care','Places','Cities'];
+var timer=null,held=false,inView=false;
+function sched(){clearTimeout(timer);if(reduce||held||!inView)return;timer=setTimeout(function(){if(document.hidden){sched();return}go(i+1)},SLIDE_MS[i])}
+for(var k=0;k<sl.length;k++){(function(k){var b=document.createElement('button');b.setAttribute('aria-label','Show slide '+(k+1)+': '+names[k]);b.addEventListener('click',function(){hold();go(k)});dots.appendChild(b)})(k)}
+function go(n){i=(n+sl.length)%sl.length;for(var k=0;k<sl.length;k++){sl[k].classList.toggle('on',k===i);dots.children[k].classList.toggle('on',k===i)}cnt.textContent=(i+1)+' / '+sl.length;sched()}
+document.getElementById('wiPrev').addEventListener('click',function(){hold();go(i-1)});
+document.getElementById('wiNext').addEventListener('click',function(){hold();go(i+1)});
+car.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){hold();go(i-1)}else if(e.key==='ArrowRight'){hold();go(i+1)}});
+var tp=null;function hold(){held=true;clearTimeout(timer);clearTimeout(tp);tp=setTimeout(function(){held=false;sched()},12000)}
+var x0=null;car.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;hold()},{passive:true});
+car.addEventListener('touchend',function(e){if(x0!==null){var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(d<0?i+1:i-1);x0=null}});
+go(0);
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){inView=e[0].isIntersecting;if(inView){sched()}else clearTimeout(timer)},{threshold:.25,rootMargin:'0px 0px 300px 0px'}).observe(car)}else{inView=true;sched()}
+var list=[],dn;try{dn=new Intl.DisplayNames(['en'],{type:'region'})}catch(x){}
+if(dn){for(var a=65;a<91;a++)for(var b=65;b<91;b++){var c=String.fromCharCode(a,b),n;try{n=dn.of(c)}catch(x){continue}if(n&&n!==c&&n!=='Unknown Region'&&c!=='IN'&&c!=='AQ')list.push(n)}list.sort();document.getElementById('wiCl').innerHTML=list.map(function(n){return '<option value="'+n.replace(/"/g,'')+'">'}).join('')}
+var inp=document.getElementById('wiCo'),res=document.getElementById('wiRes');
+function show(){var v=inp.value.trim();if(!v){res.textContent='';return}var ok=list.some(function(n){return n.toLowerCase()===v.toLowerCase()});
+if(ok||!list.length){res.innerHTML='Patients from <b>'+v.replace(/[<>&"]/g,'')+'</b> are welcome. <a href="enquiry.html?country='+encodeURIComponent(v)+'">Check my visa route &rarr;</a>'}else res.textContent='Keep typing and pick your country from the list.'}
+inp.addEventListener('input',show);inp.addEventListener('change',show);
+})();</script>
+</div>
+
+<div class="sec dr-sec" id="doctors" style="padding-top:56px;padding-bottom:44px">
+<div class="tag">2 · Know your doctors (scroll sideways, click a doctor to open their page)</div>
+<div class="dr-head">
+<div><h2>Know your doctors</h2><p class="dr-hint">Click any doctor to open their full profile, videos and results.</p></div>
+<div class="dr-ctrl"><button class="dr-arrow" id="drPrev" aria-label="Previous doctors">&#8592;</button><button class="dr-arrow" id="drNext" aria-label="Next doctors">&#8594;</button></div>
+</div>
+<div class="dr-track" id="drTrack"></div>
+</div>
+
+<div class="sec sv" id="sv" style="padding-top:56px;padding-bottom:56px"><div class="tag">Our services (hover or tap a category)</div>
+<h2>Our services</h2><p class="sub">Hover over or tap a category to see its procedures.</p>
+<div class="sv-row" id="svRow"></div><div class="sv-pan" id="svPan"></div></div>
+
+<div class="sec jr" id="journey" style="padding-top:70px"><div class="tag">Plan your visit</div>
+<div class="jr-top" id="jrTabs"></div>
+<div class="jr-pin"><div class="jr-hero"><small>Plan your visit</small><h2>From first message to flying home.</h2></div></div>
+<div class="jr-stack" id="jrStack"></div>
+<div class="jr-fine">All timelines are indicative. Final treatment, hospital stay, hotel duration, leisure activities and fitness to travel are subject to individual medical assessment and surgeon approval.</div>
+</div>
+
+<div class="sec bm" id="bm" style="padding-top:56px;padding-bottom:56px"><div class="tag">Body map (click an area to open the price calculator)</div><div class="bm-grid"><div class="bm-fig"><div class="bm-hint"><svg viewBox="0 0 24 24"><path d="M9 11V5a2 2 0 0 1 4 0v5l5 1.500a2 2 0 0 1 1.400 2.300L18.500 19a2 2 0 0 1-2 1.500H11a2 2 0 0 1-1.600-.8L5 14l1.500-1.500L9 14z"/></svg>Tap a glowing circle on the body</div><div class="bm-img"><div class="bm-tip" id="bmTip">Tap here</div><img src="/assets/body-map.png" alt="Body map. Tap a glowing area." draggable="false"><button class="hsb" data-area="face" data-pop="1" style="left:49.5%;top:6.9%" title="Eyes, nose, hair & face" aria-label="Eyes, nose, hair & face"></button><button class="hsb" data-area="face" style="left:49.5%;top:15.2%" title="Face & neck" aria-label="Face & neck"></button><button class="hsb" data-area="body" style="left:35.0%;top:23.6%" title="Shoulders & arms" aria-label="Shoulders & arms"></button><button class="hsb" data-area="body" style="left:63.9%;top:23.6%" title="Shoulders & arms" aria-label="Shoulders & arms"></button><button class="hsb" data-area="breast" style="left:41.6%;top:29.0%" title="Breast & chest" aria-label="Breast & chest"></button><button class="hsb" data-area="breast" style="left:58.4%;top:29.0%" title="Breast & chest" aria-label="Breast & chest"></button><button class="hsb" data-area="body" style="left:49.5%;top:36.2%" title="Abdomen" aria-label="Abdomen"></button><button class="hsb" data-area="body" style="left:30.8%;top:37.1%" title="Arms" aria-label="Arms"></button><button class="hsb" data-area="body" style="left:69.2%;top:37.1%" title="Arms" aria-label="Arms"></button><button class="hsb" data-area="body" style="left:37.4%;top:42.1%" title="Waist & flanks" aria-label="Waist & flanks"></button><button class="hsb" data-area="body" style="left:61.3%;top:42.1%" title="Waist & flanks" aria-label="Waist & flanks"></button><button class="hsb" data-area="body" style="left:49.5%;top:48.3%" title="Lower abdomen" aria-label="Lower abdomen"></button><button class="hsb" data-area="buttocks" style="left:33.9%;top:64.8%" title="Hips & thighs" aria-label="Hips & thighs"></button><button class="hsb" data-area="body" style="left:49.5%;top:65.5%" title="Body contouring" aria-label="Body contouring"></button><button class="hsb" data-area="buttocks" style="left:65.5%;top:64.8%" title="Hips & thighs" aria-label="Hips & thighs"></button><div class="bm-pop" id="bmPop" hidden><a data-area="eyes" href="price-calculator.html?area=eyes">Eyes</a><a data-area="nose" href="price-calculator.html?area=nose">Nose</a><a data-area="hair" href="price-calculator.html?area=hair">Hair</a><a data-area="face" href="price-calculator.html?area=face">Face & neck</a><a data-area="skin" href="price-calculator.html?area=skin">Skin</a></div></div></div><div><div class="eyebrow" style="font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--brown)">Price calculator</div><h2>Where would you like to start?</h2><p>Tap the area of the body you are interested in. We will take you straight to the price calculator for that area, where you can pick your procedure, options, stay and more.</p><div class="bm-chips"><a data-area="eyes" href="price-calculator.html?area=eyes">Eyes</a><a data-area="nose" href="price-calculator.html?area=nose">Nose</a><a data-area="face" href="price-calculator.html?area=face">Face & neck</a><a data-area="breast" href="price-calculator.html?area=breast">Breast & chest</a><a data-area="body" href="price-calculator.html?area=body">Body contouring</a><a data-area="buttocks" href="price-calculator.html?area=buttocks">Buttocks, hips & legs</a><a data-area="hair" href="price-calculator.html?area=hair">Hair</a><a data-area="skin" href="price-calculator.html?area=skin">Skin & non-surgical</a></div></div></div></div>
+
+<div class="sec sp" id="space"><div class="sp-head"><div class="sp-eye"><i></i>THE SPACE<i></i></div><h2>Step inside True Artis</h2><p>Every corner of True Artis is designed to make your journey feel like a luxury retreat.</p></div>
+<div class="sp-wrap"><button class="sp-ar sp-l" id="spPrev" aria-label="Previous">&#8249;</button><div class="sp-track" id="spTrack"></div><button class="sp-ar sp-r" id="spNext" aria-label="Next">&#8250;</button></div></div>
+<div class="lb" id="lb" hidden><button class="lb-x" id="lbX" aria-label="Close">&times;</button><button class="lb-a lb-p" id="lbP" aria-label="Previous">&#8249;</button><figure><div class="lb-im" id="lbW"><img id="lbI" alt="" draggable="false"></div><figcaption id="lbC"></figcaption><div class="lb-tip" id="lbT">Click the photo to zoom in</div></figure><button class="lb-a lb-n" id="lbN" aria-label="Next">&#8250;</button></div>
+<div class="sec ts" id="testimonials">
+<div class="ts-eyebrow">Testimonials</div>
+<h2 class="ts-h">Trusted by patients, in their own words</h2>
+<div class="ts-sum"><span class="ts-stars">★★★★★</span><b>4.8</b><span>Google reviews of True Artis · Delhi &amp; Gurgaon</span></div>
+<div class="ts-vids" id="tsVids"></div>
+<div class="ts-gal" id="tsGal"></div>
+<div class="ts-sub2">What our patients say</div>
+<div class="ts-wrap"><button class="ts-arr" id="tsPrev" aria-label="Previous">‹</button><div class="ts-track" id="tsTrack"></div><button class="ts-arr" id="tsNext" aria-label="Next">›</button></div>
+<div class="ts-fine">Stories from international patients treated at TRUE ARTIS.</div>
+</div>
+<style>
+.ts{background:#faf6ee;padding:72px 64px 60px;text-align:center}
+.ts-eyebrow{font:600 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--brown)}
+.ts-h{font:400 36px/1.15 var(--serif);margin:12px auto 14px;max-width:700px}
+.ts-sum{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:14px;color:#666;margin-bottom:34px}.ts-sum b{font:700 18px var(--sans);color:#222}.ts-stars{color:var(--gold);letter-spacing:2px;font-size:18px}
+.ts-sub{font:400 24px var(--serif);margin:10px 0 20px}
+.ts-sub2{font:400 20px var(--serif);color:var(--brown);margin:34px 0 14px}
+.ts-gal{columns:3 260px;column-gap:18px;max-width:1100px;margin:0 auto 22px}
+.ts-gal figure{margin:0 0 18px;break-inside:avoid;position:relative;background:#fff;border-radius:14px;overflow:hidden;border:1px solid #efe5d2}.ts-gal img{display:block;width:100%;height:auto}.ts-gal figcaption{padding:9px 14px;font:600 12px var(--sans);color:var(--brown);text-align:left}
+.ts-vids{display:flex;justify-content:center;flex-wrap:wrap;gap:24px;max-width:1180px;margin:0 auto 36px}
+.vt-card{width:360px;max-width:100%;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.10);text-align:left}
+.vt-box{position:relative;aspect-ratio:3/4;background:#1d1d1b}.vt-box video{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.vt-box video::cue{font:600 15px var(--sans);background:rgba(0,0,0,.65);color:#fff}
+.vt-snd{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.65);color:#fff;border:0;border-radius:999px;padding:8px 14px;font:600 12px var(--sans);cursor:pointer;z-index:2}.vt-box.sound .vt-snd{display:none}
+.vt-play{position:absolute;inset:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.vt-play span{width:68px;height:68px;border-radius:50%;background:rgba(197,157,95,.95);color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;padding-left:5px;box-shadow:0 0 0 10px rgba(197,157,95,.3);transition:.2s}
+.vt-play:hover span{transform:scale(1.1)}.vt-box.playing .vt-play{display:none}
+.vt-meta{padding:14px 16px 16px}.vt-meta b{display:block;font:400 18px/1.3 var(--serif);margin-bottom:6px}
+.vt-tag{display:inline-block;background:#fbf4e6;color:var(--brown);border-radius:999px;padding:3px 12px;font:600 11px var(--sans)}
+.ts-vids:empty{display:none}
+.ts-v{background:#000;border-radius:18px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.15);text-align:left}.ts-v video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#111}.ts-v div{background:#fff;padding:12px 16px;font-size:13px;color:#555}.ts-v b{display:block;color:#222;font-size:14px}
+.ts-wrap{display:flex;align-items:center;gap:12px;max-width:1180px;margin:0 auto}
+.ts-track{flex:1;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:8px 4px 20px;scrollbar-width:none}.ts-track::-webkit-scrollbar{display:none}
+.ts-arr{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);background:#fff;font-size:24px;line-height:1;cursor:pointer;color:var(--brown)}.ts-arr:disabled{opacity:.35;cursor:default}
+.ts-c{flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start;background:#fff;border-radius:18px;padding:26px 24px;text-align:left;box-shadow:0 6px 24px rgba(60,40,10,.08);border:1px solid #efe5d2;display:flex;flex-direction:column;gap:12px}
+.ts-c .st{color:var(--gold);letter-spacing:2px}.ts-c q{quotes:none;font:400 16px/1.6 var(--sans);color:#333;flex:1}.ts-c q:before{content:"\201C";font:400 34px/0 var(--serif);color:var(--gold);vertical-align:-10px;margin-right:4px}
+.ts-p{display:flex;align-items:center;gap:12px;border-top:1px solid #f0e8d8;padding-top:14px}.ts-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#c59d5f,#aa6d2b);color:#fff;display:flex;align-items:center;justify-content:center;font:700 15px var(--sans);flex:none}
+.ts-p b{display:block;font:600 14px var(--sans)}.ts-p span{font-size:12px;color:#888}
+.ts-ba{max-width:900px;margin:34px auto 0;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:18px;align-items:center;text-align:left;background:#fff;border-radius:20px;padding:22px;border:1px solid #efe5d2}
+.ts-ba small{font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--brown)}.ts-ba h3{font:400 24px var(--serif);margin:8px 0}.ts-ba p{font-size:12.5px;color:#777;line-height:1.55;margin:0}
+.ts-ba figure{margin:0;position:relative}.ts-ba img{width:100%;border-radius:12px;display:block;aspect-ratio:1/1;object-fit:cover}.ts-ba figcaption{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font:600 11px var(--sans);padding:4px 10px;border-radius:999px}
+.ts-fine{font-size:12px;color:#999;margin-top:22px}
+@media(max-width:1000px){.ts{padding:56px 28px 48px}.ts-c{flex-basis:calc((100% - 20px)/2)}.ts-ba{grid-template-columns:1fr 1fr}.ts-ba-t{grid-column:1/-1}}
+@media(max-width:640px){.ts{padding:44px 14px 40px}.ts-h{font-size:26px}.ts-c{flex-basis:88%}.ts-arr{display:none}.ts-ba{padding:16px}}
+</style>
+<script>
+(function(){
+/* Add video testimonials here: {file:'...mp4',webm:'...webm',poster:'...webp',title:'...',country:'Russia'} */
+var VIDEOS=[{file:'/assets/testimonials/patient-1.mp4',poster:'/assets/testimonials/patient-1.webp',title:'A Russian patient shares her experience',country:'Russia'},{file:'/assets/video/1.1.mp4',webm:'/assets/video/1.1.webm',poster:'/assets/video/cover-1.1.webp',title:'From consultation to recovery, every step was smooth and reassuring.',country:'India'},{file:'/assets/video/1.2.mp4',webm:'/assets/video/1.2.webm',poster:'/assets/video/cover-1.2.webp',title:'I got my rhinoplasty from True and I am very happy after this.',country:'India'},{file:'/assets/testimonials/patient-2.mp4',poster:'/assets/testimonials/patient-2.webp',title:'A Russian patient shares her experience',country:'Russia'},{file:'/assets/video/1.3.mp4',webm:'/assets/video/1.3.webm',poster:'/assets/video/cover-1.3.webp',title:'I came to True because of my concern for my asymmetrical nose.',country:'India'}];
+var T=[
+['Aisha','UAE · Rhinoplasty','I was honestly a little nervous about travelling to India for my surgery. But the team made the whole process quite comfortable. The doctor understood exactly what I wanted and explained everything patiently. I am happy with my decision and glad I chose TRUE ARTIS.'],
+['Charlotte','United Kingdom · Breast augmentation','I had been thinking about this surgery for a few years but kept postponing it. From the first consultation to the surgery and follow-ups, everyone was very supportive. I never felt rushed into making a decision. The experience was much better than I had imagined.'],
+['Olivia','Australia · Liposuction','The entire experience was smooth. I was able to discuss my concerns with the doctor before travelling, which helped me feel more confident. The team was available whenever I had questions. Overall, I had a very good experience with TRUE ARTIS.'],
+['Wanjiku','Kenya · Tummy tuck','I travelled to India for my tummy tuck and was initially worried about managing everything in a different country. The team helped coordinate the process and made things easier. The doctors were approachable and the staff was kind. I really appreciate the care I received.'],
+['Chiamaka','Nigeria · Gynecomastia surgery','I had been uncomfortable with my appearance for a long time. I finally decided to get the surgery done. The doctor explained the procedure clearly and answered all my questions. The staff was friendly and respectful throughout. I am glad I took this step.'],
+['Fatma','Oman · Hair transplant','I contacted TRUE ARTIS after researching a few options in India. The consultation was informative and there was no pressure to go ahead. The team was helpful during my visit and explained the aftercare properly. Overall, a positive experience.'],
+['Emily','United States · Facelift','What I liked most was that the doctor listened to what I wanted rather than suggesting too many things. I wanted a natural-looking result and appreciated the honest discussion about what was possible. The team was caring and professional throughout my stay.'],
+['Neema','Tanzania · Mommy makeover','After having children, I wanted to address some changes in my body. I spent quite some time researching before choosing TRUE ARTIS. The team was patient with all my questions and helped me understand the process. I felt comfortable and well looked after during my journey.']
+];
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var tr=document.getElementById('tsTrack');if(!tr)return;
+tr.innerHTML=T.map(function(t){return '<div class="ts-c"><div class="st">\u2605\u2605\u2605\u2605\u2605</div><q>'+esc(t[2])+'</q><div class="ts-p"><div class="ts-av">'+esc(t[0].charAt(0))+'</div><div><b>'+esc(t[0])+'</b><span>'+esc(t[1])+'</span></div></div></div>'}).join('');
+var vw=document.getElementById('tsVids');
+vw.innerHTML=VIDEOS.map(function(v){return '<div class="vt-card"><div class="vt-box"><video muted loop playsinline preload="metadata" poster="'+esc(v.poster)+'">'+(v.webm?'<source src="'+esc(v.webm)+'" type="video/webm">':'')+'<source src="'+esc(v.file)+'" type="video/mp4">'+(v.vtt?'<track kind="captions" srclang="en" label="English" src="'+esc(v.vtt)+'" default>':'')+'</video><button class="vt-snd" type="button">\uD83D\uDD0A Tap for sound</button></div><div class="vt-meta"><b>'+esc(v.title)+'</b><span class="vt-tag">'+esc(v.country)+'</span></div></div>'}).join('');
+var vids=[].slice.call(vw.querySelectorAll('video'));
+[].forEach.call(vw.querySelectorAll('.vt-box'),function(box){var vid=box.querySelector('video');
+ function sound(){vids.forEach(function(o){if(o!==vid){o.muted=true;o.parentNode.classList.remove('sound');o.parentNode.querySelector('.vt-snd')&&0}});
+  box.classList.add('sound');vid.muted=false;vid.controls=true;vid.currentTime=0;vid.play()}
+ box.querySelector('.vt-snd').onclick=sound;
+ vid.addEventListener('click',function(){if(!box.classList.contains('sound'))sound()});
+ var tt=vid.textTracks;if(tt&&tt[0])tt[0].mode='showing'});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}else v.pause()})},{threshold:.35});vids.forEach(function(v){io.observe(v)})}else{vids.forEach(function(v){v.play()})}
+var G=[['https://trueartis.com/assets/images/before-after/1.webp','Facial contouring · Gurgaon patient'],['https://trueartis.com/assets/images/before-after/2.webp','Body contouring · Delhi patient'],['https://trueartis.com/assets/images/Rhino.webp','Rhinoplasty · Gurgaon patient'],['https://trueartis.com/storage/reviews/photos/01M3729SMFRNGW2770RN2XDD7F.png','Rhinoplasty · True Artis patient'],['https://trueartis.com/storage/reviews/photos/01M372B41KVFKKTR2PF36BFGMN.png','Rhinoplasty · True Artis patient'],['https://trueartis.com/assets/images/before-after/3.webp','Aesthetic surgery · True Artis patient'],['https://trueartis.com/assets/images/before-after/4.webp','Cosmetic surgery · True Artis patient']];
+var gl=document.getElementById('tsGal');if(gl)gl.innerHTML=G.map(function(g){return '<figure><img loading="lazy" src="'+esc(g[0])+'" alt="'+esc(g[1])+'" onerror="this.parentNode.style.display=\'none\'"><figcaption>'+esc(g[1])+'</figcaption></figure>'}).join('');
+var P=document.getElementById('tsPrev'),N=document.getElementById('tsNext');
+function step(){var c=tr.firstElementChild;return c?c.offsetWidth+20:300}
+function st(){P.disabled=tr.scrollLeft<=2;N.disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-2}
+P.onclick=function(){tr.scrollBy({left:-step()})};N.onclick=function(){tr.scrollBy({left:step()})};
+tr.addEventListener('scroll',st,{passive:true});st();
+var auto=setInterval(function(){if(document.hidden)return;if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)tr.scrollTo({left:0});else tr.scrollBy({left:step()})},5000);
+tr.addEventListener('pointerdown',function(){clearInterval(auto)});
+})();
+</script>
+</div>
+
+<div class="sec vd" id="videos"><div class="sp-head"><div class="sp-eye"><i></i>WATCH<i></i></div><h2>Hear it from True Artis</h2><p>Surgeon talks, procedure explainers and patient journeys from our YouTube channel. Click a video to play it right here.</p></div>
+<div class="vd-grid" id="vdGrid"></div><div class="vd-more"><a class="btn f" href="https://www.youtube.com/@trueartis.official/videos" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="vertical-align:-3px;margin-right:8px"><path d="M21.600 7.200a2.500 2.500 0 0 0-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.4A2.500 2.500 0 0 0 2.400 7.200C2 8.800 2 12 2 12s0 3.200.4 4.800a2.500 2.500 0 0 0 1.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800c.4-1.600.4-4.800.4-4.800s0-3.200-.4-4.800zM10 15V9l5.200 3z"/></svg>See all videos on YouTube</a></div></div>
+<div class="lb vdm" id="vdm" hidden><button class="lb-x" id="vdX" aria-label="Close">&times;</button><div class="vd-frame" id="vdF"></div></div>
+
+</div>
+<script>
+/* Slow endless auto-scroll for a row of cards. Pauses on hover/touch, loops seamlessly (content is doubled), arrows still work. */
+window.taLoop=function(t,L,R,speed){var pos=0,paused=false,resume=0,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function half(){var n=t.children.length/2;return n>=1?t.children[n].offsetLeft-t.children[0].offsetLeft:t.scrollWidth/2}
+ function wrap(){var h=half();if(t.scrollLeft>=h)t.scrollLeft-=h;else if(t.scrollLeft<=0&&h>0)t.scrollLeft+=h;pos=t.scrollLeft}
+ function hold(ms){paused=true;clearTimeout(resume);resume=setTimeout(function(){paused=false;pos=t.scrollLeft},ms||2500)}
+ ['mouseenter','touchstart','focusin','pointerdown','wheel'].forEach(function(ev){t.addEventListener(ev,function(){hold(ev==='mouseenter'?60000:3500)},{passive:true})});
+ t.addEventListener('mouseleave',function(){hold(600)});
+ t.addEventListener('scroll',function(){if(paused)wrap()},{passive:true});
+ function go(d){hold(3000);if(d<0&&t.scrollLeft<t.clientWidth)t.scrollLeft+=half();t.scrollBy({left:d*t.clientWidth*.8,behavior:'smooth'});setTimeout(wrap,700)}
+ if(L)L.onclick=function(){go(-1)};if(R)R.onclick=function(){go(1)};
+ if(L)L.disabled=false;if(R)R.disabled=false;
+ function tick(){if(!paused&&!reduce&&document.visibilityState==='visible'){pos+=speed;t.scrollLeft=pos;if(t.scrollLeft>=half()){t.scrollLeft-=half();pos=t.scrollLeft}}requestAnimationFrame(tick)}
+ requestAnimationFrame(tick)};
+</script>
+<script src="/assets/doctors.js"></script>
+<script>
+(function(){
+  var t=document.getElementById('drTrack'),L=document.getElementById('drPrev'),R=document.getElementById('drNext');
+  if(!t||!window.DOCTORS)return;
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function card(d,i){
+    var ini=d.name.replace('Dr. ','').split(' ').map(function(w){return w[0]}).join('');
+    return '<a class="dr-card" href="doctor-detail.html?d='+encodeURIComponent(d.slug)+'">'
+     +'<div class="dr-photo" data-i="'+i+'">'+ini+'</div>'
+     +'<h3 class="dr-name">'+esc(d.name)+'</h3>'
+     +'<div class="dr-deg">'+esc(d.degrees)+'</div>'
+     +'<div class="dr-role">'+esc(d.role)+'</div>'+(d.exp?'<div class="dr-role"><b>'+d.exp+' years of experience</b></div>':'')+((d.procs&&d.procs.length)?'<div class="dr-role">Specialises in '+esc(d.procs.slice(0,3).join(', '))+'</div>':'')
+     +'<span class="dr-link">View profile <span class="ar">&rarr;</span></span></a>';
+  };
+  var H=window.DOCTORS.map(card).join('')+window.DOCTORS.map(function(d,i){return card(d,i+window.DOCTORS.length)}).join('');t.innerHTML=H;
+  Array.prototype.forEach.call(t.querySelectorAll('.dr-photo'),function(box){
+    var d=window.DOCTORS[+box.getAttribute('data-i')%window.DOCTORS.length];
+    if(!d.photo)return;
+    var img=new Image();img.alt=d.name;
+    img.onload=function(){box.textContent='';box.appendChild(img)};
+    img.src=d.photo;
+  });
+  window.taLoop(t,L,R,.6);
+})();
+</script>
+<script>
+(function(){
+  var bm=document.getElementById('bm');if(!bm)return;var tip=document.getElementById('bmTip');function hideTip(){if(tip){tip.remove();tip=null}}bm.addEventListener('mouseover',function(e){if(e.target.closest('.hsb'))hideTip()});bm.addEventListener('click',hideTip);var pop=document.getElementById('bmPop');
+  function all(q){return [].slice.call(bm.querySelectorAll(q))}
+  function go(area,x,y){
+    var url='price-calculator.html?area='+area+'&from=map';
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){location.href=url;return}
+    var fx=document.createElement('div');fx.className='zoomfx';fx.style.setProperty('--x',x+'px');fx.style.setProperty('--y',y+'px');document.documentElement.appendChild(fx);
+    document.body.style.transition='transform .75s cubic-bezier(.6,0,.2,1),opacity .75s';document.body.style.transformOrigin=x+'px '+(y+window.scrollY)+'px';
+    requestAnimationFrame(function(){fx.classList.add('go');document.body.style.transform='scale(2.4)';document.body.style.opacity='0'});
+    setTimeout(function(){location.href=url},720);
+  }
+  all('.hsb').forEach(function(h){
+    h.addEventListener('click',function(e){e.stopPropagation();if(h.getAttribute('data-pop')){pop.hidden=!pop.hidden;return}pop.hidden=true;go(h.getAttribute('data-area'),e.clientX,e.clientY)});
+    h.addEventListener('mouseenter',function(){var a=h.getAttribute('data-area');all('.bm-chips a').forEach(function(c){c.classList.toggle('hot',c.getAttribute('data-area')===a)})});
+    h.addEventListener('mouseleave',function(){all('.bm-chips a').forEach(function(c){c.classList.remove('hot')})});
+  });
+  all('.bm-chips a,.bm-pop a').forEach(function(c){c.addEventListener('click',function(e){e.preventDefault();go(c.getAttribute('data-area'),e.clientX,e.clientY)})});
+  document.addEventListener('click',function(){pop.hidden=true});
+  window.addEventListener('pageshow',function(){document.body.style.transform='';document.body.style.opacity='';var z=document.querySelector('.zoomfx');if(z)z.remove()});
+})();
+</script>
+<script src="/assets/i18n.js"></script>
+<script>
+(function(){
+  /* EDIT HERE: hero photos in order (first is shown first) and seconds per photo. Upload new photos to public/assets. */
+  var PHOTOS=['/assets/hero.jpg','/assets/hero-2.jpg','/assets/hero-3.jpg','/assets/hero-4.jpg','/assets/hero-5.jpg'];
+  var SECONDS=3;
+  var box=document.getElementById('heroSlides'),dots=document.getElementById('hsDots');if(!box)return;
+  var cur=0,timer=null,slides=[],ds=[];
+  PHOTOS.forEach(function(u,i){
+    var d=document.createElement('div');d.className='hs-slide'+(i===0?' on':'');d.style.backgroundImage="url('"+u+"')";if(i===0)d.style.backgroundPosition='center top';box.appendChild(d);slides.push(d);
+    var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Photo '+(i+1));b.className=i===0?'on':'';b.onclick=function(){go(i,true)};dots.appendChild(b);ds.push(b);
+    if(i>0){var im=new Image();im.src=u}
+  });
+  function go(n,manual){slides[cur].classList.remove('on');ds[cur].classList.remove('on');cur=(n+slides.length)%slides.length;slides[cur].classList.add('on');ds[cur].classList.add('on');if(manual)restart()}
+  function restart(){clearInterval(timer);timer=setInterval(function(){go(cur+1)},SECONDS*1000)}
+  document.getElementById('hsNext').onclick=function(){go(cur+1,true)};
+  document.getElementById('hsPrev').onclick=function(){go(cur-1,true)};
+  restart();
+})();
+</script>
+<script>
+(function(){
+  /* EDIT HERE: the patient journey. Phases and steps come from the True Artis journey chart. */
+var IC={'💬':'<path d="M21 12a8 8 0 0 1-11.600 7.100L4 20l1-4.600A8 8 0 1 1 21 12z"/>','🖼️':'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.600"/><path d="M21 16l-5-5-8 8"/>','🩺':'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>','🧪':'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.800 3h10.400A2 2 0 0 0 19 18l-5-9V3M8 15h8"/>','📋':'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>','📅':'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>','🛂':'<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/>','✈️':'<path d="M2.500 13l8-1.500L7 4h2l6 6.500 5-1.500a1.500 1.500 0 0 1 .5 3L15 14l-1 6h-2l-1-5.500-8 1z"/>','🚗':'<path d="M4 16v-3.500L6 7h12l2 5.500V16M3 16h18v2H3z"/><circle cx="7.500" cy="18" r="1.500"/><circle cx="16.500" cy="18" r="1.500"/><path d="M6.500 12h11"/>','🤝':'<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0M16 11l2 2 4-4"/>','😷':'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>','🛏️':'<path d="M3 19V6M3 15h18v4M21 15v-2.500A3 3 0 0 0 18 9.500h-7V15"/><circle cx="7" cy="11.500" r="1.600"/>','🏨':'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"/>','👨‍⚕️':'<path d="M20 9c0 5-8 11-8 11S4 14 4 9a4.200 4.200 0 0 1 8-1.500A4.200 4.200 0 0 1 20 9z"/><path d="M3 12.500h5l2-3 3 6 2-3h6" stroke-width="1.300"/>','💊':'<rect x="2.500" y="9" width="19" height="6" rx="3" transform="rotate(-45 12 12)"/><path d="M9.500 14.500l5-5"/>','🕌':'<circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/>','💛':'<path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.500A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/>'};
+  function ico(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(IC[k]||'<circle cx="12" cy="12" r="4"/>')+'</svg>'}
+  var PH=[
+   {t:'Before you travel',tab:'Before you travel',n:'01–07',sub:'Approximately 2–4 weeks before arrival; varies by case.',steps:[
+     ['01','💬','Get in touch','Via WhatsApp, email or Instagram.','Same day – 2 days'],
+     ['02','🖼️','Share your details','Photos, medical history & reports.','1–3 days'],
+     ['03','🩺','Online consultation','With our specialist.','1–3 days'],
+     ['04','🧪','Additional tests','If needed.','1–7 days'],
+     ['05','📋','Receive your estimate','Treatment plan & quotation.','1–3 days'],
+     ['06','📅','Confirm your visit','Set your travel dates.','As agreed'],
+     ['07','🛂','Visa assistance','Medical visa support (or get your own).','About 1 week']]},
+   {t:'Arrival in India',tab:'Arrival',n:'08–10',sub:'Arrival and initial assessment: approximately 1 day.',steps:[
+     ['08','✈️','Book your tickets','Fly to Delhi.','As per plan'],
+     ['09','🚗','Airport welcome','VIP pickup & transfer (if opted).','On arrival'],
+     ['10','🤝','In-person consultation','Final assessment & treatment planning.','1 day']]},
+   {t:'Treatment, recovery & experiences in India',tab:'Treatment & stay',n:'11–16',sub:'Duration depends on the procedure and recovery.',steps:[
+     ['11','😷','Your procedure','As per plan.','½–1 day'],
+     ['12','🛏️','Hospital recovery','Typically 1 night (if required).','1 day'],
+     ['13','🏨','Hotel accommodation','Luxury hotels through TRUE ARTIS.','5–14+ days'],
+     ['14','👨‍⚕️','Post-op follow-ups','Ensure smooth recovery.','1–3 days'],
+     ['15','💊','Recovery essentials','Medicines & equipment.','At discharge'],
+     ['16','🕌','Explore India (optional)','Sightseeing, culture and leisure trips.','Optional']]},
+   {t:'Back home, still connected',tab:'Back home',n:'17',sub:'Online follow-ups for up to 12 months.',steps:[
+     ['17','💛','Your well-being, our priority','We are always here for you with online follow-ups, on WhatsApp, email or Instagram.','Up to 12 months']]}
+  ];
+  var tabs=document.getElementById('jrTabs'),stack=document.getElementById('jrStack'),sec=document.getElementById('journey');if(!tabs||!stack)return;
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  tabs.innerHTML=PH.map(function(p,i){return '<button class="jr-tab" data-i="'+i+'"><i><b></b></i><span>'+esc(p.tab)+'</span></button>'}).join('');
+  stack.innerHTML=PH.map(function(p,i){var n=p.steps.length,cols=n<=3?n:(n===6?3:4);
+    return '<div class="jr-c'+(i===PH.length-1?' dark':'')+'" style="--i:'+i+'"><div class="jr-in"><div class="jr-head"><div class="jr-num">'+String(i+1).padStart(2,'0')+'</div><div><h3>'+esc(p.t)+'</h3><span>Steps '+p.n+'</span></div></div><p class="jr-note">'+esc(p.sub)+'</p><div class="jr-steps" style="--cols:'+cols+'">'+p.steps.map(function(s,k){var rw=Math.floor(k/cols),ps=k%cols,lst=(ps===cols-1||k===n-1),cl=lst?(k<n-1?' dn':''):(rw%2?' ll':' ln'),cc=rw%2?cols-ps:ps+1;return '<div class="jr-step'+cl+'" style="--r:'+(rw+1)+';--c:'+cc+'"><div class="jr-no">'+s[0]+'</div><div class="jr-ic">'+ico(s[1])+'</div><b>'+esc(s[2])+'</b><em>'+esc(s[3])+'</em><u>'+esc(s[4])+'</u></div>'}).join('')+'</div>'+(i===PH.length-1?'<div class="jr-tag">Heal, recover and experience India.</div>':'')+'</div></div>'}).join('');
+  var cards=[].slice.call(stack.children),bars=[].slice.call(tabs.querySelectorAll('i b')),tb=[].slice.call(tabs.children);
+  var T0=200,TOP=[];function measure(){var pin=document.querySelector('.jr-pin'),nv=document.querySelector('nav'),hh=nv&&nv.parentElement?nv.parentElement.offsetHeight:0,th=tabs.offsetHeight;var m=window.innerWidth<=800?28:62;sec.style.setProperty('--hh',hh+'px');sec.style.setProperty('--th',th+'px');T0=hh+th+pin.offsetHeight-m;
+    var vh=window.innerHeight;TOP=cards.map(function(c,k){var t=T0+k*12,h=c.offsetHeight,lim=vh-h-16;if(lim<t)t=Math.max(lim,hh+th-h+140);c.style.top=t+'px';return t})}
+  function topOf(i){return TOP[i]!==undefined?TOP[i]:T0+i*12}
+  function upd(){
+    var act=0,vh=window.innerHeight;
+    cards.forEach(function(c,i){
+      var nx=cards[i+1],cov=0;
+      if(nx){var r=nx.getBoundingClientRect(),from=topOf(i+1)+vh*0.5,to=topOf(i+1);cov=Math.max(0,Math.min(1,(from-r.top)/(from-to)))}
+      c.style.transform='scale('+(1-0.05*cov)+')';
+      c.firstChild.style.opacity=1-0.65*cov;var hh=c.offsetHeight;c.style.clipPath=cov>0?'inset(0 0 '+Math.round(cov*(hh-78))+'px 0 round 24px)':'none';
+      var rc=c.getBoundingClientRect();if(rc.top<=topOf(i)+vh*0.35)act=i;
+      var seg=nx?nx.getBoundingClientRect().top:rc.bottom;
+    });
+    cards.forEach(function(c,i){var nx=cards[i+1],pr;
+      if(i<act)pr=1;else if(i>act)pr=0;else{var rc=c.getBoundingClientRect(),start=topOf(i)+vh*0.35,end=nx?topOf(i+1)+vh*0.05:-1e9;
+        if(nx){var rn=nx.getBoundingClientRect().top;pr=Math.max(0,Math.min(1,(start+vh*0.5-rn)/(start+vh*0.5-end)))}else{var tot=stack.getBoundingClientRect();pr=Math.max(0,Math.min(1,(vh*0.35-rc.top)/(vh*0.35)))}}
+      bars[i].style.width=(pr*100)+'%';tb[i].classList.toggle('on',i===act)});
+  }
+  var tk=false;function req(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;upd()})}}
+  window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',function(){measure();req()});
+  tabs.addEventListener('click',function(e){var b=e.target.closest('.jr-tab');if(!b)return;var i=+b.getAttribute('data-i'),c=cards[i];
+    var y=window.scrollY+c.getBoundingClientRect().top-topOf(i)+(i?window.innerHeight*0.5:-40);if(i===0)y=sec.getBoundingClientRect().top+window.scrollY;window.scrollTo({top:y,behavior:'smooth'})});
+  measure();upd();window.addEventListener('load',function(){measure();upd()});setTimeout(function(){measure();upd()},400);
+})();
+</script>
+<script src="/assets/calculator-data.js"></script>
+<script>
+(function(){
+  var C=window.CALC,row=document.getElementById('svRow'),pan=document.getElementById('svPan');if(!C||!row)return;
+  var FN=[['Eyes',[['Eyelid surgery','eyelid-surgery','Double eyelid · upper & lower eyelids · eye corners · ptosis']]],
+   ['Nose',[['Rhinoplasty','rhinoplasty','Cosmetic · revision · functional (septum)']]],
+   ['Face & neck',[['Facelift & neck lift','facelift-and-lifting','Face, neck, brow & thread lifts'],['Facial contouring','facial-contouring-and-fat-procedures','Chin, cheeks, jawline & fat grafting']]],
+   ['Lips & ears',[['Lip & ear surgery','lip-ear-and-other-facial-procedures','Lip lift & reduction · ear correction · dimples']]]];
+  var CATS=[['Face & Neck','face-neck',['eyes','nose','face']],['Breast Surgeries','breast',['breast']],['Body Contouring','body',['body','buttocks']],['Non-Surgical','non-surgical',['skin']],['Hair','hair',['hair']]];
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  CATS.forEach(function(c){var seen={},l=[];C.areas.forEach(function(a){if(c[2].indexOf(a.id)<0)return;a.groups.forEach(function(g){if(!seen[g.n]){seen[g.n]=1;l.push(g.n)}})});c.push(l)});CATS[0].cur=FN;
+  row.innerHTML=CATS.map(function(c,i){return '<a class="sv-card" href="#svPan" data-i="'+i+'"><div class="sv-ph" data-s="'+c[1]+'">'+c[0].charAt(0)+'</div><div class="sv-t"><span>'+c[0]+'</span><small>'+(c.cur?c.cur.reduce(function(n,g){return n+g[1].length},0):c[3].length)+' types of procedure</small></div></a>'}).join('');
+  /* EDIT HERE: thumbnails. These are the clinic's own pictures from trueartis.com. To use your own, upload to public/assets/services/ and put the path here. */
+  var THUMB={'face-neck':'https://trueartis.com/assets/images/FACE-%26-Neck.webp','breast':'/assets/breast.jpg','body':'https://trueartis.com/assets/images/body-contouring-true-artis.png','non-surgical':'https://trueartis.com/assets/images/non-surgical-skin-true-artis.png','hair':'https://trueartis.com/assets/images/Hair-Restoration.webp'};
+  [].forEach.call(row.querySelectorAll('.sv-ph'),function(p){var u=THUMB[p.getAttribute('data-s')],im=new Image();im.onload=function(){p.textContent='';p.style.backgroundImage="url('"+u+"')"};im.src=u});
+  function slugOf(n){var t=n.toLowerCase();if(t.indexOf('liposuction')>=0)return 'liposuction';if(t.indexOf('rhinoplasty')>=0||t.indexOf('nose')>=0)return 'rhinoplasty';return n.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+  function show(i){var c=CATS[i];
+    [].forEach.call(row.children,function(el,k){el.classList.toggle('on',k===i)});
+    var el=row.children[i],r=el.getBoundingClientRect(),pr=pan.getBoundingClientRect();pan.style.setProperty('--cx',Math.max(6,Math.min(94,((r.left+r.width/2)-pr.left)/pr.width*100))+'%');
+    if(c.cur){pan.innerHTML='<h3><span>'+c[0]+'</span></h3><div class="sv-sub">'+c.cur.map(function(g){return '<div><h4>'+esc(g[0])+'</h4><ul class="sv-list one">'+g[1].map(function(it){return '<li><a href="treatment-detail.html?p='+it[1]+'">'+esc(it[0])+'</a>'+'</li>'}).join('')+'</ul></div>'}).join('')+'</div>';return}
+  var shown=c[3].slice(0,12);
+    pan.innerHTML='<h3><span>'+c[0]+'</span></h3><ul class="sv-list">'+shown.map(function(n){return '<li><a href="treatment-detail.html?p='+slugOf(n)+'">'+esc(n)+'</a></li>'}).join('')+'</ul>'+(c[3].length>12?'<p style="margin:0 0 10px;color:#888;font-size:13px">+ '+(c[3].length-12)+' more</p>':'')+'';
+  }
+  [].forEach.call(row.children,function(el,i){el.addEventListener('mouseenter',function(){show(i)});el.addEventListener('focus',function(){show(i)});
+    el.addEventListener('click',function(e){e.preventDefault();show(i);pan.scrollIntoView({behavior:'smooth',block:'nearest'})})});
+  [].forEach.call(document.querySelectorAll('.tq [data-sv]'),function(a){a.addEventListener('click',function(e){e.preventDefault();var i=+a.getAttribute('data-sv');show(i);document.getElementById('sv').scrollIntoView({behavior:'smooth',block:'start'})})});
+  show(0);window.addEventListener('resize',function(){var o=row.querySelector('.on');if(o)show(+o.getAttribute('data-i'))});
+})();
+</script>
+<script src="/assets/space-data.js"></script>
+<script>
+(function(){var D=window.SPACE||[],T=document.getElementById('spTrack');if(!T)return;
+function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+T.innerHTML=D.concat(D).map(function(d,i){return '<button class="sp-card" data-i="'+(i%D.length)+'" aria-label="Enlarge: '+esc(d.title)+'"><div class="im" style="background-image:url(\''+esc(d.src)+'\')"><span class="zm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.500-4.500M11 8v6M8 11h6"/></svg></span><span class="ce">Click to enlarge</span></div><div class="tx"><small>'+esc(d.tag||'')+'</small><b>'+esc(d.title)+'</b><span>'+esc(d.sub||'')+'</span></div></button>'}).join('');window.taLoop(T,document.getElementById('spPrev'),document.getElementById('spNext'),.5);var __x=D.map(function(d,i){return '<button class="sp-card" data-i="'+i+'" aria-label="Enlarge: '+esc(d.title)+'"><div class="im" style="background-image:url(\''+esc(d.src)+'\')"><span class="zm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.500-4.500M11 8v6M8 11h6"/></svg></span><span class="ce">Click to enlarge</span></div><div class="tx"><small>'+esc(d.tag||'')+'</small><b>'+esc(d.title)+'</b><span>'+esc(d.sub||'')+'</span></div></button>'}).join('');
+function step(dir){var w=T.firstElementChild?T.firstElementChild.getBoundingClientRect().width+28:300;T.scrollBy({left:dir*w,behavior:'smooth'})}
+var lb=document.getElementById('lb'),im=document.getElementById('lbI'),cap=document.getElementById('lbC'),cur=0;
+function unz(){lb.classList.remove('z');im.style.transformOrigin='50% 50%';document.getElementById('lbT').textContent='Click the photo to zoom in'}
+function show(i){unz();cur=(i+D.length)%D.length;var d=D[cur];im.src=d.big||d.src;im.alt=d.title;cap.innerHTML=esc(d.title)+'<small>'+esc(d.sub||'')+'</small>'}
+function open(i){show(i);lb.hidden=false;document.body.style.overflow='hidden'}function close(){lb.hidden=true;im.src='';document.body.style.overflow=''}
+T.addEventListener('click',function(e){var c=e.target.closest('.sp-card');if(c)open(+c.getAttribute('data-i'))});
+document.getElementById('lbX').onclick=close;document.getElementById('lbP').onclick=function(){show(cur-1)};document.getElementById('lbN').onclick=function(){show(cur+1)};
+lb.addEventListener('click',function(e){if(e.target===lb)close()});
+im.addEventListener('click',function(e){var z=lb.classList.toggle('z');if(z){var r=im.getBoundingClientRect();im.style.transformOrigin=((e.clientX-r.left)/r.width*100)+'% '+((e.clientY-r.top)/r.height*100)+'%'}document.getElementById('lbT').textContent=z?'Move your mouse or finger to look around. Click to zoom out.':'Click the photo to zoom in'});
+function pan(x,y){if(!lb.classList.contains('z'))return;var r=im.parentNode.getBoundingClientRect();im.style.transformOrigin=Math.max(0,Math.min(100,(x-r.left)/r.width*100))+'% '+Math.max(0,Math.min(100,(y-r.top)/r.height*100))+'%'}
+im.addEventListener('mousemove',function(e){pan(e.clientX,e.clientY)});im.addEventListener('touchmove',function(e){if(lb.classList.contains('z')){e.preventDefault();pan(e.touches[0].clientX,e.touches[0].clientY)}},{passive:false});
+document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(cur-1);else if(e.key==='ArrowRight')show(cur+1)});
+})();
+</script>
+<script src="/assets/videos-data.js"></script>
+<script>
+(function(){var G=document.getElementById('vdGrid');if(!G)return;
+function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var CH='https://www.youtube.com/@trueartis.official/videos',MAX=6;
+function draw(list){if(!list.length){G.innerHTML='<div class="vd-empty">Our latest videos are on <a href="'+CH+'" target="_blank" rel="noopener" style="color:var(--brown);text-decoration:underline">our YouTube channel</a>.</div>';return}
+ G.innerHTML=list.slice(0,MAX).map(function(v){return '<button class="vd-card" data-id="'+esc(v.id)+'" aria-label="Play: '+esc(v.title)+'"><div class="vd-th" style="background-image:url(https://i.ytimg.com/vi/'+esc(v.id)+'/hqdefault.jpg)"></div><div class="vd-t">'+esc(v.title)+'</div></button>'}).join('')}
+var manual=(window.VIDEOS||[]).filter(function(v){return v&&v.id});draw(manual);
+fetch('/api/youtube').then(function(r){return r.json()}).then(function(j){var seen={},all=[];manual.concat((j&&j.videos)||[]).forEach(function(v){if(v.id&&!seen[v.id]){seen[v.id]=1;all.push({id:v.id,title:v.title||'True Artis'})}});var NO=/santa|christmas|xmas|party|celebrat|diwali|holi\b|new year|festive|birthday|outing|fun day|team day|anniversary|lohri|navratri|dance|prank/i;all=all.filter(function(v){return !NO.test(v.title)});var pin=(window.VIDEO_PIN||[]).map(function(x){return x.toLowerCase()});function rk(v){var t=v.title.toLowerCase();for(var i=0;i<pin.length;i++)if(t.indexOf(pin[i])>-1)return i;return 99}all=all.map(function(v,i){return{v:v,i:i}}).sort(function(a,b){return rk(a.v)-rk(b.v)||a.i-b.i}).map(function(o){return o.v});draw(all)}).catch(function(){});
+var m=document.getElementById('vdm'),F=document.getElementById('vdF');
+function closeV(){m.hidden=true;F.innerHTML='';document.body.style.overflow=''}
+G.addEventListener('click',function(e){var c=e.target.closest('.vd-card');if(!c)return;F.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(c.getAttribute('data-id'))+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="True Artis video"></iframe>';m.hidden=false;document.body.style.overflow='hidden'});
+document.getElementById('vdX').onclick=closeV;m.addEventListener('click',function(e){if(e.target===m)closeV()});document.addEventListener('keydown',function(e){if(!m.hidden&&e.key==='Escape')closeV()});
+})();
+</script>
+</body>
+</html>

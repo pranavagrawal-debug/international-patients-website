@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><link rel="icon" href="/assets/images/favicon.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Treatment in India | True Artis International Patients</title>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -14,9 +14,11 @@
 .btn.o{background:transparent;color:#fff;border-color:#fff}.btn.d{background:var(--ink);border-color:var(--ink)}
 .wrap{max-width:1440px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
 /* hero */
-.thero{position:relative;color:#fff;background:linear-gradient(120deg,#14110d 0%,#241c14 60%,#3a2c1d 100%);padding:34px 0 0}
-.hwrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:48px;align-items:center}
-.hpic{justify-self:center;width:100%;max-width:380px;margin-bottom:34px}.hpic img{display:block;width:100%;height:400px;object-fit:cover;border-radius:190px 190px 22px 22px;box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid rgba(198,160,97,.35)}
+.thero{position:relative;color:#fff;background:#14110d;padding:34px 0 0;overflow:hidden}
+.hbg{position:absolute;top:0;right:0;bottom:0;width:60%;background:#2a2119 no-repeat 70% 30%/cover}
+.hbg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#14110d 0%,rgba(20,17,13,.75) 22%,rgba(20,17,13,.15) 55%,rgba(20,17,13,0) 100%)}
+.hwrap{display:block}.htxt{max-width:640px;padding-bottom:34px;min-height:360px}
+.hpic{justify-self:center;width:100%;max-width:380px;margin-bottom:34px}.hpic img{display:block;width:100%;height:400px;object-fit:cover;object-position:82% 30%;border-radius:190px 190px 22px 22px;box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid rgba(198,160,97,.35)}
 
 .thero .wrap{position:relative}
 .crumb{font:500 13px var(--sans);color:#d8cdbb}.crumb a:hover{color:#fff}.crumb b{color:var(--gold);font-weight:500}
@@ -82,7 +84,7 @@ details{background:#fff;border:1px solid #eadfc9;border-radius:14px;padding:16px
 .bk-fab{position:fixed;left:0;top:50%;z-index:250;background:var(--gold);color:#fff!important;text-decoration:none!important;padding:18px 12px;border-radius:12px 0 0 12px;box-shadow:-4px 6px 18px rgba(0,0,0,.25);font:700 13px var(--sans);letter-spacing:.06em;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);transition:.2s}
 .bk-fab:hover{padding-left:18px}.bk-fab.off{opacity:0;pointer-events:none}
 @media(max-width:700px){.bk-fab{top:auto;bottom:18px;left:14px;transform:none;writing-mode:horizontal-tb;border-radius:999px;padding:13px 20px}.bk-fab:hover{padding-left:20px}}
-@media(max-width:900px){.hwrap{grid-template-columns:1fr;gap:10px}.hpic{justify-self:center;max-width:260px}.hpic img{height:280px}}
+@media(max-width:900px){.hbg{width:100%;opacity:.45}.hbg:after{background:rgba(20,17,13,.55)}.htxt{min-height:0}}
 #lead{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px}#lead[hidden]{display:none}.lead-b{position:absolute;inset:0;background:rgba(15,10,5,.7)}
 .lead-c{position:relative;width:min(980px,100%);max-height:94vh;overflow:auto;display:grid;grid-template-columns:minmax(260px,.85fr) 1.35fr;background:#fff;color:#222;border-radius:26px;box-shadow:0 30px 90px rgba(0,0,0,.55);animation:leadin .4s cubic-bezier(.2,.8,.2,1)}
 @keyframes leadin{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
@@ -148,8 +150,8 @@ var docs=(window.DOCTORS||[]).filter(function(d){
 var secs=[];function S(id,label,html,alt){secs.push({id:id,label:label});return '<section class="s'+(alt?' alt':'')+'" id="'+id+'"><div class="wrap">'+html+'</div></section>'}
 var h='';
 var HIMG=P.heroImg||P.hero||'';
-h+='<div class="thero"><div class="wrap hwrap"><div class="htxt"><div class="crumb"><a href="index.html">Home</a> / <a href="index.html#sv">Services</a> / '+esc(P.cat)+' / <b>'+esc(P.title)+'</b></div><h1>'+esc(P.title)+'</h1><p class="hs">'+esc(P.sub)+'</p><div class="hbtn"><a class="btn" href="'+WA+'" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn o" href="#book">Book a consultation</a></div></div>'
- +(HIMG?'<div class="hpic"><img src="'+esc(HIMG)+'" alt="'+esc(P.title)+'" onerror="this.parentNode.remove()"></div>':'')+'</div>'
+h+='<div class="thero">'+(HIMG?'<div class="hbg" style="background-image:url(\''+esc(HIMG)+'\')'+(P.heroPos?';background-position:'+esc(P.heroPos):'')+'"></div>':'')+'<div class="wrap hwrap"><div class="htxt"><div class="crumb"><a href="index.html">Home</a> / <a href="index.html#sv">Services</a> / '+esc(P.cat)+' / <b>'+esc(P.title)+'</b></div><h1>'+esc(P.title)+'</h1><p class="hs">'+esc(P.sub)+'</p><div class="hbtn"><a class="btn" href="'+WA+'" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn o" href="#book">Book a consultation</a></div></div>'
+ +'</div>'
  +(P.stats?'<div class="wrap"><div class="stats">'+P.stats.map(function(s){return '<div><small>'+esc(s[0])+'</small><b>'+esc(s[1])+'</b></div>'}).join('')+'</div></div>':'<div style="height:30px"></div>')+'</div>';
 h+='<div class="sub" id="subnav"><div class="wrap" id="subw"></div></div>';
 var body='';
@@ -161,7 +163,25 @@ if(P.recovery){body+=S('recovery','Recovery','<div class="eyebrow">Recovery</div
 if(P.machines){body+=S('technology','Technology','<div class="eyebrow">Technology</div><h2>Advanced technology. Higher precision.</h2><div class="mach"><figure style="margin:0"><img src="'+esc(P.otImg)+'" alt="True Artis modular operation theatre"><figcaption>'+esc(P.otCap)+'</figcaption></figure><div>'+P.machines.map(function(k){var m=window.MACHINES[k];return '<div class="mc"><img src="'+esc(m.img)+'" alt="'+esc(m.n)+'"><div><b>'+esc(m.n)+'</b><span>'+esc(m.d)+'</span></div></div>'}).join('')+'</div></div>',true)}
 body+=S('why-ta','The True Artis experience','<div class="eyebrow">The True Artis experience</div><h2>Surgery, in a setting that feels like a retreat</h2><p class="lux-lead">Your care is led by senior MCh surgeons, and it happens in a space designed to feel calm, private and beautiful, closer to a boutique hotel than a hospital.</p><div class="lux">'+(window.SPACE||[]).slice(0,4).map(function(d){return '<figure><div style="background-image:url(\''+esc(d.src)+'\')"></div><figcaption><small>'+esc(d.tag||'')+'</small><b>'+esc(d.title)+'</b></figcaption></figure>'}).join('')+'</div><div class="grid">'+[['Senior MCh surgeons','25+ years of combined surgical experience in plastic and cosmetic surgery.'],['Private, aesthetic spaces','A lounge, treatment rooms and recovery suites designed for comfort and discretion.'],['Hospital-grade safety','Modern operating theatres with advanced anaesthesia and monitoring.'],['Natural-looking results','Individual plans that suit your body and face, never one-size-fits-all.'],['A concierge team for you','Visa letters, airport pick-up, stay, translator and follow-up, all handled for you.'],['Care after you go home','Online follow-ups through WhatsApp or email for up to 12 months.']].map(function(w){return '<div class="tile"><h3>'+w[0]+'</h3><p>'+w[1]+'</p></div>'}).join('')+'</div>',true);
 body+=S('surgeons','Your surgeon','<div class="eyebrow">Your surgeon</div><h2>Meet the surgeons who perform '+esc(P.name)+'</h2><div class="docs">'+docs.map(function(d){return '<a class="doc" href="doctor-detail.html?d='+encodeURIComponent(d.slug)+'"><div class="ph" style="background-image:url(\''+esc(d.photo||'')+'\')"></div><div class="in"><b>'+esc(d.name)+'</b><small>'+esc(d.degrees||'')+'</small>'+(d.exp?'<span>'+esc(d.exp)+' years experience</span>':'')+'</div></a>'}).join('')+'</div>',true);
-if(P.price){body+=S('price','Price','<div class="eyebrow">Price</div><h2>Price of '+esc(P.name)+' in India and at True Artis</h2><div class="price"><div class="big"><small>At True Artis</small><b>'+esc(P.price.ta)+'</b><p>'+esc(P.price.taUsd)+' · exchange rates vary</p><p style="margin-top:14px"><b style="font:600 13px var(--sans);display:inline">What decides your price</b></p><ul class="tick" style="color:#fff">'+P.price.factors.map(function(f){return '<li style="font-size:14px">'+esc(f)+'</li>'}).join('')+'</ul><p style="margin-top:14px">Your exact quote is confirmed after a consultation. Try our <a href="price-calculator.html" style="color:var(--gold);text-decoration:underline">price calculator</a> to plan the whole trip.</p></div><div><table class="cmp">'+P.price.cmp.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'<small>'+esc(r[2])+'</small></td></tr>'}).join('')+'</table><p class="src">Comparison figures are indicative and come from published sources (American Society of Plastic Surgeons, UK private clinic price guides). They exclude travel and accommodation.</p></div></div>')}
+/* price range = the MAIN surgery of each page (one calculator item), min to max, from the calculator data (same numbers everywhere).
+   Change which item a page uses here. */
+(function(){var C=window.CALC;if(!C||!C.areas)return;var PR=window.PROCEDURES||{};
+ var MAIN={'eyelid-surgery':'i16','rhinoplasty':'i32','liposuction':'i132','facelift-and-lifting':'i63','facial-contouring-and-fat-procedures':'i77','lip-ear-and-other-facial-procedures':'i91',
+  'breast-augmentation':'i97','breast-lift-reduction-and-revision':'i112','nipple-areola-and-male-chest':'i129','tummy-tuck-and-abdominal-surgery':'i149','arms-thighs-and-body-lifts':'i158',
+  'buttock-and-hip-procedures':'i173','calf-and-other-body-augmentation':'i179','scalp-hair-transplant':'i182','facial-hair-transplant-and-hair-loss-therapy':'i192',
+  'botulinum-toxin-botox':'i202','dermal-fillers-and-injectables':'i210','laser-resurfacing-and-skin-treatments':'i223'};
+ var key=null;for(var k in MAIN)if(PR[k]===P){key=k;break}
+ var id=key&&MAIN[key],it=null;
+ C.areas.forEach(function(a){a.groups.forEach(function(g){g.items.forEach(function(x){if(x.i===id)it=x})})});
+ if(!it&&typeof gname!=='undefined'&&gname){C.areas.forEach(function(a){a.groups.forEach(function(g){if(g.n===gname&&!it)g.items.forEach(function(x){if(!it&&x.t==='P'&&x.a!=null)it=x})})})}
+ if(!it||it.a==null)return;
+ var f=function(n){return 'US$'+Math.round(n).toLocaleString('en-US')},lo=+it.a,hi=+(it.b!=null?it.b:it.a),rg=lo===hi?f(lo):f(lo)+' – '+f(hi);
+ var old=P.price||{};
+ P.price={ta:rg,taUsd:'Price shown is for: '+it.n+'. Other types and combinations are priced differently; rates are indicative.',main:it.n,
+  factors:old.factors||['The exact procedure and technique','Complexity and extent of the work','Anaesthesia, theatre and hospital stay','Aftercare and follow-up visits'],
+  cmp:[['India · True Artis',rg,'For '+it.n+'. Indicative; your exact quote is confirmed at consultation']].concat((old.cmp||[]).slice(1))};
+})();
+if(P.price){body+=S('price','Price','<div class="eyebrow">Price</div><h2>Price of '+esc(P.name)+' in India and at True Artis</h2><div class="price"><div class="big"><small>At True Artis</small><b>'+esc(P.price.ta)+'</b><p style="font-size:12px;opacity:.8;line-height:1.5">'+esc(P.price.taUsd)+'</p><p style="margin-top:14px"><b style="font:600 13px var(--sans);display:inline">What decides your price</b></p><ul class="tick" style="color:#fff">'+P.price.factors.map(function(f){return '<li style="font-size:14px">'+esc(f)+'</li>'}).join('')+'</ul><p style="margin-top:14px">Your exact quote is confirmed after a consultation. Try our <a href="price-calculator.html" style="color:var(--gold);text-decoration:underline">price calculator</a> to plan the whole trip.</p></div><div><table class="cmp">'+P.price.cmp.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'<small>'+esc(r[2])+'</small></td></tr>'}).join('')+'</table><p class="src">Comparison figures are indicative and come from published sources (American Society of Plastic Surgeons, UK private clinic price guides). They exclude travel and accommodation.</p></div></div>')}
 else{body+=S('price','Price','<div class="eyebrow">Price</div><h2>Price in India and at True Artis</h2><div class="note" style="margin-top:0">Your cost depends on the exact procedure, your surgeon and your stay. Use our <a href="price-calculator.html" style="text-decoration:underline"><b>price calculator</b></a> for an estimate that includes hotel, translator and sightseeing, or send us a message for a personal quote.</div>')}
 var RV=P.testimonials||[];
 if(RV.length||(P.ba&&P.ba.length))

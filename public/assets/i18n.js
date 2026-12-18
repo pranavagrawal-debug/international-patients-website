@@ -148,7 +148,7 @@ body>div[style*="max-width:1280px"]{max-width:none!important}
 .ta-hdr{padding-left:max(clamp(16px,2.4vw,40px),calc((100% - 1280px)/2 + 24px))!important;padding-right:max(clamp(16px,2.4vw,40px),calc((100% - 1280px)/2 + 24px))!important}
 .ta-float{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:300;display:flex;flex-direction:column;gap:10px}
 .ta-float a{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .2s;text-decoration:none!important;position:relative}
-.ta-float a:hover{transform:scale(1.1)}
+.ta-float a:hover{transform:scale(1.1)}.ta-float .t{display:none}
 .ta-float .y{background:#e62117}.ta-float .w{background:#25d366}.ta-float .i{background:linear-gradient(45deg,#f09433,#dc2743 55%,#bc1888)}.ta-float .e{background:#aa6d2b}
 .ta-float a:after{content:attr(data-t);position:absolute;right:58px;background:#222;color:#fff;font:600 12px Montserrat,system-ui,sans-serif;padding:6px 10px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
 .ta-float a:hover:after{opacity:1}
@@ -177,7 +177,7 @@ body>div[style*="max-width:1280px"]{max-width:none!important}
 @media(min-width:761px) and (max-width:1200px){.ta-hdr>a.btn{display:block!important;padding:9px 14px!important;font-size:12px!important;margin-left:0!important}}
 @media(max-width:640px){.ta-enq{top:auto;bottom:16px;left:12px;transform:none;writing-mode:horizontal-tb;border-radius:30px;padding:12px 18px;font-size:12px}.ta-enq:hover{padding:12px 18px}
 .ta-fg{grid-template-columns:1fr;padding:34px 18px 20px}.ta-cta{padding:30px 18px}.ta-cta h3{font-size:23px}
- .ta-float{right:10px;gap:8px;top:auto;bottom:16px;transform:none}.ta-float a{width:40px;height:40px}.ta-float a svg{width:20px;height:20px}.ta-float a:after{display:none}.ta-float .i,.ta-float .y{display:none}}
+ .ta-float{right:10px;gap:8px;top:auto;bottom:16px;transform:none}.ta-float a{width:40px;height:40px}.ta-float a svg{width:20px;height:20px}.ta-float a:after{display:none}.ta-float{gap:7px}.ta-float a{width:34px;height:34px}.ta-float a svg{width:17px;height:17px}.ta-float .t{display:flex;width:34px;height:22px;border-radius:11px;background:rgba(20,20,20,.72);border:0;color:#fff;align-items:center;justify-content:center;padding:0;box-shadow:0 4px 12px rgba(0,0,0,.25);cursor:pointer}.ta-float .t svg{width:14px;height:14px;transition:transform .2s}.ta-float.c .i,.ta-float.c .y,.ta-float.c .e{display:none}.ta-float.c .t svg{transform:rotate(180deg)}}
 
 /* tidy header */
 @media(min-width:1201px){.ta-hdr{gap:12px!important}.ta-hdr nav{flex:1 1 auto!important;justify-content:center!important;gap:26px!important;padding:0 8px!important}.ta-hdr nav a{padding:0!important;font-size:14px!important}.ta-hdr .langbox{margin:0!important}.ta-hdr>a.btn{margin:0 0 0 2px!important;padding:11px 20px!important}}
@@ -202,6 +202,7 @@ function chrome(){
  document.body.appendChild(f);
  var fl=document.createElement('div');fl.className='ta-float';
  fl.innerHTML='<a class="w" href="'+WA+'" target="_blank" rel="noopener" data-t="WhatsApp" aria-label="WhatsApp">'+ic.wa+'</a><a class="i" href="'+IG+'" target="_blank" rel="noopener" data-t="Instagram" aria-label="Instagram">'+ic.ig+'</a><a class="y" href="'+YT+'" target="_blank" rel="noopener" data-t="YouTube" aria-label="YouTube">'+ic.yt+'</a><a class="e" href="'+EM+'" data-t="Email us" aria-label="Email">'+ic.em+'</a>';
+ var tg=document.createElement('button');tg.className='t';tg.type='button';tg.setAttribute('aria-label','Show or hide contact buttons');tg.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';fl.insertBefore(tg,fl.firstChild);function arb(){var c=fl.classList.contains('c');document.documentElement.style.setProperty('--ar-b',(c?100:214)+'px')}try{if(sessionStorage.getItem('ta-float-c')==='1')fl.classList.add('c')}catch(e){}arb();tg.onclick=function(){fl.classList.toggle('c');try{sessionStorage.setItem('ta-float-c',fl.classList.contains('c')?'1':'0')}catch(e){}arb()};
  document.body.appendChild(fl);
  if(!/enquiry\.html$/.test(location.pathname)){var eq=document.createElement('a');eq.className='ta-enq';eq.href='enquiry.html';eq.textContent='Send an enquiry';document.body.appendChild(eq)}
 }

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta charset="utf-8"><link rel="icon" href="/assets/images/favicon.png">
+<meta charset="utf-8">
 <title>Home wireframe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -386,17 +386,17 @@ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').mat
 if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.add('in');o.disconnect()}},{threshold:.1});o.observe(s)}else s.classList.add('in');
 var car=document.getElementById('wiCar'),sl=car.querySelectorAll('.wi-sl'),dots=document.getElementById('wiDots'),cnt=document.getElementById('wiCnt'),i=0,names=['Medical tourism','Care','Places','Cities'];
 var timer=null,held=false,inView=false;
-function sched(){clearTimeout(timer);if(reduce||held||!inView)return;timer=setTimeout(function(){if(document.hidden){sched();return}go(i+1)},SLIDE_MS[i])}
+function sched(){clearTimeout(timer);if(held||!inView)return;timer=setTimeout(function(){if(document.hidden){sched();return}go(i+1)},SLIDE_MS[i])}
 for(var k=0;k<sl.length;k++){(function(k){var b=document.createElement('button');b.setAttribute('aria-label','Show slide '+(k+1)+': '+names[k]);b.addEventListener('click',function(){hold();go(k)});dots.appendChild(b)})(k)}
 function go(n){i=(n+sl.length)%sl.length;for(var k=0;k<sl.length;k++){sl[k].classList.toggle('on',k===i);dots.children[k].classList.toggle('on',k===i)}cnt.textContent=(i+1)+' / '+sl.length;sched()}
 document.getElementById('wiPrev').addEventListener('click',function(){hold();go(i-1)});
 document.getElementById('wiNext').addEventListener('click',function(){hold();go(i+1)});
 car.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){hold();go(i-1)}else if(e.key==='ArrowRight'){hold();go(i+1)}});
 var tp=null;function hold(){held=true;clearTimeout(timer);clearTimeout(tp);tp=setTimeout(function(){held=false;sched()},12000)}
-var x0=null;car.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;hold()},{passive:true});
-car.addEventListener('touchend',function(e){if(x0!==null){var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(d<0?i+1:i-1);x0=null}});
+var x0=null;car.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true}); /* a page scroll over the slider must not pause it; only a real swipe does */
+car.addEventListener('touchend',function(e){if(x0!==null){var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50){hold();go(d<0?i+1:i-1)}x0=null}});
 go(0);
-if('IntersectionObserver' in window){new IntersectionObserver(function(e){inView=e[0].isIntersecting;if(inView){sched()}else clearTimeout(timer)},{threshold:.25,rootMargin:'0px 0px 300px 0px'}).observe(car)}else{inView=true;sched()}
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){inView=e[0].isIntersecting;if(inView){sched()}else clearTimeout(timer)},{threshold:0,rootMargin:'0px 0px 200px 0px'}).observe(car)}else{inView=true;sched()}
 var list=[],dn;try{dn=new Intl.DisplayNames(['en'],{type:'region'})}catch(x){}
 if(dn){for(var a=65;a<91;a++)for(var b=65;b<91;b++){var c=String.fromCharCode(a,b),n;try{n=dn.of(c)}catch(x){continue}if(n&&n!==c&&n!=='Unknown Region'&&c!=='IN'&&c!=='AQ')list.push(n)}list.sort();document.getElementById('wiCl').innerHTML=list.map(function(n){return '<option value="'+n.replace(/"/g,'')+'">'}).join('')}
 var inp=document.getElementById('wiCo'),res=document.getElementById('wiRes');
@@ -435,11 +435,14 @@ inp.addEventListener('input',show);inp.addEventListener('change',show);
 <div class="ts-eyebrow">Testimonials</div>
 <h2 class="ts-h">Trusted by patients, in their own words</h2>
 <div class="ts-sum"><span class="ts-stars">★★★★★</span><b>4.8</b><span>Google reviews of True Artis · Delhi &amp; Gurgaon</span></div>
+<div class="ts-sub">International patients</div>
 <div class="ts-vids" id="tsVids"></div>
+<div class="ts-sub">Patients from India</div>
+<div class="ts-stories"><figure><img loading="lazy" src="https://trueartis.com/assets/video/cover-1.3.png" alt="True Artis patient, rhinoplasty" onerror="this.parentNode.style.display='none'"><figcaption><q>I came to True because of my concern for my asymmetrical nose. After surgery I am really happy with the results.</q><b>Rhinoplasty</b></figcaption></figure><figure><img loading="lazy" src="https://trueartis.com/assets/video/cover-1.4.png" alt="True Artis patient, gynecomastia" onerror="this.parentNode.style.display='none'"><figcaption><q>I had a gynecomastia surgery. The surgery was totally smooth and I didn&rsquo;t have any problems. I would recommend True for treatment.</q><b>Gynecomastia</b></figcaption></figure><figure><img loading="lazy" src="https://trueartis.com/assets/video/cover-1.1.png" alt="True Artis patient, rhinoplasty" onerror="this.parentNode.style.display='none'"><figcaption><q>From consultation to recovery, every step was smooth and reassuring. The results look completely natural and I couldn&rsquo;t be happier.</q><b>Rhinoplasty</b></figcaption></figure><figure><img loading="lazy" src="https://trueartis.com/assets/video/cover-1.2.png" alt="True Artis patient, rhinoplasty" onerror="this.parentNode.style.display='none'"><figcaption><q>I got my rhinoplasty from True and I am very happy after this.</q><b>Rhinoplasty</b></figcaption></figure></div>
 <div class="ts-gal" id="tsGal"></div>
 <div class="ts-sub2">What our patients say</div>
 <div class="ts-wrap"><button class="ts-arr" id="tsPrev" aria-label="Previous">‹</button><div class="ts-track" id="tsTrack"></div><button class="ts-arr" id="tsNext" aria-label="Next">›</button></div>
-<div class="ts-fine">Stories from international patients treated at TRUE ARTIS.</div>
+<div class="ts-fine">Reviews shown are from True Artis patients treated in India, as published on trueartis.com.</div>
 </div>
 <style>
 .ts{background:#faf6ee;padding:72px 64px 60px;text-align:center}
@@ -448,10 +451,13 @@ inp.addEventListener('input',show);inp.addEventListener('change',show);
 .ts-sum{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:14px;color:#666;margin-bottom:34px}.ts-sum b{font:700 18px var(--sans);color:#222}.ts-stars{color:var(--gold);letter-spacing:2px;font-size:18px}
 .ts-sub{font:400 24px var(--serif);margin:10px 0 20px}
 .ts-sub2{font:400 20px var(--serif);color:var(--brown);margin:34px 0 14px}
+.ts-stories{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1100px;margin:0 auto 22px}
+.ts-stories figure{margin:0;background:#fff;border:1px solid #efe5d2;border-radius:14px;overflow:hidden;text-align:left}.ts-stories img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%}.ts-stories figcaption{padding:12px 14px 14px;font-size:13px;line-height:1.55;color:#555}.ts-stories b{display:block;margin-top:8px;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--brown)}
+@media(max-width:900px){.ts-stories{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.ts-stories{grid-template-columns:1fr}}
 .ts-gal{columns:3 260px;column-gap:18px;max-width:1100px;margin:0 auto 22px}
 .ts-gal figure{margin:0 0 18px;break-inside:avoid;position:relative;background:#fff;border-radius:14px;overflow:hidden;border:1px solid #efe5d2}.ts-gal img{display:block;width:100%;height:auto}.ts-gal figcaption{padding:9px 14px;font:600 12px var(--sans);color:var(--brown);text-align:left}
-.ts-vids{display:flex;justify-content:center;flex-wrap:wrap;gap:24px;max-width:1180px;margin:0 auto 36px}
-.vt-card{width:360px;max-width:100%;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.10);text-align:left}
+.ts-vids{display:flex;justify-content:center;flex-wrap:wrap;gap:30px;margin-bottom:44px}
+.vt-card{width:380px;max-width:100%;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.10);text-align:left}
 .vt-box{position:relative;aspect-ratio:3/4;background:#1d1d1b}.vt-box video{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
 .vt-box video::cue{font:600 15px var(--sans);background:rgba(0,0,0,.65);color:#fff}
 .vt-snd{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.65);color:#fff;border:0;border-radius:999px;padding:8px 14px;font:600 12px var(--sans);cursor:pointer;z-index:2}.vt-box.sound .vt-snd{display:none}
@@ -478,23 +484,22 @@ inp.addEventListener('input',show);inp.addEventListener('change',show);
 </style>
 <script>
 (function(){
-/* Add video testimonials here: {file:'...mp4',webm:'...webm',poster:'...webp',title:'...',country:'Russia'} */
-var VIDEOS=[{file:'/assets/testimonials/patient-1.mp4',poster:'/assets/testimonials/patient-1.webp',title:'A Russian patient shares her experience',country:'Russia'},{file:'/assets/video/1.1.mp4',webm:'/assets/video/1.1.webm',poster:'/assets/video/cover-1.1.webp',title:'From consultation to recovery, every step was smooth and reassuring.',country:'India'},{file:'/assets/video/1.2.mp4',webm:'/assets/video/1.2.webm',poster:'/assets/video/cover-1.2.webp',title:'I got my rhinoplasty from True and I am very happy after this.',country:'India'},{file:'/assets/testimonials/patient-2.mp4',poster:'/assets/testimonials/patient-2.webp',title:'A Russian patient shares her experience',country:'Russia'},{file:'/assets/video/1.3.mp4',webm:'/assets/video/1.3.webm',poster:'/assets/video/cover-1.3.webp',title:'I came to True because of my concern for my asymmetrical nose.',country:'India'}];
+/* Add video testimonials here: {src:'/assets/patient-1.mp4',poster:'/assets/patient-1.jpg',name:'Patient name',tx:'Procedure · Country'} */
+var VIDEOS=[{file:'/assets/testimonials/patient-1.mp4',poster:'/assets/testimonials/patient-1.jpg',title:'A Russian patient shares her experience',country:'Russia'},{file:'/assets/testimonials/patient-2.mp4',poster:'/assets/testimonials/patient-2.jpg',title:'A Russian patient shares her experience',country:'Russia'}];
 var T=[
-['Aisha','UAE · Rhinoplasty','I was honestly a little nervous about travelling to India for my surgery. But the team made the whole process quite comfortable. The doctor understood exactly what I wanted and explained everything patiently. I am happy with my decision and glad I chose TRUE ARTIS.'],
-['Charlotte','United Kingdom · Breast augmentation','I had been thinking about this surgery for a few years but kept postponing it. From the first consultation to the surgery and follow-ups, everyone was very supportive. I never felt rushed into making a decision. The experience was much better than I had imagined.'],
-['Olivia','Australia · Liposuction','The entire experience was smooth. I was able to discuss my concerns with the doctor before travelling, which helped me feel more confident. The team was available whenever I had questions. Overall, I had a very good experience with TRUE ARTIS.'],
-['Wanjiku','Kenya · Tummy tuck','I travelled to India for my tummy tuck and was initially worried about managing everything in a different country. The team helped coordinate the process and made things easier. The doctors were approachable and the staff was kind. I really appreciate the care I received.'],
-['Chiamaka','Nigeria · Gynecomastia surgery','I had been uncomfortable with my appearance for a long time. I finally decided to get the surgery done. The doctor explained the procedure clearly and answered all my questions. The staff was friendly and respectful throughout. I am glad I took this step.'],
-['Fatma','Oman · Hair transplant','I contacted TRUE ARTIS after researching a few options in India. The consultation was informative and there was no pressure to go ahead. The team was helpful during my visit and explained the aftercare properly. Overall, a positive experience.'],
-['Emily','United States · Facelift','What I liked most was that the doctor listened to what I wanted rather than suggesting too many things. I wanted a natural-looking result and appreciated the honest discussion about what was possible. The team was caring and professional throughout my stay.'],
-['Neema','Tanzania · Mommy makeover','After having children, I wanted to address some changes in my body. I spent quite some time researching before choosing TRUE ARTIS. The team was patient with all my questions and helped me understand the process. I felt comfortable and well looked after during my journey.']
+['Ali Ali','Gynecomastia surgery','I had gynecomastia surgery and the experience was excellent. Smooth recovery and natural-looking results.'],
+['Khushi Mishra','Plastic surgery','Excellent plastic surgery experience with natural-looking results. Thank you Dr. Ritesh and Dr. Hitesh.'],
+['Hiyank Bhardwaj','Gynecomastia treatment','Went for gynecomastia treatment with Dr. Ritesh and I\u2019m fully satisfied. Would highly recommend the clinic for aesthetic surgery.'],
+['Manish Kumar','Plastic surgery','I\u2019m very happy with my plastic surgery results. The doctor listened patiently and recovery was smooth.'],
+['Sushil Kumar','Aesthetic surgery','I underwent aesthetic surgery and had a very positive experience. Everything was handled professionally from consultation to recovery.'],
+['Deepak Verma','Cosmetic surgery','Amazing experience at TRUE Hospitals. The medical team is very professional and caring.'],
+['Bajrang Kargwal','Burn injury, plastic surgery OPD','Dr. Hitesh carefully examined the burn area, explained the treatment clearly and guided me well. Thank you TRUE Hospital.']
 ];
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var tr=document.getElementById('tsTrack');if(!tr)return;
-tr.innerHTML=T.map(function(t){return '<div class="ts-c"><div class="st">\u2605\u2605\u2605\u2605\u2605</div><q>'+esc(t[2])+'</q><div class="ts-p"><div class="ts-av">'+esc(t[0].charAt(0))+'</div><div><b>'+esc(t[0])+'</b><span>'+esc(t[1])+'</span></div></div></div>'}).join('');
+tr.innerHTML=T.map(function(t){return '<div class="ts-c"><div class="st">\u2605\u2605\u2605\u2605\u2605</div><q>'+esc(t[2])+'</q><div class="ts-p"><div class="ts-av">'+esc(t[0].charAt(0))+'</div><div><b>'+esc(t[0])+'</b><span>'+esc(t[1])+' · Google review</span></div></div></div>'}).join('');
 var vw=document.getElementById('tsVids');
-vw.innerHTML=VIDEOS.map(function(v){return '<div class="vt-card"><div class="vt-box"><video muted loop playsinline preload="metadata" poster="'+esc(v.poster)+'">'+(v.webm?'<source src="'+esc(v.webm)+'" type="video/webm">':'')+'<source src="'+esc(v.file)+'" type="video/mp4">'+(v.vtt?'<track kind="captions" srclang="en" label="English" src="'+esc(v.vtt)+'" default>':'')+'</video><button class="vt-snd" type="button">\uD83D\uDD0A Tap for sound</button></div><div class="vt-meta"><b>'+esc(v.title)+'</b><span class="vt-tag">'+esc(v.country)+'</span></div></div>'}).join('');
+vw.innerHTML=VIDEOS.map(function(v){return '<div class="vt-card"><div class="vt-box"><video muted loop playsinline preload="metadata" poster="'+esc(v.poster)+'"><source src="'+esc(v.file)+'" type="video/mp4">'+(v.vtt?'<track kind="captions" srclang="en" label="English" src="'+esc(v.vtt)+'" default>':'')+'</video><button class="vt-snd" type="button">\uD83D\uDD0A Tap for sound</button></div><div class="vt-meta"><b>'+esc(v.title)+'</b><span class="vt-tag">'+esc(v.country)+'</span></div></div>'}).join('');
 var vids=[].slice.call(vw.querySelectorAll('video'));
 [].forEach.call(vw.querySelectorAll('.vt-box'),function(box){var vid=box.querySelector('video');
  function sound(){vids.forEach(function(o){if(o!==vid){o.muted=true;o.parentNode.classList.remove('sound');o.parentNode.querySelector('.vt-snd')&&0}});

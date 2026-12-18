@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><link rel="icon" href="/assets/images/favicon.png">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Price editor — True Artis</title>
@@ -64,7 +64,8 @@ tbody tr.dirty{background:#fdf8e8}
 tbody tr.hidden-row td.name{opacity:.42;text-decoration:line-through}
 td.name{font-size:14.5px;width:46%}
 td.num{width:108px}
-td.num input{width:100%;text-align:right}
+td.num input{width:100%;min-width:96px;text-align:right}td.num input[data-f=d]{min-width:64px}
+td.num.auto{text-align:right;padding-right:12px;color:#6b5d4a;font-variant-numeric:tabular-nums}td.num.avg{font-weight:700;color:#3a3126}
 td.vis{width:70px;text-align:center}
 .tag{display:inline-block;font:600 10.5px/1 system-ui;letter-spacing:.07em;text-transform:uppercase;padding:4px 7px;border-radius:5px;white-space:nowrap}
 .tag.P{background:#eef4ee;color:#2e5c43;border:1px solid #cfe3d6}
@@ -119,7 +120,7 @@ td.type{width:98px}
     <li>When you are done, press <b>Copy my changes</b>.</li>
     <li>Paste that into the chat and ask for it to be pushed live.</li>
   </ol>
-  <p class="sm" style="margin:10px 0 0"><b>Min and max:</b> patients see a single price, the average of the two. Put the same number in both for a flat price.</p>
+  <p class="sm" style="margin:10px 0 0"><b>Min and max:</b> you only type the min. Max is set automatically to min × 1.3. The calculator shows the min price; each procedure page shows the min–max range.</p>
 </details>
 
 <div id="boot"></div>
@@ -142,7 +143,7 @@ td.type{width:98px}
 <div class="bulk" id="bulk" hidden>
   <h3>Bulk edit — applies to the <span id="bulkN">0</span> rows currently shown</h3>
   <div class="row">
-    <label>Set <select id="bField"><option value="a">min price</option><option value="b">max price</option><option value="d">days in India</option></select></label>
+    <label>Set <select id="bField"><option value="a">min price</option><option value="d">days in India</option></select></label>
     <label>to <input type="number" id="bVal" step="1" min="0" placeholder="e.g. 1500"></label>
     <button class="btn ghost" id="bSet">Apply</button>
     <span style="width:14px"></span>
@@ -230,6 +231,10 @@ if(yellow) yellow.forEach(function(id){yset[id]=1;});
 function visible(id){ return !yset || !!yset[id]; }
 
 var priced=rows.filter(function(r){return r.o.t==='P'||r.o.t==='A';});
+/* max is automatic: min x 1.3. The calculator shows the average of min and max. */
+var MAXF=1.3;
+function autoMax(r){ r.o.b=(r.o.a==null||r.o.a==='')?null:Math.round(+r.o.a*MAXF); }
+function avgOf(r){ return (r.o.a==null||r.o.a==='')?'':Math.round(+r.o.a); }
 
 /* ---------- original values, so we can mark what changed and offer a discard ---------- */
 var orig={};
@@ -254,6 +259,8 @@ var origSample=!!CALC.sample;
   });
   if(d.sample!=null) CALC.sample=!!d.sample;
 })();
+
+priced.forEach(autoMax);
 
 function save(){
   var items={};
@@ -312,7 +319,7 @@ function render(){
     if(r.group!==lastGroup){
       if(open){ html+='</tbody></table>'; open=false; }
       html+='<h3 class="grp">'+esc(r.group||'Other')+'</h3>';
-      html+='<table><thead><tr><th>Procedure / add-on</th><th>Type</th><th>Days</th><th>Min '+esc(CUR)+'</th><th>Max '+esc(CUR)+'</th><th>Show</th></tr></thead><tbody>';
+      html+='<table><thead><tr><th>Procedure / add-on</th><th>Type</th><th>Days</th><th>Min '+esc(CUR)+'</th><th>Max '+esc(CUR)+'<br><span class="sm" style="text-transform:none;letter-spacing:0">auto, min × 1.3</span></th><th>Show</th></tr></thead><tbody>';
       open=true; lastGroup=r.group;
     }
     var id=r.o.i, vis=visible(id);
@@ -321,7 +328,7 @@ function render(){
       '<td class="type"><span class="tag '+(r.o.t==='A'?'A':'P')+'">'+(r.o.t==='A'?'Add-on':'Procedure')+'</span></td>'+
       '<td class="num"><input type="number" min="0" step="1" data-f="d" value="'+num(r.o.d)+'" aria-label="Days"></td>'+
       '<td class="num"><input type="number" min="0" step="1" data-f="a" value="'+num(r.o.a)+'" aria-label="Minimum price"></td>'+
-      '<td class="num"><input type="number" min="0" step="1" data-f="b" value="'+num(r.o.b)+'" aria-label="Maximum price"></td>'+
+      '<td class="num auto" data-o="b">'+num(r.o.b)+'</td>'+
       '<td class="vis"><input type="checkbox" data-f="v" '+(vis?'checked':'')+' aria-label="Show on the calculator"></td>'+
     '</tr>';
   });
@@ -355,6 +362,7 @@ tables.addEventListener('input',function(e){
     var v=el.value==='' ? null : Number(el.value);
     if(v!=null&&(isNaN(v)||v<0)) return;
     r.o[f]=v;
+    if(f==='a'){ autoMax(r); tr.querySelector('[data-o=b]').textContent=num(r.o.b); }
   }
   tr.classList.toggle('dirty',isDirty(r));
   stats(); save();
@@ -372,7 +380,7 @@ document.getElementById('bSet').addEventListener('click',function(){
   var n=(window.__shown||[]).length;
   if(!n) return toast('No rows are shown.');
   if(!confirm('Set '+(f==='d'?'days':f==='a'?'min price':'max price')+' to '+v+' on all '+n+' rows shown?')) return;
-  window.__shown.forEach(function(r){ r.o[f]=v; });
+  window.__shown.forEach(function(r){ r.o[f]=v; if(f==='a') autoMax(r); });
   save(); render(); toast('Updated '+n+' rows.');
 });
 
@@ -382,10 +390,10 @@ document.getElementById('bPctGo').addEventListener('click',function(){
   var p=Number(raw); if(isNaN(p)) return toast('That is not a valid percentage.');
   var n=(window.__shown||[]).length;
   if(!n) return toast('No rows are shown.');
-  if(!confirm('Change min and max prices by '+p+'% on all '+n+' rows shown?')) return;
+  if(!confirm('Change min prices (and so max) by '+p+'% on all '+n+' rows shown?')) return;
   window.__shown.forEach(function(r){
     if(r.o.a!=null) r.o.a=Math.max(0,Math.round(r.o.a*(1+p/100)));
-    if(r.o.b!=null) r.o.b=Math.max(0,Math.round(r.o.b*(1+p/100)));
+    autoMax(r);
   });
   save(); render(); toast('Updated '+n+' rows.');
 });
